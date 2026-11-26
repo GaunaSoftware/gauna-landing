@@ -5,6 +5,10 @@ export const stripeCatalog = {
   "account": "acct_1UNTsrHon812eU3a",
   "integration": "price_1UNVChHon812eU3aJfTaE3jx",
   "prices": {
+    "autonomo": {
+      "monthly": "price_1UgBDoHon812eU3aYq5EEK5z",
+      "annual": "price_1UgBDoHon812eU3aqS3ew0Mi"
+    },
     "go": {
       "monthly": "price_1UQt4DHon812eU3aJZzXyPTk",
       "annual": "price_1UQt5DHon812eU3amUmWB0PN"

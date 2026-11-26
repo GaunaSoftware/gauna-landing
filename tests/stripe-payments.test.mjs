@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
 import {paymentHandlers} from '../src/lib/stripe-payments.mjs';
-import {commercePlans,stripePrice,paymentReady,vatBreakdown} from '../src/config/commerce.mjs';
+import {commercePlans,commercePlan,stripePrice,paymentReady,vatBreakdown} from '../src/config/commerce.mjs';
 import {stripeCatalog} from '../src/config/stripe-catalog.mjs';
 import {readFileSync} from 'node:fs';
 import {NodeApp} from 'astro/app/node';
@@ -25,8 +25,10 @@ function fixture(options={}){
  return{handler,post,webhook,calls,emails};
 }
 test('approved tariff has four plans, exact annual discount and included implantation in all plans',()=>{
- assert.deepEqual(commercePlans.map(p=>[p.id,p.monthly,p.annual,p.integration]),[['go',25900,264180,0],['pro',53900,549780,0],['intelligence',95900,978180,0],['planner',65900,672180,0]]);
- for(const p of commercePlans)assert.equal(p.annual,p.monthly*12*.85);
+ assert.deepEqual(commercePlans.map(p=>[p.id,p.monthly,p.annual,p.integration]),[['autonomo',4900,49900,0],['go',25900,264180,0],['pro',53900,549780,0],['intelligence',95900,978180,0],['planner',65900,672180,0]]);
+ for(const p of commercePlans.filter(p=>!p.selfService))assert.equal(p.annual,p.monthly*12*.85);
+ // Autónomo: 499 €/año, decisión del dueño (26/11/2026), algo más del 15 % de descuento.
+ assert.ok(commercePlan('autonomo').annual<=commercePlan('autonomo').monthly*12*.85);
  assert.equal(paymentReady({...env,PUBLIC_STRIPE_PUBLISHABLE_KEY:'pk_test_wrong_mode'},commercePlans[0],{online:true}),false);
 });
 
@@ -98,10 +100,10 @@ test('unpaid or unrelated sessions never fulfill; delivery errors return retryab
  for(const option of ['emailFailure','inactive']){const f=fixture({[option]:true});await f.post();assert.equal((await f.webhook()).status,500);assert.equal(f.emails.length,0);}
 });
 
-test('26/11/2026: the website sells nothing online and hides prices by default', async () => {
+test('26/11/2026: the website sells only the Autónomo plan online and hides the other prices', async () => {
  const {publicPrices, onlinePayments} = await import('../src/config/commerce.mjs');
  assert.equal(publicPrices, false); assert.equal(onlinePayments, false);
- for (const plan of commercePlans) assert.equal(paymentReady(env, plan), false, 'A fully configured Stripe account still cannot charge from the website');
+ for (const plan of commercePlans) assert.equal(paymentReady(env, plan), plan.id==='autonomo', plan.id+': only Autónomo can be paid on the website');
  const f = fixture({offline: true}), response = await f.post({plan: 'pro', billing: 'monthly'});
  assert.equal(response.status, 503); assert.equal(f.calls.length, 0, 'No Stripe Checkout session is created');
  const pages = ['src/pages/transgest/precios.astro', 'src/pages/transgest/index.astro', 'src/pages/planner/index.astro'].map(file => readFileSync(new URL('../' + file, import.meta.url), 'utf8'));

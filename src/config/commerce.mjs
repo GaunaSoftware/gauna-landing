@@ -10,6 +10,8 @@ export const transgestPriceFrom = 16900;
 // «Desde 169 €»: sin céntimos cuando el importe es redondo.
 export const moneyFrom = cents => money(cents).replace(/,00(?=\u00a0€)/,'');
 export const commercePlans = [
+ // Autónomo (26/11/2026): único plan con precio público y alta con pago en la web (selfService).
+ {id:'autonomo',name:'Autónomo',monthly:4900,annual:49900,integration:0,selfService:true},
  {id:'go',name:'Go',monthly:25900,annual:264180,integration:0},
  {id:'pro',name:'Pro',monthly:53900,annual:549780,integration:0},
  {id:'intelligence',name:'Pro Intelligence',monthly:95900,annual:978180,integration:0},
@@ -22,8 +24,10 @@ export const priceVariable = (id,cycle) => `STRIPE_PRICE_${id.toUpperCase()}_${c
 export const stripePrice = (env,id,cycle) => env[priceVariable(id,cycle)] || stripeCatalog.prices[id]?.[cycle];
 // Preview for Spain's general VAT regime; Stripe calculates the final tax from billing details.
 export const vatBreakdown = net => {const vat=Math.round(net*21/100);return {net,vat,total:net+vat};};
-// `online` solo existe para probar el cobro (guardado y apagado); en la web vale siempre onlinePayments.
-export function paymentReady(env,plan,{online=onlinePayments}={}){
+// Se puede pagar en la web si el cobro general está encendido o si el plan es de alta por la web (Autónomo).
+export const onlineFor = plan => onlinePayments || Boolean(plan?.selfService);
+// `online` solo existe para probar el cobro; en la web vale siempre onlineFor(plan).
+export function paymentReady(env,plan,{online=onlineFor(plan)}={}){
  const mode=env.STRIPE_SECRET_KEY?.match(/^(?:sk|rk)_(live|test)_/)?.[1];
  return online && env.STRIPE_PAYMENTS_ENABLED==='true' && Boolean(mode) && env.PUBLIC_STRIPE_PUBLISHABLE_KEY?.startsWith(`pk_${mode}_`) && /^whsec_/.test(env.STRIPE_WEBHOOK_SECRET||'') && Boolean(env.RESEND_API_KEY) && ['monthly','annual'].every(cycle=>/^price_/.test(stripePrice(env,plan.id,cycle)||''));
 }

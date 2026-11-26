@@ -16,7 +16,7 @@ const pageDescription =
 const plans = [
   {
     name: 'Go',
-    description: 'Para autónomos y pequeñas empresas que quieren empezar a digitalizar su operativa.',
+    description: 'Para pequeñas empresas que quieren empezar a digitalizar su operativa.',
     outcome: 'Orden y sencillez para dejar atrás la gestión dispersa.',
     features: ['Servicios y tráfico esencial', 'Clientes, vehículos y conductores', 'Documentación operativa', 'Acceso para conductores'],
     highlight: false,
@@ -44,7 +44,7 @@ const faqs = [
   }]),
   {
     question: publicPrices ? '¿Los planes limitan el número de usuarios o vehículos?' : '¿Las versiones limitan el número de usuarios o vehículos?',
-    answer: 'No. La elección del plan depende del nivel de gestión que necesita la empresa, no de cuántas personas o vehículos tenga.',
+    answer: 'Go, Pro y Pro Intelligence no. La elección depende del nivel de gestión que necesita la empresa, no de cuántas personas o vehículos tenga. Solo el plan Autónomo, pensado para autónomos, llega hasta 3 vehículos y 2 usuarios.',
   },
   {
     question: '¿Cómo sé qué versión encaja con mi empresa?',
@@ -153,6 +153,7 @@ const schema = [
     </div>
   </section>
 
+  <section id="plan-autonomo" class="container-g pt-4 pb-0"><p>¿Eres autónomo con hasta 3 vehículos? TransGest Autónomo se contrata en la web, sin demo y sin puesta en marcha.</p><a class="button secondary" href="/transgest/autonomo/">Ver TransGest Autónomo</a></section>
   <PlanComparison plans={plans} />
   <section id="plan-planner" class="container-g py-12"><p>¿Necesitas gestionar un almacén? Planner es un producto independiente de Gauna.</p><a class="button secondary" href="/planner/">{publicPrices ? 'Ver Planner y su tarifa ↗' : 'Ver Planner ↗'}</a></section>
 
