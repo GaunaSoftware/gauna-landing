@@ -80,7 +80,7 @@ for (const [slug, expected] of Object.entries(articles)) {
 }
 
 test('the product and demo footer is limited to the selected articles', () => {
-  const selected = new Set([...Object.keys(articles), 'digitalizacion-albaranes-transporte', 'deca-ecmr-diferencias', 'e-cmr-carta-de-porte-electronica', 'ia-transporte-como-prepararse']);
+  const selected = new Set([...Object.keys(articles), 'digitalizacion-albaranes-transporte', 'deca-ecmr-diferencias', 'e-cmr-carta-de-porte-electronica', 'ia-transporte-como-prepararse', 'procesos-manuales-empresa-transporte']);
   for (const filename of readdirSync(resolve(root, 'src/content/blog'))) {
     if (!filename.endsWith('.md')) continue;
     const slug = filename.slice(0, -3);
@@ -179,6 +179,18 @@ test('AI article links into the product, the demo and the related guides', () =>
     assert.ok(routeExists(href), href);
   }
   assert.match(source, /^category: "tecnologia"$/m);
+  assert.ok(source.includes('](/blog/procesos-manuales-empresa-transporte/)'));
+});
+
+test('manual processes article links into the product, the demo and the related guides', () => {
+  const source = read('src/content/blog/procesos-manuales-empresa-transporte.md');
+  for (const href of ['/blog/ia-transporte-como-prepararse/', '/transgest/', '/transgest/precios/', '/solicitar-demo/', '/blog/digitalizacion-albaranes-transporte/', '/blog/que-es-un-tms-transporte/', '/software-deca/']) {
+    assert.ok(source.includes(`](${href})`), href);
+    assert.ok(routeExists(href), href);
+  }
+  assert.match(source, /^category: "gestion"$/m);
+  assert.ok(source.includes('¿Quieres verlo con un viaje de tu empresa? [Pide una demo](/solicitar-demo/)'));
+  assert.ok(source.includes('## Cómo encaja TransGest'));
 });
 
 test('DeCA 2026 page targets «nuevo deca 2026» and links to the DeCA software page', () => {
