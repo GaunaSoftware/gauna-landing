@@ -78,7 +78,7 @@ Para saber por dónde empezar, apunta durante una semana cuánto tiempo se dedic
 - Revisar uno por uno qué servicios están pendientes de facturar.
 - Calcular a mano la rentabilidad de un cliente o de una ruta.
 
-Las tareas que más tiempo se llevan y que más se repiten son las primeras candidatas para automatizar.
+Las tareas que más tiempo se llevan y que más se repiten son las primeras candidatas para automatizar. En la guía sobre [procesos manuales que se pueden eliminar en una empresa de transporte](/blog/procesos-manuales-empresa-transporte/) explicamos cómo quitar cada uno y por cuál empezar.
 
 ## Errores frecuentes al empezar con la IA
 
