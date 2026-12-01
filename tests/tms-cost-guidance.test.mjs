@@ -37,7 +37,8 @@ test('cost guidance shows the approved public tariffs and implementation conditi
   }
   assert.doesNotMatch(block, /\bhidden\b|sr-only|aria-hidden="true"|<script\b|nofollow/);
   assert.match(source, /commercePlans/);
-  assert.match(block,/La implantación estándar está incluida en todos los planes/);
+  // 01/12/2026: la puesta en marcha se concreta en la propuesta (Go y Pro) y va incluida en Pro Intelligence.
+  assert.match(block,/La puesta en marcha \(configuración, carga inicial de datos y formación\) se concreta en la propuesta/);
   assert.match(block,/Precios \+ IVA/);
   assert.doesNotMatch(block, /todo incluido|ahorro garantizado|gratis|sin costes adicionales/i);
 });
