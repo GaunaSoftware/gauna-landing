@@ -40,7 +40,8 @@ try{
     // Los interruptores de src/config/commerce.mjs deciden si hay precios y pago en la web.
     if(publicPrices)assert.ok((await page.locator('#coste-transgest').textContent()).includes('La contratación anual se factura por el año completo'));
     else assert.equal(await page.locator('#coste-transgest').count(),0);
-    for(const plan of commercePlans.filter(plan=>plan.id!=='planner')){
+    // El Autónomo (selfService) tiene su propia página, no tarjeta en Versiones.
+    for(const plan of commercePlans.filter(plan=>plan.id!=='planner'&&!plan.selfService)){
      const card=page.locator(`[id="plan-${plan.name.toLowerCase().replaceAll(' ','-')}"]`);
      const text=await card.textContent();
      assert.equal(text.includes(money(plan.monthly)),publicPrices,plan.id);
