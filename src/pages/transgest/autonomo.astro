@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import {commercePlan, money, vatBreakdown} from '../../config/commerce.mjs';
+import '@/styles/commerce.css';
+
+// Plan Autónomo (26/11/2026): el único con precio público y alta con pago en la web.
+export const prerender = true;
+const plan = commercePlan('autonomo');
+const monthly = money(plan.monthly).replace(/,00(?= €)/, '');
+const annual = money(plan.annual).replace(/,00(?= €)/, '');
+const annualSaving = Math.round((1 - plan.annual / (plan.monthly * 12)) * 100);
+const pageTitle = 'TransGest Autónomo | TMS para autónomos del transporte';
+const pageDescription = `TransGest para autónomos del transporte: pedidos, viajes, app del chófer, eCMR y facturación con VeriFactu. ${monthly}/mes + IVA, sin permanencia ni coste de puesta en marcha.`;
+
+const includes = [
+  'Pedidos y viajes',
+  'App del chófer',
+  'Escáner de albaranes con el móvil',
+  'eCMR',
+  'Facturación con VeriFactu',
+  'Gastos del viaje',
+  'Documentación de vehículos y chóferes',
+];
+const limits = [
+  'Hasta 3 vehículos y 2 usuarios de oficina.',
+  'Sin taller, nóminas, contabilidad completa, portales de cliente y colaborador ni integraciones.',
+  'Soporte con el asistente de inteligencia artificial y el manual, a cualquier hora.',
+];
+
+const faqs = [
+  {
+    question: '¿Cuánto cuesta TransGest Autónomo?',
+    answer: `${monthly} al mes + IVA, o ${annual} al año + IVA (un ${annualSaving} % menos). Sin coste de puesta en marcha y sin permanencia: puedes darte de baja cuando quieras.`,
+  },
+  {
+    question: '¿Cómo lo contrato?',
+    answer: 'Desde esta página: eliges pago mensual o anual y pagas con tarjeta o con domiciliación bancaria. Con tarjeta recibes el acceso por correo al momento; con domiciliación, cuando el banco confirma el primer cobro (unos días). No hace falta demo.',
+  },
+  {
+    question: '¿Qué pasa si crezco?',
+    answer: 'Si necesitas más de 3 vehículos o 2 usuarios, o funciones como taller, nóminas o portales, pasas a TransGest Go o Pro y conservas todos tus datos.',
+  },
+  {
+    question: '¿Cómo funciona el soporte?',
+    answer: 'El plan Autónomo incluye soporte con el asistente de inteligencia artificial de TransGest, que conoce el programa y el manual, y responde a cualquier hora. No incluye soporte telefónico ni demos.',
+  },
+  {
+    question: '¿Cumple con VeriFactu?',
+    answer: 'Sí. Las facturas se emiten con los requisitos de VeriFactu y se envían a la Agencia Tributaria desde el propio programa.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://gauna.es/transgest/autonomo/#webpage',
+    name: pageTitle,
+    description: pageDescription,
+    url: 'https://gauna.es/transgest/autonomo/',
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': 'https://gauna.es/#website' },
+    about: { '@id': 'https://gauna.es/transgest/#software' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': 'https://gauna.es/transgest/autonomo/#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://gauna.es/' },
+      { '@type': 'ListItem', position: 2, name: 'TransGest', item: 'https://gauna.es/transgest/' },
+      { '@type': 'ListItem', position: 3, name: 'Autónomo', item: 'https://gauna.es/transgest/autonomo/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Offer',
+    '@id': 'https://gauna.es/transgest/autonomo/#offer',
+    name: 'TransGest Autónomo',
+    price: (plan.monthly / 100).toFixed(2),
+    priceCurrency: 'EUR',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: (plan.monthly / 100).toFixed(2), priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: false },
+    url: 'https://gauna.es/transgest/autonomo/',
+    itemOffered: { '@id': 'https://gauna.es/transgest/#software' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://gauna.es/transgest/autonomo/#faq',
+    mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonical="/transgest/autonomo/" ogImageAlt="TransGest Autónomo" schema={schema} storefront="product">
+ <div class="storefront commerce-pricing">
+  <section class="py-20 md:py-28 bg-white">
+    <div class="container-g grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-7">
+        <span class="eyebrow">TransGest Autónomo</span>
+        <h1 class="mt-4 text-display-md md:text-display-lg font-medium text-slate-900 leading-tight">Tu camión, tus viajes y tus facturas, en el móvil.</h1>
+        <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-600">Para autónomos del transporte con hasta 3 vehículos. Lo esencial de TransGest, listo para empezar hoy, sin demo y sin puesta en marcha.</p>
+        <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {includes.map((item) => (
+            <li class="flex items-start gap-2 text-sm text-slate-700">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <article id="precio-autonomo" class="lg:col-span-5 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-2xl font-semibold text-slate-900">TransGest Autónomo</h2>
+        <div class="tariff-details">
+          <p class="tariff-monthly">{monthly} <span>/mes + IVA</span></p>
+          <p>o {annual} /año + IVA · un {annualSaving} % menos</p>
+          <p>Total con IVA: {money(vatBreakdown(plan.monthly).total)} /mes</p>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-slate-600">
+          {limits.map((item) => <li>{item}</li>)}
+        </ul>
+        <a href="/transgest/contratar/?plan=autonomo" data-plan="Autónomo" class="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">Contratar</a>
+        <p class="mt-3 text-xs text-slate-500">Sin permanencia. Tarjeta o domiciliación bancaria, con pago seguro de Stripe.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container-g py-12">
+    <p>¿Tienes más de 3 vehículos o necesitas taller, nóminas o portales? Mira las demás versiones de TransGest.</p>
+    <a class="button secondary" href="/transgest/precios/">Ver las versiones</a>
+  </section>
+
+  <section id="faq" class="py-16 md:py-24 bg-slate-50">
+    <div class="container-g grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+      <div class="lg:col-span-4">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 class="mt-3 text-display-sm font-medium text-slate-900 leading-tight">Lo que suele preguntar un autónomo.</h2>
+      </div>
+      <div class="lg:col-span-8 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-200 bg-white">
+            <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 font-medium text-slate-900">
+              <span>{faq.question}</span>
+              <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <div class="px-5 pb-5 leading-relaxed text-slate-600">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+ </div>
+</BaseLayout>
