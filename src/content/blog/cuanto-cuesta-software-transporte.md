@@ -53,9 +53,9 @@ Uno de los modelos habituales en software empresarial consiste en aumentar el pr
 
 Esto puede ser razonable en determinados productos, pero también puede hacer que el coste aumente simplemente porque la empresa crece.
 
-En TransGest hemos optado por otro planteamiento: las versiones se diferencian por el **nivel de gestión y funcionalidad**, no por el número de usuarios o vehículos.
+En TransGest hemos optado por otro planteamiento: las versiones se diferencian por el **nivel de gestión y funcionalidad**, no por el número de vehículos. Los usuarios son ilimitados en Pro y Pro Intelligence.
 
-Puedes consultar las [versiones de TransGest](/transgest/precios/) para ver cómo se organiza este enfoque.
+Puedes consultar los [precios de TransGest](/transgest/precios/) para ver cómo se organiza este enfoque.
 
 ## 4. Integraciones
 
@@ -137,7 +137,7 @@ Ese enfoque permite evitar tanto pagar por funciones que no vas a utilizar como 
 
 [TransGest](/transgest/) nace con una idea sencilla: una empresa de transporte debería poder acceder a un **TMS profesional** sin que el coste del software se convierta en una barrera desproporcionada.
 
-Por eso las versiones se organizan según la profundidad de gestión que necesita cada empresa y no según el número de usuarios o vehículos.
+Por eso las versiones se organizan según la profundidad de gestión que necesita cada empresa y no según el número de vehículos.
 
 TransGest conecta, según la versión y configuración contratada:
 

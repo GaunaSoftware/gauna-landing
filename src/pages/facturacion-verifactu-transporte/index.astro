@@ -1,0 +1,35 @@
+---
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/facturacion-verifactu-transporte/"
+ title="Facturación con VeriFactu para transportistas | TransGest"
+ description="Factura los portes desde el propio servicio y cumple con VeriFactu: facturas, cobros, vencimientos y tesorería conectados con el tráfico. Para transportistas y empresas de transporte."
+ eyebrow="Facturación y VeriFactu"
+ h1="Facturación con VeriFactu para transportistas"
+ lead="Lo que se cierra en tráfico pasa a la factura sin volver a teclearlo. Las facturas se emiten con los requisitos de VeriFactu y se envían a la Agencia Tributaria desde el propio programa."
+ points={['VeriFactu', 'Portes pendientes de facturar a la vista', 'Cobros y vencimientos']}
+ image={{ src: '/media/transgest/finanzas.webp', alt: 'Gestión financiera de TransGest con datos de demostración' }}
+ sectionsTitle="De la entrega a la factura, sin copiar datos."
+ sections={[
+  { title: 'Factura desde el servicio', text: 'Cliente, ruta, tarifa y suplementos ya están en el pedido. La factura sale de ahí, sin reconstruir el viaje.' },
+  { title: 'Nada se queda sin facturar', text: 'Una lista te dice qué servicios están terminados y pendientes de facturar, y cuáles esperan un albarán.' },
+  { title: 'VeriFactu', text: 'Cada factura genera su registro y se envía a la Agencia Tributaria desde TransGest, con su estado a la vista.' },
+  { title: 'Rectificativas', text: 'Si hay que corregir una factura, se emite la rectificativa enlazada a la original.' },
+  { title: 'Cobros y vencimientos', text: 'Cobros, domiciliaciones y vencimientos de cada cliente, con avisos de lo que está pendiente.' },
+  { title: 'Tesorería y pagos', text: 'Pagos a proveedores y colaboradores, tesorería y facturas recibidas, conectados con los costes de cada viaje.' },
+ ]}
+ planNote="La facturación con VeriFactu está en todas las tarifas. La facturación avanzada y la tesorería completas vienen en Pro y Pro Intelligence."
+ faqs={[
+  { question: '¿TransGest cumple con VeriFactu?', answer: 'Sí. Las facturas se emiten con los requisitos de VeriFactu y se envían a la Agencia Tributaria desde el propio programa.' },
+  { question: '¿Puedo facturar varios portes en una sola factura?', answer: 'Sí. Puedes agrupar los servicios terminados de un cliente en una misma factura.' },
+  { question: '¿Cómo sé qué portes me faltan por facturar?', answer: 'TransGest muestra los servicios terminados pendientes de facturar y los que esperan documentación, para que no se quede ninguno sin cobrar.' },
+  { question: '¿Incluye la factura electrónica entre empresas?', answer: 'Hoy TransGest emite facturas con VeriFactu y lee facturas recibidas en formato Facturae. Si necesitas factura electrónica B2B, pregúntanos en la demo cómo lo gestionamos.' },
+ ]}
+ related={[
+  { href: '/herramientas/clausula-gasoleo/', label: 'Calculadora de la cláusula de gasóleo' },
+  { href: '/blog/digitalizacion-albaranes-transporte/', label: 'Digitalización de albaranes' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>

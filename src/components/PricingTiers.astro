@@ -1,0 +1,70 @@
+---
+// Las cuatro tarifas de TransGest con su precio «desde» (Autónomo, precio fijo).
+// Los importes salen de salesTiers en src/config/commerce.mjs: cambiar allí, no aquí.
+import { salesTiers, moneyFrom } from '../config/commerce.mjs';
+import { planAnchor } from '../config/public-site.mjs';
+
+interface Props { headingLevel?: 'h2' | 'h3'; anchors?: boolean; }
+const { headingLevel = 'h3', anchors = false } = Astro.props;
+const Heading = headingLevel;
+
+const details = {
+  autonomo: {
+    audience: 'Para autónomos del transporte con hasta 3 vehículos.',
+    features: ['Pedidos, viajes y app del chófer', 'eCMR y escáner de albaranes', 'Facturación con VeriFactu', 'Portal de cliente', 'Hasta 3 vehículos y 2 usuarios'],
+    adds: [],
+    note: '5 GB de documentación. Sin permanencia ni puesta en marcha. Alta y pago en la web.',
+    cta: { label: 'Contratar Autónomo', href: '/transgest/autonomo/' },
+  },
+  go: {
+    audience: 'Para pequeñas empresas que quieren ordenar su operativa.',
+    features: ['Pedidos, tráfico y planificador', 'App del chófer', 'DeCA y eCMR', 'Facturación con VeriFactu', 'Hojas de ruta y gastos por camión'],
+    adds: ['Portal de cliente', 'Colaboradores y subcontratas', 'Comercial y tarifas'],
+    note: 'Vehículos ilimitados y 3 usuarios de oficina (10 € al mes cada usuario extra).',
+    cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=go' },
+    storage: 25,
+  },
+  pro: {
+    audience: 'Para empresas que quieren controlar todo el negocio.',
+    features: ['Todo Go completo', 'Control de incidencias y excepciones', 'KPIs, informes y rentabilidad', 'Facturación avanzada y tesorería', 'Gastos de estructura'],
+    adds: ['Taller y mantenimiento', 'Almacén y grupajes', 'Nóminas y personal', 'Contabilidad'],
+    note: 'Usuarios y vehículos ilimitados.',
+    cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=pro' },
+    storage: 100,
+  },
+  intelligence: {
+    audience: 'Para ganar tiempo con automatización e inteligencia artificial.',
+    features: ['Todo Pro completo, con todos sus bloques', 'Asistente de inteligencia artificial', 'Funciones asistidas por IA'],
+    adds: ['IA sin límite para el uso normal de tu empresa', 'Pedidos y documentos automatizados', 'Integración estándar incluida'],
+    note: 'Usuarios y vehículos ilimitados.',
+    cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=intelligence' },
+    storage: 200,
+  },
+};
+const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
+---
+
+<div class="tiers">
+  {tiers.map((tier) => (
+    <article class:list={['tier', tier.highlight && 'tier-highlight']} id={anchors ? planAnchor(tier.name) : undefined} data-tier={tier.id}>
+      {tier.highlight ? <span class="tier-badge">Recomendado</span> : <span class="tier-badge tier-badge-empty" aria-hidden="true"></span>}
+      <Heading class="tier-name">TransGest {tier.name}</Heading>
+      <p class="tier-audience">{tier.audience}</p>
+      <p class="tier-price">
+        {tier.fixed ? <span class="tier-from" aria-hidden="true">&nbsp;</span> : <span class="tier-from">Desde</span>}
+        <strong>{moneyFrom(tier.from)}</strong><span class="tier-period">/mes + IVA</span>
+      </p>
+      <p class="tier-price-note">{tier.fixed ? `O ${moneyFrom(tier.annual)} al año + IVA.` : <>Completo: <strong>{moneyFrom(tier.full)}/mes</strong> + IVA</>}</p>
+      <ul>
+        {tier.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      {tier.adds.length > 0 && <>
+        <p class="tier-full-title">El plan completo añade</p>
+        <ul class="tier-full">{tier.adds.map((feature) => <li>{feature}</li>)}</ul>
+      </>}
+      <p class="tier-note">{tier.note}{tier.storage ? ` ${tier.storage} GB de documentación.` : ''}</p>
+      <a class:list={['button full', !tier.highlight && !tier.fixed && 'secondary', tier.highlight && 'light']} href={tier.cta.href} data-plan={tier.id}>{tier.cta.label}</a>
+    </article>
+  ))}
+</div>
+<p class="tiers-footnote">Precios sin IVA. El «desde» es la cuota de partida; puedes añadir solo los bloques que uses o contratar el plan completo. La integración estándar va incluida en Pro Intelligence completo. Con pago anual, la suscripción tiene un 15 % de descuento. No se cobra por vehículo, salvo en Autónomo; Pro y Pro Intelligence tienen además usuarios ilimitados. Más almacenamiento: 39 € al mes por cada 100 GB. El uso de la IA sin límite se rige por unas condiciones de uso razonable.</p>

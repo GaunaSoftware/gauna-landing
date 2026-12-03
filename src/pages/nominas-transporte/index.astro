@@ -1,0 +1,34 @@
+---
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/nominas-transporte/"
+ title="Nóminas de conductores de transporte con dietas | TransGest"
+ description="Prepara las nóminas de los chóferes a partir de los viajes: dietas por día de viaje, pagas extra, bajas e IRPF, con acceso directo para tu gestoría. Dentro de TransGest."
+ eyebrow="Nóminas y personal"
+ h1="Nóminas de conductores, a partir de los viajes"
+ lead="Las dietas salen de los días de viaje que ya están en TransGest. Preparas el borrador de cada nómina con pagas extra, bajas e IRPF, y tu gestoría lo consulta directamente."
+ points={['Dietas desde los viajes', 'Acceso para la gestoría', 'Vacaciones y ausencias']}
+ sectionsTitle="Menos hojas de cálculo a final de mes."
+ sections={[
+  { title: 'Dietas por día de viaje', text: 'Los días con dieta se calculan desde los viajes y la jornada del chófer, con el tipo de dieta que corresponda. Si hay viajes sin jornada registrada, TransGest te avisa.' },
+  { title: 'Borrador de nómina', text: 'Salario base, conceptos fijos y variables, pagas extra (cobradas o prorrateadas) y retención de IRPF, en un borrador por conductor y mes.' },
+  { title: 'Bajas', text: 'Registra el tipo de baja, la fecha de inicio y la base reguladora para tenerlas en cuenta en el periodo.' },
+  { title: 'Acceso para tu gestoría', text: 'Tu asesor laboral consulta los informes y las nóminas en PDF con un acceso propio, sin que le mandes archivos por correo.' },
+  { title: 'Rectificar o anular', text: 'Si algo cambia después de emitir una nómina, se rectifica o se anula dejando constancia.' },
+  { title: 'Vacaciones y ausencias', text: 'Vacaciones y ausencias del personal, también de la oficina, en el mismo sitio que la planificación.' },
+ ]}
+ planNote="Nóminas y personal es un bloque de Pro: va incluido en Pro completo y en Pro Intelligence. TransGest prepara los datos y el borrador; la nómina oficial y los seguros sociales los sigue presentando tu gestoría."
+ faqs={[
+  { question: '¿TransGest sustituye a mi gestoría?', answer: 'No. TransGest prepara los datos y el borrador de cada nómina a partir de los viajes, y tu gestoría los consulta con su propio acceso. La presentación oficial sigue siendo cosa de tu asesor laboral.' },
+  { question: '¿Cómo se calculan las dietas de los conductores?', answer: 'A partir de los días de viaje y de la jornada que registra el chófer en la app, con el tipo de dieta que configures. Si un viaje no tiene jornada registrada, aparece un aviso para revisarlo.' },
+  { question: '¿Puedo prorratear las pagas extra?', answer: 'Sí. Puedes indicar el número de pagas, en qué meses se cobran o prorratearlas en las doce mensualidades.' },
+  { question: '¿En qué tarifa están las nóminas?', answer: 'Son un bloque de TransGest Pro (25 € al mes) y van incluidas en Pro completo y en Pro Intelligence.' },
+ ]}
+ related={[
+  { href: '/app-conductores-transporte/', label: 'App para conductores' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+  { href: '/herramientas/coste-por-kilometro-camion/', label: 'Calculadora de coste por kilómetro' },
+ ]}
+/>

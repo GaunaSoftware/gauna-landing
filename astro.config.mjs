@@ -31,13 +31,15 @@ const seoUpdatedPages = new Map([
   ['/blog/deca-para-transportistas-y-flotas/', '2026-10-18'],
   ['/blog/deca-ecmr-diferencias/', '2026-11-19'],
   ['/blog/requisitos-tecnicos-deca-pdf-qr-url/', '2026-10-25'],
-  ['/blog/que-es-un-tms-transporte/', '2026-10-18'],
+  ['/blog/que-es-un-tms-transporte/', '2026-12-03'],
   ['/blog/digitalizacion-albaranes-transporte/', '2026-11-19'],
   ['/blog/e-cmr-carta-de-porte-electronica/', '2026-11-19'],
   ['/blog/', '2026-10-25'],
   ['/software-deca/', '2026-11-19'],
   ['/deca-2026/', '2026-10-18'],
-  ['/transgest/', '2026-11-02'],
+  ['/transgest/', '2026-12-03'],
+  ['/', '2026-12-03'],
+  ['/transgest/precios/', '2026-12-03'],
 ]);
 
 const excludedFromSitemap = new Set([
@@ -58,8 +60,9 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         // Checkout and its result are noindex; assets are not HTML landing pages.
+        // El tarificador es privado (usuario y clave): nunca en el sitemap.
         const pathname = new URL(page).pathname;
-        return !pathname.startsWith('/guias/') && !pathname.startsWith('/og/') && !pathname.startsWith('/transgest/contratar/') && !excludedFromSitemap.has(normalizePage(page));
+        return !pathname.startsWith('/tarificador/') && !pathname.startsWith('/guias/') && !pathname.startsWith('/og/') && !pathname.startsWith('/transgest/contratar/') && !excludedFromSitemap.has(normalizePage(page));
       },
 
       customPages: [

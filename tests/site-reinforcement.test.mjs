@@ -25,7 +25,8 @@ const unchangedFiles = {
   // Approved post-deadline DeCA update and contextual albaranes link (2026-10-18).
   // Enlace «nuevo DeCA 2026» hacia /deca-2026/ (autorizado el 27/11/2026, PR pendiente de revisión).
   'src/content/blog/que-es-deca-transporte.md': '1f5401630729d2997d38e5054b596848103f2ad5',
-  'src/content/blog/que-es-un-tms-transporte.md': '74eabeece27434e8d54021b8b5df61d96e8ecbba',
+  // Enlaces a precios, funciones y calculadora (autorizado el 03/12/2026).
+  'src/content/blog/que-es-un-tms-transporte.md': 'f3d161adc5783822b800a11d91573d78987565b1',
   'public/robots.txt': '24d9060d39b0a79c18a063ebd69240bda8f0ade9',
 };
 for (const [file, sha] of Object.entries(unchangedFiles)) {
@@ -67,7 +68,8 @@ test('comparison reuses the existing plan fields and recommends only Pro Intelli
   const expression = page.match(/const plans = (\[[\s\S]*?\n\]);/)?.[1];
   const plans = vm.runInNewContext(expression);
   assert.equal(JSON.stringify(plans.filter((plan) => plan.highlight).map((plan) => plan.name)), '["Pro Intelligence"]');
-  assert.equal(new Set(plans.map((plan) => planAnchor(plan.name))).size, 3);
+  // 03/12/2026: la comparativa incluye las cuatro tarifas (Autónomo, Go, Pro y Pro Intelligence).
+  assert.equal(new Set(plans.map((plan) => planAnchor(plan.name))).size, 4);
   assert.match(page, /<PlanComparison plans=\{plans\}/);
   assert.match(page, /id=\{planAnchor\(plan\.name\)\}/);
   assert.match(page, /commercePlans/);

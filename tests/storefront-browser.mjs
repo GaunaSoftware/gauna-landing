@@ -36,17 +36,18 @@ try{
    assert.ok(overflow.page<=width+1,`${path} ${width}px: ${JSON.stringify(overflow)}`);
    if(path==='/transgest/precios/'){
     assert.equal(await page.locator('#comparativa table').count(),1);
-    assert.equal(await page.locator('article[id^="plan-"]').count(),3);
+    assert.equal(await page.locator('article[id^="plan-"]').count(),4);
     // Los interruptores de src/config/commerce.mjs deciden si hay precios y pago en la web.
     if(publicPrices)assert.ok((await page.locator('#coste-transgest').textContent()).includes('La contratación anual se factura por el año completo'));
-    else assert.equal(await page.locator('#coste-transgest').count(),0);
-    // El Autónomo (selfService) tiene su propia página, no tarjeta en Versiones.
-    for(const plan of commercePlans.filter(plan=>plan.id!=='planner'&&!plan.selfService)){
+    // 03/12/2026: con los precios «desde» a la vista, la explicación del precio sale siempre.
+    else assert.ok((await page.locator('#coste-transgest').textContent()).includes('Cada tarifa muestra su cuota de partida'));
+    // 03/12/2026: el Autónomo vuelve a tener tarjeta (las cuatro tarifas) y lleva a su página de alta.
+    for(const plan of commercePlans.filter(plan=>plan.id!=='planner')){
      const card=page.locator(`[id="plan-${plan.name.toLowerCase().replaceAll(' ','-')}"]`);
      const text=await card.textContent();
      assert.equal(text.includes(money(plan.monthly)),publicPrices,plan.id);
      assert.equal(text.includes(money(plan.annual)),publicPrices,plan.id);
-     assert.equal(await card.locator('a[data-plan]').getAttribute('href'),(onlinePayments?'/transgest/contratar/?plan=':'/solicitar-demo/?plan=')+plan.id);
+     assert.equal(await card.locator('a[data-plan]').getAttribute('href'),plan.selfService?'/transgest/autonomo/':(onlinePayments?'/transgest/contratar/?plan=':'/solicitar-demo/?plan=')+plan.id);
     }
    }
    if(path==='/solicitar-demo/'){
@@ -121,8 +122,9 @@ try{
    if(['/transgest/','/planner/','/transgest/precios/','/solicitar-demo/'].includes(path)){
     const back=page.locator('header a[aria-label="Volver a Gauna"]');assert.ok(await back.isVisible());
     await back.click();await page.waitForURL(base+'/');
-    assert.equal(await page.locator('[data-page="corporate"]').count(),1,'The product header returns to the Gauna home');
-    const next=path==='/planner/'?'/planner/':'/transgest/';
+    assert.equal(await page.locator('[data-page="home"]').count(),1,'The product header returns to the Gauna home');
+    // 03/12/2026: Planner ya no está en el menú principal (solo en el pie); se vuelve siempre por TransGest.
+    const next='/transgest/';
     if(width<720)await page.locator('#mobile-menu-toggle').click();
     await page.locator(`header nav:visible a[href="${next}"]`).click();await page.waitForURL(base+next);
     await page.goto(base+path,{waitUntil:'load'});

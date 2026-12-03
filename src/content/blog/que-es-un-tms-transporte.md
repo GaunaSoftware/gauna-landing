@@ -2,7 +2,7 @@
 title: "Qué es un TMS de transporte y para qué sirve"
 description: "Qué es un TMS de transporte, qué funciones debería incluir y cuándo compensa implantar un software de gestión en una empresa de transporte."
 pubDate: 2026-09-14
-updatedDate: 2026-10-18
+updatedDate: 2026-12-03
 author: "Gauna"
 category: "gestion"
 tags: ["TMS", "software transporte", "gestión transporte", "empresas de transporte"]
@@ -163,4 +163,4 @@ El planteamiento es conectar en una sola plataforma:
 
 La idea central es sencilla: **los datos deberían introducirse una vez y acompañar al transporte durante todo su ciclo de vida**.
 
-Si estás valorando un software para tu empresa de transporte, puedes comparar las [versiones de TransGest](/transgest/precios/) o [solicitar una demo](/solicitar-demo/) para revisar cómo encaja con tu operativa y qué alcance está disponible.
+Si estás valorando un software para tu empresa de transporte, puedes comparar los [precios y tarifas de TransGest](/transgest/precios/), ver funciones concretas como la [app para conductores](/app-conductores-transporte/) o la [facturación con VeriFactu](/facturacion-verifactu-transporte/), o [solicitar una demo](/solicitar-demo/) para revisar cómo encaja con tu operativa. Para hacer números antes de decidir, prueba la [calculadora del coste por kilómetro](/herramientas/coste-por-kilometro-camion/).

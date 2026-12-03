@@ -1,0 +1,30 @@
+/* Herramientas gratuitas (03/12/2026). */
+.storefront .tool{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+.storefront .tool-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:18px}
+.storefront .tool-form fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.storefront .tool-form legend{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:var(--forest);margin-bottom:6px}
+.storefront .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.storefront .tool-form label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.storefront .tool-form small{font-weight:400;color:var(--muted);font-size:12px}
+.storefront .tool-form input,.storefront .tool-form select{font-weight:400;padding:10px 12px;border:1px solid #ccd5ce;border-radius:10px;background:#fff}
+.storefront .tool-form .check{display:flex;gap:8px;align-items:center;font-weight:500}
+.storefront .tool-result{position:sticky;top:110px;background:var(--forest);color:#fff;border-radius:22px;padding:28px;display:grid;gap:14px}
+.storefront .tool-result p{color:#d7e6dc}
+.storefront .tool-result .big{font-size:44px;font-weight:650;letter-spacing:-.04em;color:#fff;line-height:1}
+.storefront .tool-result dl{display:grid;gap:8px;margin:0}
+.storefront .tool-result dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff22;padding-top:8px;font-size:14px}
+.storefront .tool-result dt{color:#c9d8cf}.storefront .tool-result dd{margin:0;font-weight:600;white-space:nowrap}
+.storefront .tool-result .tag{justify-self:start;font-size:12px;font-weight:650;border-radius:999px;padding:4px 10px;background:var(--orange);color:var(--ink)}
+.storefront .tool-result .tag.off{background:#ffffff22;color:#fff}
+.storefront .tool-note{font-size:13px;line-height:1.6;margin-top:16px}
+.storefront .tool-explain{max-width:860px}
+.storefront .tool-explain h2{font-size:clamp(28px,3vw,40px);margin:40px 0 14px}
+.storefront .tool-explain p,.storefront .tool-explain li{font-size:16px;line-height:1.7;color:var(--muted)}
+.storefront .tool-explain table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+.storefront .tool-explain th,.storefront .tool-explain td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.storefront .formula{font-family:ui-monospace,monospace;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:16px;color:var(--ink)}
+@media (max-width:900px){.storefront .tool{grid-template-columns:1fr}.storefront .tool-result{position:static}.storefront .tool-grid{grid-template-columns:1fr}}
+.storefront .table-scroll{overflow-x:auto}
+.storefront .tool{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.storefront .tool-form select,.storefront .tool-form input{width:100%;min-width:0;max-width:100%}
+@media (max-width:900px){.storefront .tool{grid-template-columns:minmax(0,1fr)}}

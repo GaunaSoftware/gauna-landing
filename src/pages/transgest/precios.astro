@@ -1,19 +1,29 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PlanComparison from '@components/PlanComparison.astro';
-import {commercePlans, money, publicPrices, onlinePayments, transgestPriceFrom, moneyFrom} from '../../config/commerce.mjs';
+import PricingTiers from '@components/PricingTiers.astro';
+import '@/styles/sales.css';
+import {commercePlans, money, publicPrices, onlinePayments, transgestPriceFrom, moneyFrom, salesTiers} from '../../config/commerce.mjs';
 import '@/styles/commerce.css';
 import { planAnchor } from '../../config/public-site.mjs';
 
 export const prerender = true;
 
-const pageTitle = publicPrices ? 'Planes de TransGest | TMS para empresas de transporte' : 'Versiones de TransGest y precio | TMS para empresas de transporte';
+// 03/12/2026: con los precios «desde» a la vista, la página se presenta como «Precios».
+const pageTitle = publicPrices ? 'Planes de TransGest | TMS para empresas de transporte' : 'Precios de TransGest | Software de transporte desde 49 €/mes';
 const pageDescription =
   publicPrices
     ? 'Compara TransGest Go, Pro y Pro Intelligence según el nivel de gestión que necesita tu empresa de transporte.'
-    : `Compara TransGest Go, Pro y Pro Intelligence según el nivel de gestión que necesita tu empresa de transporte. Desde ${moneyFrom(transgestPriceFrom)}/mes + IVA, sin coste por usuario ni por vehículo.`;
+    : `Compara TransGest Go, Pro y Pro Intelligence según el nivel de gestión que necesita tu empresa de transporte. Autónomo por ${moneyFrom(salesTiers[0].from)}/mes y empresas desde ${moneyFrom(transgestPriceFrom)}/mes + IVA, sin coste por usuario ni por vehículo.`;
 
 const plans = [
+  {
+    name: 'Autónomo',
+    description: 'Para autónomos del transporte con hasta 3 vehículos y 2 usuarios.',
+    outcome: 'Lo esencial para trabajar y facturar sin papeles, con precio fijo.',
+    features: ['Pedidos, viajes y app del chófer', 'eCMR y escáner de albaranes', 'Facturación con VeriFactu', 'Portal de cliente'],
+    highlight: false,
+  },
   {
     name: 'Go',
     description: 'Para pequeñas empresas que quieren empezar a digitalizar su operativa.',
@@ -40,11 +50,11 @@ const plans = [
 const faqs = [
   ...(publicPrices ? [] : [{
     question: '¿Cuánto cuesta TransGest?',
-    answer: `Desde ${moneyFrom(transgestPriceFrom)} al mes + IVA. El precio depende de la versión y de tu operativa, y te lo concretamos en una propuesta después de la demo, junto con la puesta en marcha. No se cobra por usuario ni por vehículo y puedes elegir pago mensual o anual.`,
+    answer: `TransGest Autónomo cuesta ${moneyFrom(salesTiers[0].from)} al mes + IVA. Para empresas, Go parte de ${moneyFrom(transgestPriceFrom)} (${moneyFrom(salesTiers[1].full)} completo), Pro de ${moneyFrom(salesTiers[2].from)} (${moneyFrom(salesTiers[2].full)} completo) y Pro Intelligence de ${moneyFrom(salesTiers[3].from)} (${moneyFrom(salesTiers[3].full)} completo) al mes + IVA. Empiezas por la base y añades solo los bloques que uses, o contratas el plan completo. Te lo concretamos en una propuesta después de la demo, junto con la puesta en marcha. No se cobra por usuario y puedes elegir pago mensual o anual (15 % de descuento en la suscripción).`,
   }]),
   {
     question: publicPrices ? '¿Los planes limitan el número de usuarios o vehículos?' : '¿Las versiones limitan el número de usuarios o vehículos?',
-    answer: 'Go, Pro y Pro Intelligence no. La elección depende del nivel de gestión que necesita la empresa, no de cuántas personas o vehículos tenga. Solo el plan Autónomo, pensado para autónomos, llega hasta 3 vehículos y 2 usuarios.',
+    answer: 'Los vehículos no: son ilimitados en Go, Pro y Pro Intelligence. Los usuarios son ilimitados en Pro y Pro Intelligence; Go incluye 3 usuarios de oficina y cada usuario extra cuesta 10 € al mes (los chóferes no cuentan). El plan Autónomo, pensado para autónomos, llega hasta 3 vehículos y 2 usuarios.',
   },
   {
     question: '¿Cómo sé qué versión encaja con mi empresa?',
@@ -87,7 +97,7 @@ const schema = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://gauna.es/' },
       { '@type': 'ListItem', position: 2, name: 'TransGest', item: 'https://gauna.es/transgest/' },
-      { '@type': 'ListItem', position: 3, name: publicPrices ? 'Planes' : 'Versiones', item: 'https://gauna.es/transgest/precios/' },
+      { '@type': 'ListItem', position: 3, name: publicPrices ? 'Planes' : 'Precios', item: 'https://gauna.es/transgest/precios/' },
     ],
   },
   {
@@ -107,7 +117,7 @@ const schema = [
   title={pageTitle}
   description={pageDescription}
   canonical="/transgest/precios/"
-  ogImageAlt={publicPrices ? "Planes de TransGest" : "Versiones de TransGest"}
+  ogImageAlt={publicPrices ? "Planes de TransGest" : "Precios de TransGest"}
   schema={schema}
   storefront="product"
 >
@@ -115,14 +125,15 @@ const schema = [
   <section class="py-20 md:py-28 bg-white">
     <div class="container-g">
       <div class="max-w-3xl mx-auto text-center">
-        <span class="eyebrow">Versiones TransGest</span>
-        <h1 class="mt-4 text-display-md md:text-display-lg font-medium text-slate-900 leading-tight">Una versión para cada nivel de operativa.</h1>
-        <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-600">TransGest evoluciona por profundidad de gestión y tipo de operación. No por número de usuarios ni por tamaño de flota.</p>
-        <a href="#comparativa" class="mt-6 inline-flex text-sm font-semibold text-teal-700 underline underline-offset-4">Comparar las versiones de un vistazo</a>
+        <span class="eyebrow">Precios TransGest</span>
+        <h1 class="mt-4 text-display-md md:text-display-lg font-medium text-slate-900 leading-tight">Precios claros para cada empresa de transporte.</h1>
+        <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-600">Cuatro tarifas que cambian por el nivel de gestión que necesitas, no por cuántos camiones tengas.</p>
+        <a href="#comparativa" class="mt-6 inline-flex text-sm font-semibold text-teal-700 underline underline-offset-4">Comparar las tarifas de un vistazo</a>
       </div>
 
+      {publicPrices ? (
       <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {plans.map((plan) => (
+        {plans.filter((plan) => plan.name !== 'Autónomo').map((plan) => (
           <article id={planAnchor(plan.name)} class:list={['scroll-mt-24 relative flex flex-col rounded-2xl border p-6', plan.highlight ? 'border-teal-700 bg-teal-900 text-white shadow-lg' : 'border-slate-200 bg-white']}>
             {plan.highlight ? <span class="self-start rounded-full bg-amber-400 px-2.5 py-1 text-xs font-semibold text-slate-900">Recomendado</span> : <span class="h-6"></span>}
             <h2 class="mt-5 text-2xl font-semibold">TransGest {plan.name}</h2>
@@ -141,19 +152,17 @@ const schema = [
           </article>
         ))}
       </div>
+      ) : <div class="mt-14"><PricingTiers headingLevel="h2" anchors /></div>}
 
-      {publicPrices && (
       <div id="coste-transgest" class="mt-8 scroll-mt-24 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm leading-relaxed text-slate-600">
         <h2 class="text-lg font-semibold text-slate-900">¿Cómo se calcula el precio de TransGest?</h2>
-        {publicPrices ? <p class="mt-3">Las tarifas de suscripción están indicadas en cada versión, con facturación mensual o anual. No se calculan por número de usuarios ni de vehículos.</p> : <p class="mt-3">El precio se concreta en una propuesta a medida tras la demo, con facturación mensual o anual. No se calcula por número de usuarios ni de vehículos.</p>}
-        <p class="mt-3">{publicPrices ? 'La contratación anual se factura por el año completo y aplica un 15 % de descuento exclusivamente a la suscripción. ' : ''}La puesta en marcha (configuración, carga inicial de datos y formación) se concreta en la propuesta según la versión y la forma de pago; en Pro Intelligence la implantación va incluida. Las integraciones y los trabajos especiales se realizan bajo presupuesto. Durante la demo revisamos tu operativa y concretamos la formación, el soporte y las integraciones. {publicPrices ? 'Pro Intelligence incluye 1.000 consultas de IA al mes; cada bloque adicional de 500 consultas cuesta 49 €/mes + IVA. Las ampliaciones de almacenamiento cuestan 39 € + IVA por 100 GB/mes. Los consumos variables y los desarrollos específicos se valoran según el proyecto. Precios + IVA; el impuesto aplicable se muestra antes de pagar.' : 'Pro Intelligence incluye 1.000 consultas de IA al mes. Las consultas adicionales, las ampliaciones de almacenamiento, los consumos variables y los desarrollos específicos se valoran en la propuesta.'}</p>
+        {publicPrices ? <p class="mt-3">Las tarifas de suscripción están indicadas en cada versión, con facturación mensual o anual. No se calculan por número de usuarios ni de vehículos.</p> : <p class="mt-3">Cada tarifa muestra su cuota de partida. Autónomo tiene precio fijo; el precio final de Go, Pro y Pro Intelligence se concreta en una propuesta tras la demo, con facturación mensual o anual. No se calcula por número de vehículos, y Pro y Pro Intelligence tienen usuarios ilimitados.</p>}
+        <p class="mt-3">{publicPrices ? 'La contratación anual se factura por el año completo y aplica un 15 % de descuento exclusivamente a la suscripción. ' : ''}La puesta en marcha (configuración, carga inicial de datos y formación) se concreta en la propuesta según la versión y la forma de pago; en Pro Intelligence completo, la integración estándar va incluida en la implantación. Las integraciones y los trabajos especiales se realizan bajo presupuesto. Durante la demo revisamos tu operativa y concretamos la formación, el soporte y las integraciones. {publicPrices ? 'Pro Intelligence incluye 1.000 consultas de IA al mes; cada bloque adicional de 500 consultas cuesta 49 €/mes + IVA. Las ampliaciones de almacenamiento cuestan 39 € + IVA por 100 GB/mes. Los consumos variables y los desarrollos específicos se valoran según el proyecto. Precios + IVA; el impuesto aplicable se muestra antes de pagar.' : 'Pro Intelligence completo incluye la IA sin límite para el uso normal de la empresa, según sus condiciones de uso razonable. Las ampliaciones de almacenamiento, los consumos variables y los desarrollos específicos se valoran en la propuesta.'}</p>
         <p class="mt-3">Para comparar presupuestos más allá de la cuota, consulta nuestra guía sobre <a href="/blog/cuanto-cuesta-software-transporte/" class="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800">cuánto cuesta un software de transporte</a>.</p>
       </div>
-      )}
     </div>
   </section>
 
-  <section id="plan-autonomo" class="container-g pt-4 pb-0"><p>¿Eres autónomo con hasta 3 vehículos? TransGest Autónomo se contrata en la web, sin demo y sin puesta en marcha.</p><a class="button secondary" href="/transgest/autonomo/">Ver TransGest Autónomo</a></section>
   <PlanComparison plans={plans} />
   <section id="plan-planner" class="container-g py-12"><p>¿Necesitas gestionar un almacén? Planner es un producto independiente de Gauna.</p><a class="button secondary" href="/planner/">{publicPrices ? 'Ver Planner y su tarifa ↗' : 'Ver Planner ↗'}</a></section>
 
@@ -179,7 +188,7 @@ const schema = [
 
   <section class="py-20 md:py-24 bg-teal-900 text-white">
     <div class="container-g max-w-3xl text-center">
-      <h2 class="text-display-sm md:text-display-md font-medium leading-tight">¿Qué versión encaja con tu operativa?</h2>
+      <h2 class="text-display-sm md:text-display-md font-medium leading-tight">¿Qué tarifa encaja con tu operativa?</h2>
       <p class="mt-5 text-lg text-teal-50">Te mostramos TransGest con casos cercanos a tu empresa y definimos contigo el alcance adecuado.</p>
       <a href="/solicitar-demo/" class="mt-8 inline-flex items-center justify-center rounded-lg bg-amber-500 px-7 py-3.5 font-medium text-slate-950 hover:bg-amber-400 transition-colors">Solicitar una demo</a>
     </div>

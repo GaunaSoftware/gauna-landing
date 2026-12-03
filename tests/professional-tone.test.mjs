@@ -24,7 +24,8 @@ test('TransGest has one professional headline and retains its commercial model',
   assert.equal(headings[0][1].trim(), 'TransGest: software de gestión de transporte para empresas y autónomos');
   assert.ok(page.includes(`<p class="hero-tagline">${headline}</p>`));
   assert.ok(page.includes('canonical="/transgest/"'));
-  assert.ok(page.includes('Sin precio por usuario ni por número de vehículos.'));
+  // 03/12/2026: Go incluye 3 usuarios de oficina ampliables; lo que no se cobra en ningún plan de empresa son los vehículos.
+  assert.ok(page.includes('Sin precio por número de vehículos.'));
   assert.ok(page.includes('href="/solicitar-demo/"'));
 });
 
@@ -32,7 +33,7 @@ test('cost guide uses the same pricing-model wording without changing its title'
   const guide = read('src/content/blog/cuanto-cuesta-software-transporte.md');
   assert.match(guide, /^## La gestión profesional del transporte, con un modelo de precio diferente$/m);
   assert.ok(guide.includes('title: "Cuánto cuesta un software de transporte y qué comparar antes de contratarlo"'));
-  assert.ok(guide.includes('[versiones de TransGest](/transgest/precios/)'));
+  assert.ok(guide.includes('[precios de TransGest](/transgest/precios/)'));
 });
 
 test('the rejected price slogan is absent from authored site sources', () => {

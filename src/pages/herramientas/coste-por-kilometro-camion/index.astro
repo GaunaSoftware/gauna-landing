@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@/styles/sales.css';
+import '@/styles/tools.css';
+export const prerender = true;
+
+const title = 'Calculadora del coste por kilómetro de un camión | Gauna';
+const description = 'Calcula gratis cuánto te cuesta cada kilómetro de tu camión: amortización, conductor, dietas, seguros, gasóleo, AdBlue, neumáticos, mantenimiento y peajes. Y el precio mínimo con tu margen.';
+const fixedFields = [
+ ['purchase', 'Precio de compra del vehículo (€)', '130000'],
+ ['residual', 'Valor de venta al final (€)', '30000'],
+ ['years', 'Años que lo vas a usar', '6'],
+ ['financing', 'Intereses de la financiación al año (€)', '4000'],
+ ['driver', 'Coste del conductor al año (salario y Seguridad Social, €)', '42000'],
+ ['allowances', 'Dietas al año (€)', '9000'],
+ ['insurance', 'Seguros al año (€)', '7000'],
+ ['taxes', 'Impuestos, visados y tasas al año (€)', '1500'],
+ ['overhead', 'Parte de los gastos de oficina al año (€)', '6000'],
+];
+const variableFields = [
+ ['km', 'Kilómetros al año', '120000', '1'],
+ ['consumption', 'Consumo (litros cada 100 km)', '31', '0.1'],
+ ['fuelPrice', 'Precio del gasóleo (€/l, sin IVA)', '1.20', '0.001'],
+ ['adblue', 'AdBlue (€/km)', '0.010', '0.001'],
+ ['tyres', 'Neumáticos (€/km)', '0.035', '0.001'],
+ ['maintenance', 'Mantenimiento y reparaciones (€/km)', '0.060', '0.001'],
+ ['tolls', 'Peajes (€/km)', '0.040', '0.001'],
+];
+const faqs = [
+ { question: '¿Qué entra en el coste por kilómetro de un camión?', answer: 'Los costes fijos del año (amortización, financiación, conductor, dietas, seguros, impuestos y parte de la oficina) repartidos entre los kilómetros que haces, más los costes que dependen de cada kilómetro: gasóleo, AdBlue, neumáticos, mantenimiento y peajes.' },
+ { question: '¿Los valores que vienen puestos son oficiales?', answer: 'No. Son un ejemplo para que veas cómo funciona la calculadora. Pon los datos de tu camión para que el resultado sirva.' },
+ { question: '¿Cómo calculo el precio mínimo de un porte?', answer: 'Multiplica los kilómetros del viaje, incluidos los que haces en vacío, por el coste por kilómetro con margen que te da la calculadora.' },
+ { question: '¿Cuenta los kilómetros en vacío?', answer: 'Sí, si pones en «Kilómetros al año» todos los que hace el camión. El coste fijo se reparte entre todos ellos, también los que no se cobran.' },
+];
+const schema = [
+ { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora del coste por kilómetro de un camión', url: 'https://gauna.es/herramientas/coste-por-kilometro-camion/', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': 'https://gauna.es/#organization' }, inLanguage: 'es-ES' },
+ { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+];
+---
+<BaseLayout title={title} description={description} canonical="/herramientas/coste-por-kilometro-camion/" schema={schema} storefront="product">
+ <div class="storefront sales">
+  <section class="section">
+   <div class="section-heading"><p class="eyebrow">Herramienta gratuita</p><h1>Calculadora del coste por kilómetro de un camión</h1><p>Mete los datos de tu camión y descubre cuánto te cuesta cada kilómetro y a cuánto deberías cobrarlo. Los valores que vienen puestos son solo un ejemplo.</p></div>
+   <div class="tool">
+    <form class="tool-form" id="km-form" novalidate>
+     <fieldset><legend>Costes fijos del año</legend><div class="tool-grid">{fixedFields.map(([name, label, value]) => <label>{label}<input name={name} type="number" inputmode="decimal" min="0" step="1" value={value} /></label>)}</div></fieldset>
+     <fieldset><legend>Costes por kilómetro</legend><div class="tool-grid">{variableFields.map(([name, label, value, step]) => <label>{label}<input name={name} type="number" inputmode="decimal" min="0" step={step} value={value} /></label>)}</div></fieldset>
+     <fieldset><legend>Tu precio</legend><div class="tool-grid">
+      <label>Días de trabajo al año<input name="days" type="number" min="0" step="1" value="225" /></label>
+      <label>Margen que quieres ganar (%)<input name="margin" type="number" min="0" max="90" step="1" value="10" /></label>
+     </div></fieldset>
+    </form>
+    <div class="tool-result" aria-live="polite" id="km-result"></div>
+   </div>
+  </section>
+
+  <section class="section tool-explain">
+   <h2>Cómo se calcula</h2>
+   <p class="formula">Coste por km = costes fijos del año ÷ km al año + costes por km</p>
+   <p>La amortización es el precio de compra menos lo que esperas sacar al venderlo, dividido entre los años de uso. El gasóleo por kilómetro sale del consumo (litros cada 100 km) por el precio del litro. El precio con margen se calcula sobre el precio de venta: con un 10 % de margen, de cada 100 € que cobras, 10 son beneficio.</p>
+   <h2>Que el cálculo se haga solo</h2>
+   <p>En <a href="/transgest/">TransGest</a> el gasóleo, los peajes, las dietas y los kilómetros de cada viaje se suman a su servicio, y ves lo que deja cada cliente, ruta y camión sin rellenar esta hoja. <a href="/solicitar-demo/">Pide una demo</a> y te lo enseñamos con tus datos.</p>
+  </section>
+
+  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Sobre el coste por kilómetro.</h2></div>{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+ </div>
+</BaseLayout>
+<script>
+ import { costPerKm } from '../../../lib/transport-tools.mjs';
+ const form = document.getElementById('km-form') as HTMLFormElement;
+ const out = document.getElementById('km-result')!;
+ const eur = (n: number, d = 2) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+ const render = () => {
+  const r = costPerKm(Object.fromEntries(new FormData(form))) as any;
+  if (!r.ok) { out.innerHTML = '<p>Indica los kilómetros al año para ver el resultado.</p>'; return; }
+  out.innerHTML = `<p>Te cuesta cada kilómetro</p><p class="big">${eur(r.perKm, 3)}</p>
+   <dl><div><dt>Precio por km con un ${r.margin} % de margen</dt><dd>${eur(r.priceWithMargin, 3)}</dd></div>
+   <div><dt>Parte fija por km</dt><dd>${eur(r.fixedPerKm, 3)}</dd></div>
+   <div><dt>Parte variable por km</dt><dd>${eur(r.variablePerKm, 3)}</dd></div>
+   <div><dt>Coste total al año</dt><dd>${eur(r.annual, 0)}</dd></div>
+   ${r.perDay ? `<div><dt>Coste por día de trabajo</dt><dd>${eur(r.perDay, 0)}</dd></div>` : ''}</dl>`;
+ };
+ form.addEventListener('input', render); render();
+</script>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { FUEL_COEFFICIENTS } from '../../../lib/transport-tools.mjs';
+import '@/styles/sales.css';
+import '@/styles/tools.css';
+export const prerender = true;
+
+const title = 'Calculadora de la cláusula de gasóleo en el transporte (2026) | Gauna';
+const description = 'Calcula gratis la revisión del precio del transporte por la variación del gasóleo, con la fórmula de la Orden FOM/1882/2012 actualizada por el Real Decreto-ley 9/2026: ΔP = P × C × G / 100.';
+const faqs = [
+ { question: '¿Es obligatorio aplicar la cláusula de gasóleo?', answer: 'Sí. El artículo 38 de la Ley 15/2009, en la redacción del Real Decreto-ley 9/2026, obliga a revisar el precio cuando el gasóleo varía un 5 % o más entre la contratación y la realización del transporte (o un porcentaje menor si se pacta por escrito). Cualquier pacto en contra es nulo.' },
+ { question: '¿Qué pasa en los contratos de transporte continuado?', answer: 'En los contratos de transporte continuado el precio se revisa en cada periodo de facturación, con independencia del porcentaje de variación del gasóleo.' },
+ { question: '¿Qué precio del gasóleo hay que usar?', answer: 'El precio medio semanal que publica la Administración. Para la variación (G) se toma el precio sin IVA; si el vehículo tiene derecho a la devolución parcial del gasóleo profesional, sin descontar esa devolución. Para el coeficiente (C) se usa el precio antes de impuestos del día del transporte.' },
+ { question: '¿La revisión también puede bajar el precio?', answer: 'Sí. Si el gasóleo baja en la misma proporción, el obligado al pago puede exigir la reducción equivalente.' },
+ { question: '¿Cómo debe aparecer en la factura?', answer: 'La variación del precio debe reflejarse en la factura de forma desglosada.' },
+];
+const schema = [
+ { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de la cláusula de gasóleo', url: 'https://gauna.es/herramientas/clausula-gasoleo/', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': 'https://gauna.es/#organization' }, inLanguage: 'es-ES' },
+ { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+];
+---
+<BaseLayout title={title} description={description} canonical="/herramientas/clausula-gasoleo/" schema={schema} storefront="product">
+ <div class="storefront sales">
+  <section class="section">
+   <div class="section-heading"><p class="eyebrow">Herramienta gratuita</p><h1>Calculadora de la cláusula de gasóleo</h1><p>Calcula cuánto sube o baja el precio de un porte por la variación del gasóleo, con la fórmula vigente desde el Real Decreto-ley 9/2026.</p></div>
+   <div class="tool">
+    <form class="tool-form" id="fuel-form" novalidate>
+     <fieldset><legend>El porte</legend>
+      <label>Tipo de vehículo<select name="vehicle">{Object.entries(FUEL_COEFFICIENTS).map(([id, item]) => <option value={id}>{item.label}</option>)}</select></label>
+      <label>Precio del transporte pactado (€, sin IVA)<input name="price" type="number" inputmode="decimal" min="0" step="0.01" value="1000" /></label>
+     </fieldset>
+     <fieldset><legend>Precio medio semanal del gasóleo</legend>
+      <div class="tool-grid">
+       <label>Al contratar (€/l, sin IVA)<input name="fuelAtContract" type="number" inputmode="decimal" min="0" step="0.001" value="1.300" /></label>
+       <label>Al realizar el transporte (€/l, sin IVA)<input name="fuelAtTransport" type="number" inputmode="decimal" min="0" step="0.001" value="1.400" /></label>
+      </div>
+      <label>Precio antes de impuestos el día del transporte (€/l)<input name="preTaxAtTransport" type="number" inputmode="decimal" min="0" step="0.001" value="0.900" /><small>Decide el coeficiente C. Lo publica la Administración cada semana.</small></label>
+     </fieldset>
+     <fieldset><legend>Condiciones del contrato</legend>
+      <label>Umbral pactado (%)<input name="threshold" type="number" min="0" max="5" step="0.5" value="5" /><small>5 % por ley, o menos si lo habéis pactado por escrito.</small></label>
+      <label class="check"><input type="checkbox" name="continuous" /> Contrato de transporte continuado (se revisa en cada factura)</label>
+     </fieldset>
+    </form>
+    <div class="tool-result" aria-live="polite" id="fuel-result"></div>
+   </div>
+   <p class="tool-note">Resultado orientativo. Comprueba los precios publicados para tus fechas y, ante dudas sobre tu contrato, consulta con tu asesor.</p>
+  </section>
+
+  <section class="section tool-explain">
+   <h2>Cómo se calcula</h2>
+   <p class="formula">ΔP = P × C × G / 100</p>
+   <ul>
+    <li><strong>ΔP</strong>: lo que sube o baja el precio del transporte.</li>
+    <li><strong>P</strong>: el precio del transporte pactado al contratar.</li>
+    <li><strong>G</strong>: la variación en % del precio medio semanal del gasóleo entre la contratación y la realización del transporte.</li>
+    <li><strong>C</strong>: el coeficiente según el tipo de vehículo y el precio del gasóleo antes de impuestos el día del transporte.</li>
+   </ul>
+   <h2>Coeficiente C según el vehículo</h2>
+   <div class="table-scroll" role="region" aria-label="Coeficientes C" tabindex="0"><table><thead><tr><th>Vehículo</th><th>Precio antes de impuestos (€/l)</th><th>C</th></tr></thead><tbody>
+    {Object.values(FUEL_COEFFICIENTS).map((item) => item.tiers.map(([limit, c], i) => <tr>{i === 0 && <td rowspan="3">{item.label}</td>}<td>{i === 0 ? `Menos de ${String(limit).replace('.', ',')}` : limit === Infinity ? `${String(item.tiers[i - 1][0]).replace('.', ',')} o más` : `De ${String(item.tiers[i - 1][0]).replace('.', ',')} a menos de ${String(limit).replace('.', ',')}`}</td><td>{String(c).replace('.', ',')}</td></tr>))}
+   </tbody></table></div>
+   <p>Fuentes: artículo 38 de la Ley 15/2009 y condición 3.4 del anexo de la Orden FOM/1882/2012, en la redacción del Real Decreto-ley 9/2026, de 14 de abril (BOE de 15 de abril de 2026).</p>
+   <h2>Hazlo automático en cada factura</h2>
+   <p>En <a href="/facturacion-verifactu-transporte/">TransGest</a> los portes salen a factura desde el servicio. Si quieres ver cómo encaja la revisión del gasóleo en tu facturación, <a href="/solicitar-demo/">pide una demo</a>.</p>
+  </section>
+
+  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Sobre la cláusula de gasóleo.</h2></div>{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+ </div>
+</BaseLayout>
+<script>
+ import { fuelRevision } from '../../../lib/transport-tools.mjs';
+ const form = document.getElementById('fuel-form') as HTMLFormElement;
+ const out = document.getElementById('fuel-result')!;
+ const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+ const pct = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
+ const render = () => {
+  const d = new FormData(form);
+  const r = fuelRevision({ vehicle: d.get('vehicle'), price: d.get('price'), fuelAtContract: d.get('fuelAtContract'), fuelAtTransport: d.get('fuelAtTransport'), preTaxAtTransport: d.get('preTaxAtTransport'), threshold: d.get('threshold'), continuous: d.get('continuous') === 'on' } as never) as any;
+  if (!r.ok) { out.innerHTML = '<p>Rellena los precios para ver el resultado.</p>'; return; }
+  const sign = r.delta > 0 ? '+' : '';
+  out.innerHTML = `<span class="tag${r.applies ? '' : ' off'}">${r.applies ? 'Se aplica la revisión' : 'No llega al umbral'}</span>
+   <p>Revisión del precio</p><p class="big">${sign}${eur(r.delta)}</p>
+   <dl><div><dt>Nuevo precio del porte</dt><dd>${eur(r.newPrice)}</dd></div>
+   <div><dt>Variación del gasóleo (G)</dt><dd>${pct(r.G)}</dd></div>
+   <div><dt>Coeficiente (C)</dt><dd>${String(r.C).replace('.', ',')}</dd></div>
+   <div><dt>Umbral</dt><dd>${d.get('continuous') === 'on' ? 'Transporte continuado' : pct(r.threshold)}</dd></div></dl>`;
+ };
+ form.addEventListener('input', render); form.addEventListener('change', render); render();
+</script>
