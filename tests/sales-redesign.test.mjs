@@ -156,3 +156,12 @@ test('03/12/2026: every block costs 25 € and each plan includes its storage', 
  assert.deepEqual(catalog.plans.map((p) => p.storageIncludedGb), [5, 25, 100, 200]);
  assert.equal(catalog.extras.storage.monthly, 3900);
 });
+
+test('03/12/2026: Go includes 3 office users, each extra one 10 €/month; other plans ignore extra users', () => {
+ assert.equal(catalog.extras.user.monthly, 1000);
+ assert.deepEqual(catalog.plans.filter((p) => p.includedUsers).map((p) => [p.id, p.includedUsers]), [['go', 3]]);
+ const go = quote(catalog, {plan: 'go', full: true, extraUsers: 4, integration: false});
+ assert.equal(go.extrasMonthly, 4000);
+ assert.equal(go.firstYear.net, (16900 + 4000) * 12);
+ assert.equal(quote(catalog, {plan: 'pro', extraUsers: 4}).extrasMonthly, 0);
+});

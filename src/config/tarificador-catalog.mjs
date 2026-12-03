@@ -13,7 +13,7 @@ export const tarificadorCatalog = {
   {id:'autonomo',storageIncludedGb:5,name:'TransGest Autónomo',base:4900,annualFixed:49900,full:null,blocks:[],integration:0,storage:false,
    summary:'Hasta 3 vehículos y 2 usuarios. Pedidos, viajes, app del chófer, eCMR, facturación con VeriFactu y portal de cliente.',
    fullSummary:''},
-  {id:'go',storageIncludedGb:25,name:'TransGest Go',base:9900,full:16900,integration:150000,storage:true,
+  {id:'go',storageIncludedGb:25,includedUsers:3,name:'TransGest Go',base:9900,full:16900,integration:150000,storage:true,
    summary:'Vehículos ilimitados y 3 usuarios de oficina, ampliables. Pedidos, tráfico y planificador, app del chófer, DeCA y eCMR, facturación con VeriFactu, hojas de ruta y gastos por camión.',
    fullSummary:'Incluye además portal de cliente, colaboradores y subcontratas, y comercial y tarifas.',
    blocks:[
@@ -36,6 +36,8 @@ export const tarificadorCatalog = {
    blocks:[]},
  ],
  extras: {
+  // 03/12/2026: solo Go limita usuarios de oficina (3 incluidos). Los chóferes no cuentan.
+  user:{label:'Usuario de oficina extra',monthly:1000},
   storage:{label:'Ampliación documental de 100 GB',monthly:3900},
  },
 };

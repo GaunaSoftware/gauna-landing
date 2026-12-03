@@ -48,6 +48,10 @@ export function quote(catalog, input = {}) {
  const subscriptionAnnual = keep(annualList);
 
  const recurring = [];
+ if (plan.includedUsers) {
+  const users = int(input.extraUsers, 0, 200);
+  if (users) recurring.push({concept: `${catalog.extras.user.label} × ${users}`, monthly: users * catalog.extras.user.monthly});
+ }
  if (plan.storage) {
   const storage = int(input.storageBlocks, 0, 50);
   if (storage) recurring.push({concept: `${catalog.extras.storage.label} × ${storage}`, monthly: storage * catalog.extras.storage.monthly});

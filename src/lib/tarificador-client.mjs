@@ -32,6 +32,7 @@ export function installTarificador(document, window) {
    integration: data.get('integration') === 'on',
    integrationAmount: String(data.get('integrationAmount') ?? ''),
    storageBlocks: data.get('storageBlocks'),
+   extraUsers: data.get('extraUsers'),
    discount: data.get('discount'),
    notes: String(data.get('notes') || '').trim(),
    showInternal: data.get('showInternal') === 'on',
@@ -67,6 +68,9 @@ export function installTarificador(document, window) {
   form.integration.disabled = form.integrationAmount.disabled = included;
   $('integration-hint').textContent = included ? 'Incluida en el plan completo.' : 'Tarifa: ' + money(plan.integration) + '. Puedes ajustarla o quitarla.';
   form.querySelector('[data-for=extras]').hidden = !plan.storage;
+  form.querySelector('[data-for=users]').hidden = !plan.includedUsers;
+  $('users-hint').textContent = plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina. Cada extra: ${money(catalog.extras.user.monthly)}/mes. Los chóferes no cuentan.` : '';
+  $('users-hint').hidden = !plan.includedUsers;
 
   $('out-plan').textContent = plan.name;
   $('out-client').textContent = input.client ? 'Para ' + input.client : 'Cliente sin indicar';
@@ -115,6 +119,7 @@ export function installTarificador(document, window) {
 
   const conditions = [
    'Incluye ' + plan.storageIncludedGb + ' GB de almacenamiento documental.',
+   plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina; cada usuario extra, ${money(catalog.extras.user.monthly)}/mes. Los chóferes no cuentan como usuarios.` : '',
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
    annual ? 'Pago anual: un único pago al inicio de cada periodo, con un ' + catalog.annualDiscount + ' % de descuento sobre la suscripción. Las ampliaciones se facturan mensualmente.' : 'Pago mensual. Con pago anual, la suscripción tiene un ' + catalog.annualDiscount + ' % de descuento.',
    plan.storage ? 'Ampliación documental: ' + money(catalog.extras.storage.monthly) + '/mes por cada 100 GB.' : '',

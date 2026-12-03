@@ -124,6 +124,8 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
     <p class="hint" id="integration-hint"></p>
    </fieldset>
    <fieldset data-for="extras"><legend>Ampliaciones mensuales</legend>
+    <label data-for="users"><span class="l">Usuarios de oficina extra</span><input type="number" name="extraUsers" min="0" max="200" step="1" value="0" /></label>
+    <p class="hint" id="users-hint"></p>
     <label><span class="l">Bloques de 100 GB</span><input type="number" name="storageBlocks" min="0" max="50" step="1" value="0" /></label>
    </fieldset>
    <label><span class="l">Descuento comercial sobre la suscripción (%)</span><input type="number" name="discount" min="0" max="100" step="0.5" value="0" /></label>
