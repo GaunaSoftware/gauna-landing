@@ -20,8 +20,9 @@ const articles = {
     title: 'Qué es un TMS de transporte y para qué sirve',
     description: 'Qué es un TMS de transporte, qué funciones debería incluir y cuándo compensa implantar un software de gestión en una empresa de transporte.',
     category: 'gestion',
-    updatedDate: '2026-10-18',
-    requiredLinks: ['/deca-2026/', '/transgest/', '/transgest/precios/', '/solicitar-demo/', '/blog/cuanto-cuesta-software-transporte/'],
+    // 03/12/2026: enlaces a precios, páginas de funciones y calculadora.
+    updatedDate: '2026-12-03',
+    requiredLinks: ['/deca-2026/', '/transgest/', '/transgest/precios/', '/solicitar-demo/', '/blog/cuanto-cuesta-software-transporte/', '/app-conductores-transporte/', '/herramientas/coste-por-kilometro-camion/'],
   },
 };
 const layout = read('src/pages/blog/[...slug].astro');

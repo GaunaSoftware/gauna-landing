@@ -31,7 +31,7 @@ const seoUpdatedPages = new Map([
   ['/blog/deca-para-transportistas-y-flotas/', '2026-10-18'],
   ['/blog/deca-ecmr-diferencias/', '2026-11-19'],
   ['/blog/requisitos-tecnicos-deca-pdf-qr-url/', '2026-10-25'],
-  ['/blog/que-es-un-tms-transporte/', '2026-10-18'],
+  ['/blog/que-es-un-tms-transporte/', '2026-12-03'],
   ['/blog/digitalizacion-albaranes-transporte/', '2026-11-19'],
   ['/blog/e-cmr-carta-de-porte-electronica/', '2026-11-19'],
   ['/blog/', '2026-10-25'],

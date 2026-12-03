@@ -165,3 +165,29 @@ test('03/12/2026: Go includes 3 office users, each extra one 10 €/month; other
  assert.equal(go.firstYear.net, (16900 + 4000) * 12);
  assert.equal(quote(catalog, {plan: 'pro', extraUsers: 4}).extrasMonthly, 0);
 });
+
+test('herramientas: cláusula de gasóleo (RDL 9/2026) y coste por kilómetro', async () => {
+ const {fuelRevision, fuelCoefficient, costPerKm} = await import('../src/lib/transport-tools.mjs');
+ assert.equal(fuelCoefficient('a', 0.84), 0.3);
+ assert.equal(fuelCoefficient('a', 0.85), 0.4);
+ assert.equal(fuelCoefficient('a', 1.40), 0.5);
+ assert.equal(fuelCoefficient('d', 1.95), 0.3);
+ const up = fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.400', preTaxAtTransport: '0.900'});
+ assert.ok(up.applies);
+ assert.ok(Math.abs(up.G - 7.6923) < 1e-3);
+ assert.ok(Math.abs(up.delta - 1000 * 0.4 * up.G / 100) < 1e-9);
+ const small = fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900'});
+ assert.equal(small.applies, false); assert.equal(small.delta, 0);
+ assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900', continuous: true}).applies, true);
+ assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900', threshold: 2}).applies, true);
+ assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900', threshold: 9}).threshold, 5, 'The agreed threshold can only be lower than 5 %');
+ const down = fuelRevision({vehicle: 'b', price: '500', fuelAtContract: '1.500', fuelAtTransport: '1.400', preTaxAtTransport: '0.800'});
+ assert.ok(down.applies && down.delta < 0 && down.C === 0.2);
+ const km = costPerKm({purchase: '130000', residual: '30000', years: '5', driver: '40000', km: '100000', consumption: '30', fuelPrice: '1.2', tyres: '0.04', days: '200', margin: '10'});
+ assert.equal(km.fixedTotal, 20000 + 40000);
+ assert.ok(Math.abs(km.variablePerKm - (0.36 + 0.04)) < 1e-9);
+ assert.ok(Math.abs(km.perKm - (0.6 + 0.4)) < 1e-9);
+ assert.ok(Math.abs(km.priceWithMargin - 1 / 0.9) < 1e-9);
+ assert.equal(km.perDay, (60000 + 0.4 * 100000) / 200);
+ assert.equal(costPerKm({km: '0'}).ok, false);
+});

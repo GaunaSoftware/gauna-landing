@@ -1,0 +1,89 @@
+---
+// Formulario corto de demo en la home (03/12/2026): dos pasos y el mismo envío que /solicitar-demo/
+// (POST /api/contact, tipo «demo», con honeypot y Turnstile). No guarda nada en el navegador.
+import Honeypot from './Honeypot.astro';
+import Turnstile from './Turnstile.astro';
+---
+<form id="home-demo-form" class="home-demo-form" novalidate>
+ <div data-step="1">
+  <p class="form-step">Paso 1 de 2 · Tu flota</p>
+  <fieldset>
+   <legend>¿Cuántos vehículos tenéis?</legend>
+   <div class="choice-grid">
+    {['1', '2-5', '6-20', '21-50', 'Más de 50'].map((value, index) => <label class="choice"><input type="radio" name="vehicles" value={value} required checked={index === 2} /><span>{value === '1' ? '1 vehículo' : value === 'Más de 50' ? 'Más de 50' : `De ${value.replace('-', ' a ')}`}</span></label>)}
+   </div>
+  </fieldset>
+  <fieldset>
+   <legend>¿Cuándo os gustaría empezar?</legend>
+   <div class="choice-grid three">
+    {['Lo antes posible', 'En 1 a 3 meses', 'Solo estoy mirando'].map((value, index) => <label class="choice"><input type="radio" name="when" value={value} checked={index === 0} /><span>{value}</span></label>)}
+   </div>
+  </fieldset>
+  <button type="button" class="button full" data-next>Siguiente <span aria-hidden="true">→</span></button>
+ </div>
+ <div data-step="2" hidden>
+  <p class="form-step">Paso 2 de 2 · Tus datos</p>
+  <div class="field-grid">
+   <label><span>Nombre y apellidos *</span><input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+   <label><span>Empresa *</span><input type="text" name="company" autocomplete="organization" required maxlength="120" /></label>
+   <label><span>Teléfono</span><input type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
+   <label><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="160" /></label>
+  </div>
+  <p class="form-hint">Déjanos al menos un teléfono o un email.</p>
+  <Honeypot />
+  <Turnstile formId="home-demo-form" />
+  <label class="consent"><input type="checkbox" name="consent" required /> <span>Acepto que Gauna trate mis datos para gestionar mi solicitud y contactarme sobre TransGest. <a href="/politica-privacidad/">Política de privacidad</a>.</span></label>
+  <p class="form-error" role="alert" hidden></p>
+  <div class="form-actions">
+   <button type="button" class="button secondary" data-back>← Atrás</button>
+   <button type="submit" class="button" data-submit>Pedir demo gratuita</button>
+  </div>
+ </div>
+ <div data-done hidden class="form-done" role="status">
+  <p class="form-done-title">¡Recibido!</p>
+  <p>Te contactamos lo antes posible para concretar el día de la demo.</p>
+ </div>
+</form>
+<script>
+ const form = document.querySelector<HTMLFormElement>('#home-demo-form');
+ if (form) {
+  const step1 = form.querySelector<HTMLElement>('[data-step="1"]')!;
+  const step2 = form.querySelector<HTMLElement>('[data-step="2"]')!;
+  const done = form.querySelector<HTMLElement>('[data-done]')!;
+  const error = form.querySelector<HTMLElement>('.form-error')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+  form.querySelector('[data-next]')?.addEventListener('click', () => { step1.hidden = true; step2.hidden = false; form.querySelector<HTMLInputElement>('input[name="name"]')?.focus(); });
+  form.querySelector('[data-back]')?.addEventListener('click', () => { step2.hidden = true; step1.hidden = false; });
+  form.addEventListener('submit', async (event) => {
+   event.preventDefault();
+   if (submit.disabled) return;
+   const contact = ['phone', 'email'].map((name) => form.querySelector<HTMLInputElement>(`input[name="${name}"]`)!);
+   const hasContact = contact.some((input) => input.value.trim());
+   contact.forEach((input) => input.setCustomValidity(hasContact ? '' : 'Indica un teléfono o un email.'));
+   if (!form.reportValidity()) return;
+   const data = new FormData(form);
+   submit.disabled = true; submit.textContent = 'Enviando…'; error.hidden = true;
+   try {
+    if (form.querySelector('.cf-turnstile') && !data.get('turnstileToken')) throw new Error('Completa la verificación anti-spam antes de enviar');
+    const response = await fetch('/api/contact', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({
+      type: 'demo', name: data.get('name'), company: data.get('company'), email: data.get('email'), phone: data.get('phone'),
+      vehicles: data.get('vehicles'), sourcePage: '/',
+      message: `Solicitud desde el formulario de la home. Quiere empezar: ${data.get('when') || 'sin indicar'}.`,
+      website: data.get('website'), turnstileToken: data.get('turnstileToken'), startedAt: data.get('startedAt'),
+     }),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.success !== true) throw new Error(result?.error || 'No hemos podido confirmar el envío');
+    step2.hidden = true; done.hidden = false;
+   } catch (err) {
+    error.textContent = `No hemos podido enviar tu solicitud: ${(err instanceof Error ? err.message : 'error desconocido').replace(/\.+$/, '')}. Llámanos al 624 067 213 o escríbenos a hola@gauna.es.`;
+    error.hidden = false;
+    const token = form.querySelector<HTMLInputElement>('input[name="turnstileToken"]'); if (token) token.value = '';
+    const widget = form.querySelector<HTMLElement>('.cf-turnstile');
+    try { if (widget) (window as Window & {turnstile?: {reset: (el: HTMLElement) => void}}).turnstile?.reset(widget); } catch { /* script aún cargando */ }
+   } finally { submit.disabled = false; submit.textContent = 'Pedir demo gratuita'; }
+  });
+ }
+</script>

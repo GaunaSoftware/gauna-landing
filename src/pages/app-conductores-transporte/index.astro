@@ -1,0 +1,37 @@
+---
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/app-conductores-transporte/"
+ title="App para conductores de camión | TransGest"
+ description="App para los chóferes de tu empresa de transporte: viajes, jornada y kilómetros, documentos, fotos, gastos, firma de la entrega, DeCA y eCMR. Conectada con la oficina en tiempo real."
+ eyebrow="App del chófer"
+ h1="App para conductores de empresas de transporte"
+ lead="Tus chóferes reciben los viajes en el móvil, registran la jornada y los gastos, adjuntan albaranes y fotos y firman la entrega. La oficina lo ve al momento, sin llamadas."
+ points={['Para Android', 'Funciona con mala cobertura', 'Conectada con la oficina']}
+ image={{ src: '/media/transgest/pedidos.webp', alt: 'Pedidos y tráfico en TransGest con datos de demostración' }}
+ sectionsTitle="Todo lo que el chófer necesita, en una sola app."
+ sections={[
+  { title: 'Viajes y siguiente paso', text: 'Cada viaje con sus cargas, descargas, mapa y el paso que toca. El chófer marca lo que va haciendo y la oficina lo ve en el pedido.' },
+  { title: 'Jornada y kilómetros', text: 'Abre y cierra la jornada con el conjunto de tractora y remolque y la lectura del cuentakilómetros, para que los kilómetros cuadren.' },
+  { title: 'Albaranes y fotos', text: 'Escanea el albarán con la cámara al entregar y adjunta fotos o incidencias. Todo queda en el servicio, listo para facturar.' },
+  { title: 'Firma, DeCA y eCMR', text: 'Firma de la entrega en el móvil y acceso al documento de control y a la carta de porte electrónica del viaje.' },
+  { title: 'Gastos del viaje', text: 'Gasóleo, peajes, dietas y otros gastos con su ticket. Se suman al viaje para calcular lo que deja cada servicio.' },
+  { title: 'Sin cobertura, también', text: 'Si se pierde la señal, las acciones se guardan en el móvil y se envían solas cuando vuelve la conexión.' },
+ ]}
+ planNote="La app del chófer está en todas las tarifas: en Autónomo y Go, en su versión básica; en Pro y Pro Intelligence, completa. Los chóferes no cuentan como usuarios de oficina."
+ faqs={[
+  { question: '¿La app de conductores tiene coste por chófer?', answer: 'No. En Go, Pro y Pro Intelligence los vehículos son ilimitados y los chóferes no cuentan como usuarios de oficina, así que puedes dar acceso a todos sin que suba la cuota.' },
+  { question: '¿Funciona en iPhone?', answer: 'Hoy la app del chófer está disponible para Android. Si tu flota usa iPhone, pregúntanos en la demo cómo trabajar con ella.' },
+  { question: '¿Qué pasa si el conductor se queda sin cobertura?', answer: 'Lo que registra se guarda en el móvil y se envía automáticamente cuando recupera la conexión, sin perder datos.' },
+  { question: '¿El chófer puede ver el DeCA y el eCMR?', answer: 'Sí. Desde el viaje accede al documento de control y a la carta de porte electrónica, y firma la entrega en la propia app.' },
+  { question: '¿La oficina ve lo que hace el chófer?', answer: 'Sí. Los estados del viaje, los documentos, las fotos y los gastos aparecen en el pedido en cuanto el chófer los registra.' },
+ ]}
+ related={[
+  { href: '/blog/digitalizacion-albaranes-transporte/', label: 'Digitalización de albaranes' },
+  { href: '/blog/e-cmr-carta-de-porte-electronica/', label: 'Qué es el e-CMR' },
+  { href: '/software-deca/', label: 'Software DeCA' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>

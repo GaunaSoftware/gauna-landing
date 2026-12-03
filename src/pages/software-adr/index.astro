@@ -1,0 +1,34 @@
+---
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/software-adr/"
+ title="Software ADR para el transporte de mercancías peligrosas | TransGest"
+ description="Prepara los servicios ADR en TransGest: número ONU, línea del documento de transporte, exención de los 1.000 puntos y requisitos de placas, etiquetas, carné y vehículo."
+ eyebrow="Mercancías peligrosas (ADR)"
+ h1="Software ADR para empresas de transporte"
+ lead="Si mueves mercancías peligrosas, TransGest te ayuda a preparar cada servicio ADR: la línea del documento de transporte, el cálculo de los 1.000 puntos y lo que tienen que llevar el vehículo y el conductor."
+ points={['Acuerdo ADR 2025', 'Catálogo de números ONU', 'En el pedido y en la app']}
+ sectionsTitle="El ADR, dentro del servicio y no en un papel aparte."
+ sections={[
+  { title: 'Número ONU y clase', text: 'Catálogo con los números ONU más habituales en el transporte por carretera en España. Si uno no está, se introducen sus datos a mano.' },
+  { title: 'Línea del documento', text: 'La descripción de la mercancía para el documento de transporte se compone con el formato del ADR (número ONU, nombre, clase, grupo de embalaje y túnel).' },
+  { title: 'Regla de los 1.000 puntos', text: 'Calcula si el transporte puede acogerse a la exención parcial por cantidades, según la categoría de transporte de cada materia.' },
+  { title: 'Placas y etiquetas', text: 'Indica las placas naranja, etiquetas e instrucciones escritas que corresponden al servicio.' },
+  { title: 'Carné y vehículo', text: 'Comprueba el carné ADR del conductor y el certificado de aprobación del vehículo, con sus caducidades.' },
+  { title: 'También en la app', text: 'El chófer ve los datos ADR del viaje en la app, junto al resto de la documentación.' },
+ ]}
+ planNote="Es una herramienta de apoyo: el expedidor y el consejero de seguridad siguen siendo los responsables de la clasificación y del documento definitivo."
+ faqs={[
+  { question: '¿Qué versión del ADR usa TransGest?', answer: 'La del Acuerdo ADR 2025, obligatorio desde el 1 de julio de 2025.' },
+  { question: '¿Calcula la exención de los 1.000 puntos?', answer: 'Sí. Calcula los puntos según la categoría de transporte de cada materia e indica si el servicio puede acogerse a la exención parcial del apartado 1.1.3.6.' },
+  { question: '¿Sustituye al consejero de seguridad?', answer: 'No. Es una ayuda para preparar el servicio y el documento; la responsabilidad de la clasificación sigue siendo del expedidor y del consejero de seguridad.' },
+  { question: '¿Avisa de las caducidades del carné ADR?', answer: 'Sí. El carné ADR del conductor y el certificado de aprobación del vehículo se guardan con su fecha de caducidad y entran en los avisos de vencimientos.' },
+ ]}
+ related={[
+  { href: '/app-conductores-transporte/', label: 'App para conductores' },
+  { href: '/software-deca/', label: 'Software DeCA' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>

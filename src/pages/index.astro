@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PricingTiers from '@components/PricingTiers.astro';
 import DemoBooking from '@components/DemoBooking.astro';
+import HomeDemoForm from '@components/HomeDemoForm.astro';
 import { salesTiers, moneyFrom } from '../config/commerce.mjs';
 import '@/styles/sales.css';
 
@@ -28,13 +29,25 @@ const problems = [
 
 const modules = [
   ['Pedidos y tráfico', 'Servicios, cargas, rutas y estados en una mesa de tráfico visual.', '/transgest/#capacidades'],
-  ['App del chófer', 'Servicios, documentos, fotos, gastos y firma de la entrega desde el móvil.', '/transgest/#capacidades'],
+  ['App del chófer', 'Servicios, documentos, fotos, gastos y firma de la entrega desde el móvil.', '/app-conductores-transporte/'],
   ['DeCA digital', 'El documento de control con su PDF, QR y URL de inspección.', '/software-deca/'],
   ['eCMR', 'Carta de porte electrónica firmada en la entrega.', '/blog/e-cmr-carta-de-porte-electronica/'],
   ['Albaranes digitales', 'Escanea y archiva cada albarán con su servicio.', '/blog/digitalizacion-albaranes-transporte/'],
-  ['Facturación con VeriFactu', 'Facturas, cobros y vencimientos a partir del trabajo hecho.', '/transgest/#capacidades'],
+  ['Facturación con VeriFactu', 'Facturas, cobros y vencimientos a partir del trabajo hecho.', '/facturacion-verifactu-transporte/'],
   ['Rentabilidad y KPIs', 'Margen por cliente, viaje y vehículo, e informes para gerencia.', '/transgest/precios/#plan-pro'],
   ['Portal de cliente', 'Tus clientes ven sus servicios y documentos sin llamarte.', '/transgest/#capacidades'],
+];
+
+// 03/12/2026: funciones que no suelen venir en un programa de transporte (sin nombrar competidores).
+const extras = [
+  ['Usuarios ilimitados', 'En Pro y Pro Intelligence, toda la oficina dentro sin pagar por cada puesto.'],
+  ['Nóminas de los chóferes', 'Borrador de nómina con dietas por viaje, pagas extra, bajas e IRPF, y acceso para tu gestoría.'],
+  ['Contabilidad completa', 'Libros, bancos e impuestos en el mismo programa, sin exportar a otro.'],
+  ['Mercancías peligrosas (ADR)', 'Línea del documento de transporte, regla de los 1.000 puntos y requisitos del vehículo y del conductor.'],
+  ['Taller con app del mecánico', 'Mantenimientos, averías y neumáticos, con una app propia para el taller.'],
+  ['EDI con clientes y cargadores', 'Los pedidos de tus clientes grandes entran solos, sin teclearlos.'],
+  ['WhatsApp desde el pedido', 'Envía el viaje al chófer o el estado al cliente con un toque.'],
+  ['Grupajes y red de cargas', 'Agrupa envíos en un mismo viaje e intercambia cargas con tus colaboradores.'],
 ];
 
 const flow = [
@@ -124,7 +137,7 @@ const seoSchema = [
     <h1>Software de gestión para empresas de <em>transporte</em></h1>
     <p class="lead">Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Menos teléfono, menos papel y sabiendo lo que deja cada viaje.</p>
     <div class="sales-actions">
-     <a class="button" href="/solicitar-demo/">Pedir demo gratuita <span aria-hidden="true">→</span></a>
+     <a class="button" href="#demo">Pedir demo gratuita <span aria-hidden="true">→</span></a>
      <a class="button secondary" href="#precios">Ver precios</a>
      <DemoBooking label="Reservar en el calendario" />
     </div>
@@ -149,7 +162,7 @@ const seoSchema = [
    <div class="problem-grid">
     {problems.map((item) => <article class="problem-card"><h3>{item.quote}</h3><p>{item.text}</p><a href={item.link}>{item.label} <span aria-hidden="true">→</span></a></article>)}
    </div>
-   <div class="sales-actions"><a class="button" href="/solicitar-demo/">Verlo con mis servicios <span aria-hidden="true">→</span></a></div>
+   <div class="sales-actions"><a class="button" href="#demo">Verlo con mis servicios <span aria-hidden="true">→</span></a></div>
   </section>
 
   <section class="section modules-section" id="funciones">
@@ -157,6 +170,12 @@ const seoSchema = [
    <div class="module-grid">
     {modules.map(([title, text, href]) => <a class="module-card" href={href}><h3>{title}</h3><p>{text}</p></a>)}
    </div>
+  </section>
+
+  <section class="section extras-section" id="incluido">
+   <div class="section-heading"><p class="eyebrow">Incluido en TransGest</p><h2>Lo que no suele venir <span class="muted-heading">en un programa de transporte.</span></h2></div>
+   <div class="extras-grid">{extras.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
+   <p class="extras-note">Algunas funciones dependen de la tarifa o se añaden como bloque. <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
   </section>
 
   <section class="section flow-section" id="como-funciona">
@@ -202,16 +221,27 @@ const seoSchema = [
   <section class="section onboarding-section" id="primer-mes">
    <div class="section-heading centered"><p class="eyebrow">Empezar</p><h2>Cómo empezamos a trabajar contigo.</h2></div>
    <ol class="onboarding">{onboarding.map(([title, text], index) => <li><span class="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
-   <div class="sales-actions"><a class="button" href="/solicitar-demo/">Empezar con una demo <span aria-hidden="true">→</span></a></div>
+   <div class="sales-actions"><a class="button" href="#demo">Empezar con una demo <span aria-hidden="true">→</span></a></div>
   </section>
 
   <section class="section"><div class="resource-callout"><p class="eyebrow">Documentación digital</p><h2>DeCA 2026, con información clara.</h2><p>Consulta la guía sobre el Documento electrónico de Control Administrativo, los requisitos del PDF, el QR y la URL de inspección.</p><p>Para el resto de la documentación del servicio, lee nuestras guías de <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium underline underline-offset-4">digitalización de albaranes</a> y del <a href="/blog/e-cmr-carta-de-porte-electronica/" class="font-medium underline underline-offset-4">e-CMR o carta de porte electrónica</a>.</p><a class="button" href="/deca-2026/">Ver guía DeCA 2026 ↗</a></div></section>
+
+  <section class="section demo-section" id="demo">
+   <div class="demo-copy">
+    <p class="eyebrow">Demo gratuita</p>
+    <h2>Míralo funcionando con un caso como el tuyo.</h2>
+    <p>Cuéntanos cuántos vehículos tenéis y te enseñamos TransGest con servicios parecidos a los tuyos. Sin compromiso.</p>
+    <ul class="hero-checks"><li>Con tus propios ejemplos</li><li>Precio cerrado por escrito</li><li>Atención en castellano</li></ul>
+    <p class="demo-alt">¿Prefieres elegir tú el momento? <DemoBooking class="text-link" label="Reserva en el calendario" /> o llama al <a href="tel:+34624067213">624 067 213</a>.</p>
+   </div>
+   <HomeDemoForm />
+  </section>
 
   <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo que nos preguntan antes de ver una demo.</h2></div>{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
 
   <section class="closing-cta">
    <div class="wrap">
-    <h2>Míralo funcionando con un caso como el tuyo.</h2>
+    <h2>¿Hablamos de tu empresa?</h2>
     <p>Una demo gratuita y sin compromiso. Si prefieres hablar antes, llámanos o escríbenos por WhatsApp.</p>
     <div class="sales-actions">
      <a class="button light" href="/solicitar-demo/">Solicitar demo gratuita <span aria-hidden="true">→</span></a>
