@@ -113,3 +113,8 @@
 }
 .storefront .tier-highlight li{color:#e3eee7}
 .storefront #coste-transgest h2{font-size:20px;letter-spacing:-.02em;line-height:1.3}
+.storefront .tier-price-note strong{font-weight:650;color:inherit}
+.storefront .tier-full-title{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:650;margin-top:18px;color:var(--forest)}
+.storefront .tier-highlight .tier-full-title{color:var(--orange)}
+.storefront .tier ul.tier-full{margin-top:10px}
+.storefront .tier ul.tier-full li::before{background-color:#fbefe1}

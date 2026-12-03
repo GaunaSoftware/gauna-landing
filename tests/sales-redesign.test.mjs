@@ -13,7 +13,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const walk = (dir) => readdirSync(dir).flatMap((name) => { const p = join(dir, name); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const srcFiles = walk(new URL('src', root).pathname);
 
-test('four public tiers: Autónomo fixed at 49 €, the rest «desde», only Pro Intelligence recommended', () => {
+test('four public tiers: Autónomo fixed at 49 €, the rest «desde» with a full-plan price', () => {
  assert.deepEqual(salesTiers.map((t) => t.id), ['autonomo', 'go', 'pro', 'intelligence']);
  const autonomo = salesTiers[0];
  assert.equal(autonomo.fixed, true);
@@ -21,9 +21,11 @@ test('four public tiers: Autónomo fixed at 49 €, the rest «desde», only Pro
  assert.equal(autonomo.from, commercePlan('autonomo').monthly, 'Autónomo shows the price that is charged online');
  assert.equal(autonomo.annual, commercePlan('autonomo').annual);
  assert.equal(salesTiers.filter((t) => t.fixed).length, 1);
- assert.equal(salesTiers[1].from, transgestPriceFrom, 'The «desde» of Go is the one already published in the FAQ');
+ // 03/12/2026: Go 99/169, Pro 279/349, Pro Intelligence 379/479 (desde / completo).
+ assert.deepEqual(salesTiers.slice(1).map((t) => [t.from, t.full]), [[9900, 16900], [27900, 34900], [37900, 47900]]);
+ assert.equal(salesTiers[1].from, transgestPriceFrom, 'The «desde» of Go is the published one');
  assert.deepEqual(salesTiers.filter((t) => t.highlight).map((t) => t.name), ['Pro Intelligence']);
- assert.equal(moneyFrom(4900), '49 €');
+ assert.equal(moneyFrom(4900), '49\u00a0€');
 });
 
 test('the pricing component takes every amount from the config', () => {
@@ -52,33 +54,41 @@ test('navigation: «Precios» instead of a products tab', () => {
  for (const file of srcFiles) assert.doesNotMatch(readFileSync(file, 'utf8'), /Otros productos|href="\/#productos"/, file);
 });
 
-test('tarificador: list prices, annual −15 %, integration and extras', () => {
- const go = quote(catalog, {plan: 'go', origin: 'directa', billing: 'annual'});
- assert.equal(go.subscription.annual, 172380);
+test('tarificador: base, blocks, full plan, annual −15 %, integration and extras', () => {
+ const go = quote(catalog, {plan: 'go', billing: 'monthly'});
+ assert.equal(go.list.monthly, 9900);
  assert.equal(go.oneOffTotal, 150000);
- assert.equal(go.firstPayment.net, 172380 + 150000);
- assert.equal(go.firstYear.vat, Math.round((172380 + 150000) * 0.21));
 
- const proCanal = quote(catalog, {plan: 'pro', origin: 'canal', billing: 'monthly', integration: false, storageBlocks: 2});
- assert.equal(proCanal.subscription.monthly, 53900);
- assert.equal(proCanal.oneOffTotal, 0);
- assert.equal(proCanal.extrasMonthly, 7800);
- assert.equal(proCanal.firstYear.net, (53900 + 7800) * 12);
- assert.equal(proCanal.annualSaving, 53900 * 12 - 549780);
+ const goBlocks = quote(catalog, {plan: 'go', blocks: ['portal', 'comercial']});
+ assert.equal(goBlocks.list.monthly, 9900 + 2500 + 2500);
+ assert.equal(goBlocks.full, false);
 
- const intelligence = quote(catalog, {plan: 'intelligence', origin: 'directa', billing: 'monthly', aiBlocks: 2, integrationAmount: '900'});
- assert.equal(intelligence.subscription.monthly, 47900);
+ // Todos los bloques sueltos = plan completo, al precio del completo.
+ const goAll = quote(catalog, {plan: 'go', blocks: ['portal', 'colaboradores', 'comercial']});
+ assert.equal(goAll.full, true);
+ assert.equal(goAll.list.monthly, 16900);
+
+ const proThree = quote(catalog, {plan: 'pro', blocks: ['taller', 'almacen', 'nominas']});
+ assert.equal(proThree.list.monthly, 27900 + 7500);
+ assert.equal(proThree.fullIsCheaper, true, 'Warn when the full plan is cheaper than the chosen blocks');
+
+ const intelligence = quote(catalog, {plan: 'intelligence', full: true, billing: 'annual', storageBlocks: 2});
+ assert.equal(intelligence.list.monthly, 47900);
+ assert.equal(intelligence.subscription.annual, Math.round(47900 * 12 * 0.85));
  assert.deepEqual(intelligence.oneOff, [{concept: 'Integración estándar', amount: 0, included: true}]);
- assert.equal(intelligence.extrasMonthly, 9800);
+ assert.equal(intelligence.extrasMonthly, 7800);
+ assert.equal(intelligence.firstPayment.net, Math.round(47900 * 12 * 0.85) + 7800);
 
- const go2 = quote(catalog, {plan: 'go', aiBlocks: 3});
- assert.equal(go2.extrasMonthly, 0, 'Extra AI blocks only exist with Pro Intelligence');
+ const intelligenceBase = quote(catalog, {plan: 'intelligence', full: false});
+ assert.equal(intelligenceBase.list.monthly, 37900);
+ assert.equal(intelligenceBase.oneOffTotal, 150000, 'Integration is only included in the full plan');
 
- const autonomo = quote(catalog, {plan: 'autonomo', billing: 'annual', aiBlocks: 2, storageBlocks: 2});
+ const autonomo = quote(catalog, {plan: 'autonomo', billing: 'annual', full: true, storageBlocks: 2});
  assert.equal(autonomo.subscription.annual, 49900);
+ assert.equal(autonomo.full, false);
  assert.equal(autonomo.extrasMonthly + autonomo.oneOffTotal, 0);
 
- const discounted = quote(catalog, {plan: 'pro', discount: '10', integrationAmount: '1.200,50', customLines: [{concept: 'Móviles', amount: '300', recurring: false}, {concept: 'Soporte', amount: '20', recurring: true}, {concept: '', amount: '99'}]});
+ const discounted = quote(catalog, {plan: 'pro', full: true, discount: '10', integrationAmount: '1.200,50', customLines: [{concept: 'Móviles', amount: '300', recurring: false}, {concept: 'Soporte', amount: '20', recurring: true}, {concept: '', amount: '99'}]});
  assert.equal(discounted.subscription.monthly, 31410);
  assert.equal(discounted.oneOffTotal, 120050 + 30000);
  assert.equal(discounted.extrasMonthly, 2000);
@@ -86,15 +96,15 @@ test('tarificador: list prices, annual −15 %, integration and extras', () => {
  assert.equal(parseEuros('1500.5'), 150050);
  assert.equal(parseEuros('1.500,50 €'), 150050);
  assert.equal(parseEuros('-3'), 0);
- assert.equal(euros(172380), '1.723,80 €');
+ assert.equal(euros(172380), '1.723,80\u00a0€');
 });
 
-test('every catalog annual price is twelve months minus 15 %', () => {
- for (const plan of catalog.plans.filter((p) => p.id !== 'autonomo')) {
-  for (const origin of ['directa', 'canal']) {
-   const {monthly, annual} = plan.prices[origin];
-   assert.equal(annual, Math.round(monthly * 12 * 0.85), `${plan.id} ${origin}`);
-  }
+test('catalog matches the public tiers and every full plan is cheaper than its blocks added up', () => {
+ for (const tier of salesTiers) {
+  const plan = catalog.plans.find((p) => p.id === tier.id);
+  assert.equal(plan.base, tier.from, tier.id);
+  assert.equal(plan.full, tier.full ?? null, tier.id);
+  if (plan.full && plan.blocks.length) assert.ok(plan.base + plan.blocks.reduce((s, b) => s + b.monthly, 0) > plan.full, tier.id);
  }
 });
 

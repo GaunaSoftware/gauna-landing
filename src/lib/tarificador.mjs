@@ -26,32 +26,34 @@ export const euros = (amount) => {
 
 /**
  * @param catalog tarificadorCatalog
- * @param input {plan, origin:'directa'|'canal', billing:'monthly'|'annual', integration:boolean,
- *   integrationAmount?:string, aiBlocks, storageBlocks, discount (% sobre la suscripción),
+ * @param input {plan, billing:'monthly'|'annual', full:boolean (plan completo), blocks:[ids],
+ *   integration:boolean, integrationAmount?:string, storageBlocks, discount (% sobre la suscripción),
  *   customLines:[{concept, amount, recurring:boolean}]}
  */
 export function quote(catalog, input = {}) {
  const plan = catalog.plans.find((item) => item.id === input.plan) || catalog.plans[0];
- const origin = input.origin === 'canal' ? 'canal' : 'directa';
  const billing = input.billing === 'annual' ? 'annual' : 'monthly';
- const price = plan.prices[origin];
  const discount = percent(input.discount);
  const keep = (amount) => Math.round(amount * (100 - discount) / 100);
 
- const monthlyList = price.monthly;
- const annualList = price.annual;
+ const wanted = new Set(Array.isArray(input.blocks) ? input.blocks : []);
+ const full = Boolean(plan.full) && (input.full === true || (plan.blocks.length > 0 && plan.blocks.every((b) => wanted.has(b.id))));
+ const blocks = full ? [] : plan.blocks.filter((b) => wanted.has(b.id));
+ const blocksMonthly = blocks.reduce((sum, b) => sum + b.monthly, 0);
+ const monthlyList = full ? plan.full : plan.base + blocksMonthly;
+ // Con los bloques sueltos por encima del plan completo, conviene ofrecer el completo.
+ const fullIsCheaper = !full && Boolean(plan.full) && blocks.length > 0 && monthlyList >= plan.full;
+ const annualList = plan.annualFixed && !blocks.length ? plan.annualFixed : Math.round(monthlyList * 12 * (100 - catalog.annualDiscount) / 100);
  const subscriptionMonthly = keep(monthlyList);
  const subscriptionAnnual = keep(annualList);
 
  const recurring = [];
- if (plan.extras) {
-  const ai = int(input.aiBlocks, 0, 50), storage = int(input.storageBlocks, 0, 50);
-  // Las consultas de IA extra solo existen en la tarifa que incluye IA.
-  if (ai && plan.aiQueries) recurring.push({concept: `${catalog.extras.ai.label} × ${ai}`, monthly: ai * catalog.extras.ai.monthly});
+ if (plan.storage) {
+  const storage = int(input.storageBlocks, 0, 50);
   if (storage) recurring.push({concept: `${catalog.extras.storage.label} × ${storage}`, monthly: storage * catalog.extras.storage.monthly});
  }
  const oneOff = [];
- if (plan.integrationIncluded) {
+ if (full && plan.integrationInFull) {
   oneOff.push({concept: 'Integración estándar', amount: 0, included: true});
  } else if (plan.integration && input.integration !== false) {
   const amount = input.integrationAmount === undefined || input.integrationAmount === '' ? plan.integration : cents(input.integrationAmount);
@@ -74,7 +76,7 @@ export function quote(catalog, input = {}) {
  const annualSaving = subscriptionMonthly * 12 - subscriptionAnnual;
 
  return {
-  plan, origin, billing, discount,
+  plan, billing, discount, full, blocks, fullIsCheaper,
   list: {monthly: monthlyList, annual: annualList},
   subscription: {monthly: subscriptionMonthly, annual: subscriptionAnnual, monthlyEquivalent: Math.round(subscriptionAnnual / 12), year: subscriptionYear},
   recurring, extrasMonthly, oneOff, oneOffTotal,

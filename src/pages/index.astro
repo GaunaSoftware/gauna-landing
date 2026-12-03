@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PricingTiers from '@components/PricingTiers.astro';
-import { salesTiers, moneyFrom, transgestPriceFrom } from '../config/commerce.mjs';
+import { salesTiers, moneyFrom } from '../config/commerce.mjs';
 import '@/styles/sales.css';
 
 // 03/12/2026: la home pasa de presentación corporativa a página de venta de TransGest.
@@ -59,12 +59,12 @@ const onboarding = [
 
 const faqs = [
   { question: '¿Qué es TransGest?', answer: 'TransGest es un software de gestión para empresas de transporte (un TMS) creado por Gauna Software en Elche. Reúne pedidos, tráfico, app del chófer, documentación (DeCA, eCMR, albaranes), facturación con VeriFactu, portal de cliente y análisis de rentabilidad en un solo programa en la nube.' },
-  { question: '¿Cuánto cuesta TransGest?', answer: `Hay cuatro tarifas: Autónomo por ${lowest} al mes + IVA, y Go, Pro y Pro Intelligence desde ${moneyFrom(transgestPriceFrom)}, ${moneyFrom(salesTiers[2].from)} y ${moneyFrom(salesTiers[3].from)} al mes + IVA. El precio final de Go, Pro y Pro Intelligence se concreta en una propuesta tras la demo. Con pago anual, la suscripción tiene un 15 % de descuento.` },
+  { question: '¿Cuánto cuesta TransGest?', answer: `Autónomo cuesta ${lowest} al mes + IVA. Go parte de ${moneyFrom(salesTiers[1].from)} (${moneyFrom(salesTiers[1].full)} el plan completo), Pro de ${moneyFrom(salesTiers[2].from)} (${moneyFrom(salesTiers[2].full)} completo) y Pro Intelligence de ${moneyFrom(salesTiers[3].from)} (${moneyFrom(salesTiers[3].full)} completo, con IA sin límite para el uso normal), al mes + IVA. Puedes empezar por la base y añadir solo los bloques que uses. Con pago anual, la suscripción tiene un 15 % de descuento.` },
   { question: '¿Se paga por usuario o por vehículo?', answer: 'No en Go, Pro y Pro Intelligence: los usuarios y los vehículos son ilimitados. Solo la tarifa Autónomo tiene un límite de 3 vehículos y 2 usuarios.' },
   { question: '¿Sirve para autónomos?', answer: `Sí. TransGest Autónomo cuesta ${lowest} al mes + IVA, se contrata en la web sin demo y sin coste de puesta en marcha, y no tiene permanencia.` },
   { question: '¿Incluye app para los chóferes?', answer: 'Sí. Los chóferes reciben los servicios en el móvil, adjuntan documentos y fotos, registran gastos y firman la entrega. La oficina lo ve al momento.' },
   { question: '¿TransGest hace el DeCA y el eCMR?', answer: 'Sí. El DeCA y la carta de porte electrónica (eCMR) se generan a partir de los datos del servicio y quedan guardados en su expediente.' },
-  { question: '¿Cómo es la puesta en marcha?', answer: 'Revisamos tu operativa, configuramos el programa, cargamos tus datos de partida y formamos al equipo. En Pro Intelligence va incluida; en Go y Pro se concreta en la propuesta.' },
+  { question: '¿Cómo es la puesta en marcha?', answer: 'Revisamos tu operativa, configuramos el programa, cargamos tus datos de partida y formamos al equipo. Las condiciones se concretan en la propuesta; en Pro Intelligence completo la integración estándar va incluida.' },
   { question: '¿Se conecta con mi programa de contabilidad o ERP?', answer: 'Sí, mediante integraciones. La integración estándar y las conexiones específicas se presupuestan según el programa que uses.' },
 ];
 

@@ -49,6 +49,9 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .check{display:flex;gap:8px;align-items:center;font-size:14px}
   .hint{font-size:12px;color:var(--muted);margin:0}
+  .hint.warn{color:#8a5a1e}
+  .block-row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+  .block-row span:last-child{color:var(--muted);white-space:nowrap}
   .custom{display:grid;gap:8px}
   .custom-line{display:grid;grid-template-columns:1fr 100px 92px 30px;gap:6px;align-items:center}
   .custom-line select,.custom-line input{padding:7px 8px;font-size:13px}
@@ -80,6 +83,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
   .conditions li{margin:4px 0}
   .notes{white-space:pre-wrap;font-size:14px;margin-top:8px}
   .internal{display:inline-block;font-size:11px;background:#fdf1e3;color:#8a5a1e;border-radius:999px;padding:3px 9px;margin-top:10px}
+  [hidden]{display:none!important}
   #copied{font-size:12px;color:var(--forest)}
   @media screen and (max-width:900px){main{grid-template-columns:1fr;padding:14px}form{position:static}.sheet{padding:26px 20px}.kpis{grid-template-columns:1fr}}
   @media print{
@@ -103,8 +107,13 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    <fieldset><legend>Tarifa</legend>
     <select name="plan" aria-label="Tarifa">{catalog.plans.map((plan) => <option value={plan.id} selected={plan.id === 'pro'}>{plan.name}</option>)}</select>
    </fieldset>
-   <fieldset><legend>Origen comercial</legend>
-    <div class="seg"><label><input type="radio" name="origin" value="directa" checked /><span>Directa</span></label><label><input type="radio" name="origin" value="canal" /><span>Canal</span></label></div>
+   <fieldset data-for="mode"><legend>Modalidad</legend>
+    <div class="seg"><label><input type="radio" name="mode" value="base" /><span>Base y bloques</span></label><label><input type="radio" name="mode" value="full" checked /><span>Plan completo</span></label></div>
+    <p class="hint" id="mode-hint"></p>
+   </fieldset>
+   <fieldset data-for="blocks"><legend>Bloques</legend>
+    <div id="block-list" class="custom"></div>
+    <p class="hint" id="blocks-hint"></p>
    </fieldset>
    <fieldset><legend>Forma de pago</legend>
     <div class="seg"><label><input type="radio" name="billing" value="monthly" checked /><span>Mensual</span></label><label><input type="radio" name="billing" value="annual" /><span>Anual (−{catalog.annualDiscount} %)</span></label></div>
@@ -115,10 +124,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
     <p class="hint" id="integration-hint"></p>
    </fieldset>
    <fieldset data-for="extras"><legend>Ampliaciones mensuales</legend>
-    <div class="row">
-     <label data-for="ai"><span class="l">Bloques IA (500)</span><input type="number" name="aiBlocks" min="0" max="50" step="1" value="0" /></label>
-     <label><span class="l">Bloques 100 GB</span><input type="number" name="storageBlocks" min="0" max="50" step="1" value="0" /></label>
-    </div>
+    <label><span class="l">Bloques de 100 GB</span><input type="number" name="storageBlocks" min="0" max="50" step="1" value="0" /></label>
    </fieldset>
    <label><span class="l">Descuento comercial sobre la suscripción (%)</span><input type="number" name="discount" min="0" max="100" step="0.5" value="0" /></label>
    <fieldset><legend>Otros conceptos</legend>

@@ -6,14 +6,15 @@ import {stripeCatalog} from './stripe-catalog.mjs';
 export const publicPrices = false;
 export const onlinePayments = false;
 // Precio «desde» que se muestra en las preguntas frecuentes (céntimos, sin IVA).
-export const transgestPriceFrom = 16900;
-// 03/12/2026: la web enseña las cuatro tarifas con precio «desde» (céntimos, sin IVA).
-// Autónomo es un precio fijo y se contrata en la web; el resto se concreta en una propuesta tras la demo.
+export const transgestPriceFrom = 9900;
+// 03/12/2026: la web enseña las cuatro tarifas con precio «desde» (base) y el del plan completo
+// (base con todos sus bloques). Céntimos, sin IVA. Autónomo es un precio fijo y se contrata en la web;
+// el resto se concreta en una propuesta tras la demo.
 export const salesTiers = [
  {id:'autonomo',name:'Autónomo',from:4900,annual:49900,fixed:true},
- {id:'go',name:'Go',from:16900},
- {id:'pro',name:'Pro',from:34900},
- {id:'intelligence',name:'Pro Intelligence',from:47900,highlight:true},
+ {id:'go',name:'Go',from:9900,full:16900},
+ {id:'pro',name:'Pro',from:27900,full:34900},
+ {id:'intelligence',name:'Pro Intelligence',from:37900,full:47900,highlight:true},
 ];
 // «Desde 169 €»: sin céntimos cuando el importe es redondo.
 export const moneyFrom = cents => money(cents).replace(/,00(?=\u00a0€)/,'');

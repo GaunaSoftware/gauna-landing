@@ -1,19 +1,40 @@
 // Tarifa interna para el tarificador privado (/tarificador/). Céntimos de euro, sin IVA.
 // Solo se importa en el servidor: no debe usarse desde un <script> del navegador ni desde páginas públicas.
-// Fuentes: catálogo comercial de TransGest (directa y canal, 24/09/2026), tarifa de octubre de 2026
-// y plan Autónomo (26/11/2026). Pago anual: 15 % de descuento solo en la suscripción.
+// 03/12/2026: cada plan tiene una base («desde»), bloques que se suman y un plan completo (base con todos
+// sus bloques) más barato que sumarlos sueltos. Pago anual: 15 % de descuento solo en la suscripción
+// (Autónomo: 499 € al año fijo). Los bloques corresponden a módulos de TransGest; su reparto está
+// pendiente de confirmar antes de activarlos en la app.
 export const tarificadorCatalog = {
  vatRate: 21,
  annualDiscount: 15,
  validityDays: 30,
  plans: [
-  {id:'autonomo',name:'TransGest Autónomo',prices:{directa:{monthly:4900,annual:49900},canal:{monthly:4900,annual:49900}},integration:0,integrationIncluded:false,aiQueries:0,extras:false,summary:'Hasta 3 vehículos y 2 usuarios. Pedidos, viajes, app del chófer, eCMR, facturación con VeriFactu y portal de cliente.'},
-  {id:'go',name:'TransGest Go',prices:{directa:{monthly:16900,annual:172380},canal:{monthly:25900,annual:264180}},integration:150000,integrationIncluded:false,aiQueries:0,extras:true,summary:'Usuarios y vehículos ilimitados. Operativa esencial, app del chófer básica, documentación, facturación, importación y portal de cliente.'},
-  {id:'pro',name:'TransGest Pro',prices:{directa:{monthly:34900,annual:355980},canal:{monthly:53900,annual:549780}},integration:150000,integrationIncluded:false,aiQueries:0,extras:true,summary:'Usuarios y vehículos ilimitados. Todo Go más control integral, facturación avanzada, KPIs, rentabilidad e informes.'},
-  {id:'intelligence',name:'TransGest Pro Intelligence',prices:{directa:{monthly:47900,annual:488580},canal:{monthly:95900,annual:978180}},integration:0,integrationIncluded:true,aiQueries:1000,extras:true,summary:'Usuarios y vehículos ilimitados. Todo Pro más automatización e inteligencia artificial, con 1.000 consultas de IA al mes. Integración estándar incluida.'},
+  {id:'autonomo',name:'TransGest Autónomo',base:4900,annualFixed:49900,full:null,blocks:[],integration:0,storage:false,
+   summary:'Hasta 3 vehículos y 2 usuarios. Pedidos, viajes, app del chófer, eCMR, facturación con VeriFactu y portal de cliente.',
+   fullSummary:''},
+  {id:'go',name:'TransGest Go',base:9900,full:16900,integration:150000,storage:true,
+   summary:'Usuarios ilimitados. Pedidos, tráfico y planificador, app del chófer, DeCA y eCMR, facturación con VeriFactu, hojas de ruta y gastos por camión.',
+   fullSummary:'Incluye además portal de cliente, colaboradores y subcontratas, y comercial y tarifas.',
+   blocks:[
+    {id:'portal',label:'Portal de cliente',monthly:2500},
+    {id:'colaboradores',label:'Colaboradores y subcontratas',monthly:2900},
+    {id:'comercial',label:'Comercial y tarifas',monthly:2500},
+   ]},
+  {id:'pro',name:'TransGest Pro',base:27900,full:34900,integration:150000,storage:true,
+   summary:'Usuarios ilimitados. Todo Go completo más control de incidencias, KPIs, informes y rentabilidad, facturación avanzada y tesorería.',
+   fullSummary:'Incluye además taller y mantenimiento, almacén y grupajes, nóminas y personal, y contabilidad.',
+   blocks:[
+    {id:'taller',label:'Taller y mantenimiento',monthly:2500},
+    {id:'almacen',label:'Almacén y grupajes',monthly:2500},
+    {id:'nominas',label:'Nóminas y personal',monthly:2500},
+    {id:'contabilidad',label:'Contabilidad',monthly:2500},
+   ]},
+  {id:'intelligence',name:'TransGest Pro Intelligence',base:37900,full:47900,integration:150000,integrationInFull:true,storage:true,
+   summary:'Usuarios ilimitados. Todo Pro completo, con todos sus bloques, más asistente de inteligencia artificial.',
+   fullSummary:'Incluye además IA sin límite para el uso normal de la empresa (condiciones de uso razonable), automatización de pedidos y documentos e integración estándar.',
+   blocks:[]},
  ],
  extras: {
-  ai:{label:'Bloque de 500 consultas de IA',monthly:4900},
   storage:{label:'Ampliación documental de 100 GB',monthly:3900},
  },
 };
