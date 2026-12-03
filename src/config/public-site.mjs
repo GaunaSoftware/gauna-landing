@@ -3,7 +3,7 @@ export const CLIENT_PORTAL_URL = 'https://transgest.app/';
 
 // Reserva de demo en calendario (Calendly u otro), como alternativa al formulario.
 // Vacío = no se muestra el botón. Solo enlaces https; se abre en una pestaña nueva, sin scripts de terceros.
-export const DEMO_BOOKING_URL = 'https://calendly.com/hola-gauna/demo-de-transgest';
+export const DEMO_BOOKING_URL = 'https://calendly.com/hola-gauna/demo-transgest';
 export const demoBookingUrl = (url = DEMO_BOOKING_URL) => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(url) ? url : '';
 
 export const DECA_RESOURCES = [
