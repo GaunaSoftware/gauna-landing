@@ -138,3 +138,15 @@ test('tarificador stays private: server-rendered, noindex, unlinked, catalog onl
  for (const file of srcFiles.filter((f) => !f.includes('/tarificador'))) assert.doesNotMatch(readFileSync(file, 'utf8'), /href="\/tarificador/, file);
  assert.match(read('astro.config.mjs'), /!pathname\.startsWith\('\/tarificador\/'\)/, 'Excluded from the sitemap');
 });
+
+test('demo booking: only valid https links, hidden while empty, no third-party scripts', async () => {
+ const {demoBookingUrl, DEMO_BOOKING_URL} = await import('../src/config/public-site.mjs');
+ assert.equal(demoBookingUrl(''), '');
+ assert.equal(demoBookingUrl('javascript:alert(1)'), '');
+ assert.equal(demoBookingUrl('http://calendly.com/gauna/demo'), '');
+ assert.equal(demoBookingUrl('https://calendly.com/gauna/demo'), 'https://calendly.com/gauna/demo');
+ assert.equal(demoBookingUrl(), demoBookingUrl(DEMO_BOOKING_URL));
+ const component = read('src/components/DemoBooking.astro');
+ assert.match(component, /target="_blank" rel="noopener noreferrer"/);
+ assert.doesNotMatch(component, /<script|assets\.calendly\.com/);
+});

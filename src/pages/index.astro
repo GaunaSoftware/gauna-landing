@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PricingTiers from '@components/PricingTiers.astro';
+import DemoBooking from '@components/DemoBooking.astro';
 import { salesTiers, moneyFrom } from '../config/commerce.mjs';
 import '@/styles/sales.css';
 
@@ -125,6 +126,7 @@ const seoSchema = [
     <div class="sales-actions">
      <a class="button" href="/solicitar-demo/">Quiero una demo gratuita <span aria-hidden="true">→</span></a>
      <a class="button secondary" href="#precios">Ver precios</a>
+     <DemoBooking label="Reservar en el calendario" />
     </div>
     <ul class="hero-checks" aria-label="Lo esencial">
      <li>Desde {lowest}/mes + IVA</li><li>Usuarios y vehículos ilimitados</li><li>Equipo en Elche</li>
@@ -213,6 +215,7 @@ const seoSchema = [
     <p>Una demo gratuita y sin compromiso. Si prefieres hablar antes, llámanos o escríbenos por WhatsApp.</p>
     <div class="sales-actions">
      <a class="button light" href="/solicitar-demo/">Solicitar demo gratuita <span aria-hidden="true">→</span></a>
+     <DemoBooking class="button outline-light" label="Reservar en el calendario" />
      <a class="button outline-light" href="tel:+34624067213">Llamar al 624 067 213</a>
     </div>
    </div>

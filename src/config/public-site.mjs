@@ -1,6 +1,11 @@
 // Public navigation only. No credentials, tariffs or product entitlement rules.
 export const CLIENT_PORTAL_URL = 'https://transgest.app/';
 
+// Reserva de demo en calendario (Calendly u otro), como alternativa al formulario.
+// Vacío = no se muestra el botón. Solo enlaces https; se abre en una pestaña nueva, sin scripts de terceros.
+export const DEMO_BOOKING_URL = '';
+export const demoBookingUrl = (url = DEMO_BOOKING_URL) => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(url) ? url : '';
+
 export const DECA_RESOURCES = [
   { href: '/blog/que-es-deca-transporte/', title: 'Qué es el DeCA en transporte', description: 'Empieza por el significado del documento y el alcance del cambio digital.' },
   { href: '/blog/requisitos-tecnicos-deca-pdf-qr-url/', title: 'Requisitos del PDF, QR y URL', description: 'Consulta las características técnicas y los puntos que debes comprobar en el acceso al documento.' },
