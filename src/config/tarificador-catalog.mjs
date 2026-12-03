@@ -3,24 +3,25 @@
 // 03/12/2026: cada plan tiene una base («desde»), bloques que se suman y un plan completo (base con todos
 // sus bloques) más barato que sumarlos sueltos. Pago anual: 15 % de descuento solo en la suscripción
 // (Autónomo: 499 € al año fijo). Los bloques corresponden a módulos de TransGest; su reparto está
-// pendiente de confirmar antes de activarlos en la app.
+// pendiente de confirmar antes de activarlos en la app. Todos los bloques cuestan 25 €/mes.
+// Almacenamiento documental incluido por plan (03/12/2026): Autónomo 5 GB, Go 25 GB, Pro 100 GB, Pro Intelligence 200 GB.
 export const tarificadorCatalog = {
  vatRate: 21,
  annualDiscount: 15,
  validityDays: 30,
  plans: [
-  {id:'autonomo',name:'TransGest Autónomo',base:4900,annualFixed:49900,full:null,blocks:[],integration:0,storage:false,
+  {id:'autonomo',storageIncludedGb:5,name:'TransGest Autónomo',base:4900,annualFixed:49900,full:null,blocks:[],integration:0,storage:false,
    summary:'Hasta 3 vehículos y 2 usuarios. Pedidos, viajes, app del chófer, eCMR, facturación con VeriFactu y portal de cliente.',
    fullSummary:''},
-  {id:'go',name:'TransGest Go',base:9900,full:16900,integration:150000,storage:true,
+  {id:'go',storageIncludedGb:25,name:'TransGest Go',base:9900,full:16900,integration:150000,storage:true,
    summary:'Usuarios ilimitados. Pedidos, tráfico y planificador, app del chófer, DeCA y eCMR, facturación con VeriFactu, hojas de ruta y gastos por camión.',
    fullSummary:'Incluye además portal de cliente, colaboradores y subcontratas, y comercial y tarifas.',
    blocks:[
     {id:'portal',label:'Portal de cliente',monthly:2500},
-    {id:'colaboradores',label:'Colaboradores y subcontratas',monthly:2900},
+    {id:'colaboradores',label:'Colaboradores y subcontratas',monthly:2500},
     {id:'comercial',label:'Comercial y tarifas',monthly:2500},
    ]},
-  {id:'pro',name:'TransGest Pro',base:27900,full:34900,integration:150000,storage:true,
+  {id:'pro',storageIncludedGb:100,name:'TransGest Pro',base:27900,full:34900,integration:150000,storage:true,
    summary:'Usuarios ilimitados. Todo Go completo más control de incidencias, KPIs, informes y rentabilidad, facturación avanzada y tesorería.',
    fullSummary:'Incluye además taller y mantenimiento, almacén y grupajes, nóminas y personal, y contabilidad.',
    blocks:[
@@ -29,7 +30,7 @@ export const tarificadorCatalog = {
     {id:'nominas',label:'Nóminas y personal',monthly:2500},
     {id:'contabilidad',label:'Contabilidad',monthly:2500},
    ]},
-  {id:'intelligence',name:'TransGest Pro Intelligence',base:37900,full:47900,integration:150000,integrationInFull:true,storage:true,
+  {id:'intelligence',storageIncludedGb:200,name:'TransGest Pro Intelligence',base:37900,full:47900,integration:150000,integrationInFull:true,storage:true,
    summary:'Usuarios ilimitados. Todo Pro completo, con todos sus bloques, más asistente de inteligencia artificial.',
    fullSummary:'Incluye además IA sin límite para el uso normal de la empresa (condiciones de uso razonable), automatización de pedidos y documentos e integración estándar.',
    blocks:[]},

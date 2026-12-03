@@ -114,6 +114,7 @@ export function installTarificador(document, window) {
   $('out-notes').textContent = input.notes;
 
   const conditions = [
+   'Incluye ' + plan.storageIncludedGb + ' GB de almacenamiento documental.',
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
    annual ? 'Pago anual: un único pago al inicio de cada periodo, con un ' + catalog.annualDiscount + ' % de descuento sobre la suscripción. Las ampliaciones se facturan mensualmente.' : 'Pago mensual. Con pago anual, la suscripción tiene un ' + catalog.annualDiscount + ' % de descuento.',
    plan.storage ? 'Ampliación documental: ' + money(catalog.extras.storage.monthly) + '/mes por cada 100 GB.' : '',

@@ -150,3 +150,9 @@ test('demo booking: only valid https links, hidden while empty, no third-party s
  assert.match(component, /target="_blank" rel="noopener noreferrer"/);
  assert.doesNotMatch(component, /<script|assets\.calendly\.com/);
 });
+
+test('03/12/2026: every block costs 25 € and each plan includes its storage', () => {
+ for (const plan of catalog.plans) for (const block of plan.blocks) assert.equal(block.monthly, 2500, block.id);
+ assert.deepEqual(catalog.plans.map((p) => p.storageIncludedGb), [5, 25, 100, 200]);
+ assert.equal(catalog.extras.storage.monthly, 3900);
+});
