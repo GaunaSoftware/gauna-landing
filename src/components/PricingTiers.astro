@@ -20,7 +20,7 @@ const details = {
     audience: 'Para pequeñas empresas que quieren ordenar su operativa.',
     features: ['Pedidos, tráfico y planificador', 'App del chófer', 'DeCA y eCMR', 'Facturación con VeriFactu', 'Hojas de ruta y gastos por camión'],
     adds: ['Portal de cliente', 'Colaboradores y subcontratas', 'Comercial y tarifas'],
-    note: 'Usuarios y vehículos ilimitados.',
+    note: 'Vehículos ilimitados y 3 usuarios de oficina, ampliables.',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=go' },
     storage: 25,
   },
@@ -67,4 +67,4 @@ const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
     </article>
   ))}
 </div>
-<p class="tiers-footnote">Precios sin IVA. El «desde» es la cuota de partida; puedes añadir solo los bloques que uses o contratar el plan completo. La integración estándar va incluida en Pro Intelligence completo. Con pago anual, la suscripción tiene un 15 % de descuento. No se cobra por usuario ni por vehículo, salvo en Autónomo. Más almacenamiento: 39 € al mes por cada 100 GB. El uso de la IA sin límite se rige por unas condiciones de uso razonable.</p>
+<p class="tiers-footnote">Precios sin IVA. El «desde» es la cuota de partida; puedes añadir solo los bloques que uses o contratar el plan completo. La integración estándar va incluida en Pro Intelligence completo. Con pago anual, la suscripción tiene un 15 % de descuento. No se cobra por vehículo, salvo en Autónomo; Pro y Pro Intelligence tienen además usuarios ilimitados. Más almacenamiento: 39 € al mes por cada 100 GB. El uso de la IA sin límite se rige por unas condiciones de uso razonable.</p>

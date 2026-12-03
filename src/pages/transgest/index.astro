@@ -22,7 +22,7 @@ const flow = [
 ];
 
 const capabilityGroups = [
-  ['Operativa', 'Tráfico bajo control', 'Pedidos, cargas, planificación, cuadrante, rutas, tarifas, estados e incidencias conectados.', ['Gestión de servicios', 'Planificación de tráfico', 'Control Tower y avisos']],
+  ['Operativa', 'Tráfico bajo control', 'Pedidos, cargas, planificación, cuadrante, rutas, tarifas, estados e incidencias conectados.', ['Gestión de servicios', 'Planificación de tráfico', 'Panel de inicio y avisos']],
   ['Expediente', 'Cada transporte, completo', 'La información operativa y documental permanece vinculada al servicio al que pertenece.', ['Documentación centralizada', 'Trazabilidad de actividad', 'Avisos y vencimientos']],
   ['Recursos', 'Empresa y flota conectadas', 'Clientes, vehículos, remolques, conductores y colaboradores trabajan sobre una misma base.', ['Clientes y colaboradores', 'Vehículos y conductores', 'Taller y mantenimiento']],
   ['Administración', 'De la carga a la rentabilidad', 'La operación alimenta la facturación y el análisis para evitar volver a introducir los mismos datos.', ['Facturación y cobros', 'Costes y hojas de ruta', 'KPIs y márgenes']],
@@ -51,7 +51,7 @@ const faqs = [
   { question: '¿Qué es TransGest?', answer: 'TransGest es un TMS para empresas de transporte que conecta la gestión de servicios, tráfico, recursos, documentación, facturación, comunicación y análisis en una misma plataforma.' },
   { question: '¿Para qué tipo de empresa está pensado?', answer: 'Desde autónomos y pequeñas empresas que quieren digitalizar su operativa hasta compañías que necesitan controlar tráfico, administración y rentabilidad con mayor profundidad. Las versiones avanzan según la madurez y el tipo de gestión, no según el número de usuarios o vehículos.' },
   ...(publicPrices ? [] : [{ question: '¿Cuánto cuesta TransGest?', answer: `TransGest Autónomo cuesta ${moneyFrom(salesTiers[0].from)} al mes + IVA. Para empresas, desde ${moneyFrom(transgestPriceFrom)} al mes + IVA, con bloques para añadir solo lo que uses. El precio depende de la versión y de tu operativa, y te lo concretamos en una propuesta después de la demo, junto con la puesta en marcha. No se cobra por usuario ni por vehículo.` }]),
-  { question: '¿Se cobra por usuario o por tamaño de flota?', answer: 'No. Las versiones no se definen por número de usuarios ni por número de vehículos. Algunas funciones de consumo variable pueden tener límites o consumos asociados según la solución contratada.' },
+  { question: '¿Se cobra por usuario o por tamaño de flota?', answer: 'Por vehículo, no: son ilimitados en Go, Pro y Pro Intelligence. Por usuario tampoco en Pro y Pro Intelligence; Go incluye 3 usuarios de oficina, ampliables. Algunas funciones de consumo variable pueden tener límites o consumos asociados según la solución contratada.' },
   { question: '¿Qué es TransGest Planner?', answer: 'Planner es un producto independiente de Gauna para almacenes y operaciones logísticas. Su presentación, funcionalidades y precio se encuentran en gauna.es/planner/.' },
   { question: '¿Incluye app para conductores y portal de clientes?', answer: 'TransGest conecta la operativa de oficina con conductores y clientes mediante accesos específicos, reduciendo llamadas, correos y documentos enviados por canales separados.' },
   { question: '¿Cómo se realiza la implantación?', answer: 'Primero revisamos cómo trabaja la empresa. Después configuramos la plataforma, preparamos los datos necesarios, formamos al equipo y acompañamos la puesta en marcha sobre casos reales.' },
@@ -100,8 +100,8 @@ const seoSchema = [
    <p class="hero-tagline">La gestión profesional del transporte, con un modelo de precio diferente.</p>
    <p>Planifica servicios, vehículos y conductores. Vincula cada transporte con su documentación, facturación y rentabilidad para que tráfico y administración trabajen sobre la misma información.</p>
    <div class="actions"><a class="button" href="/transgest/precios/">Ver precios ↗</a><a class="button secondary" href="/solicitar-demo/">Solicitar demo ↗</a></div>
-   <div class="hero-proof"><span>Usuarios ilimitados</span><span>Vehículos ilimitados</span><span>Creado desde el sector</span></div>
-   <p class="small-print">Sin precio por usuario ni por número de vehículos. Elige por nivel de gestión, no por tamaño de flota.</p>
+   <div class="hero-proof"><span>Vehículos ilimitados</span><span>Usuarios ilimitados en Pro</span><span>Creado desde el sector</span></div>
+   <p class="small-print">Sin precio por número de vehículos. Elige por nivel de gestión, no por tamaño de flota.</p>
   </section>
   <span id="recorrido"></span>
   <StorefrontContent kind="product" />

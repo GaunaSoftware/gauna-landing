@@ -13,7 +13,7 @@ const pageTitle = 'Software de gestión de transporte | TransGest de Gauna';
 const pageDescription = `TransGest reúne pedidos, tráfico, app del chófer, DeCA, eCMR y facturación en un solo programa para empresas de transporte. Desde ${lowest}/mes + IVA. Pide una demo con tus datos.`;
 
 const proofs = [
-  ['Usuarios y vehículos ilimitados', 'En Go, Pro y Pro Intelligence no pagas por puesto ni por camión.'],
+  ['Vehículos ilimitados', 'No pagas por camión. En Pro y Pro Intelligence, tampoco por usuario.'],
   ['DeCA, eCMR y VeriFactu', 'La documentación del servicio sale del mismo programa.'],
   ['Trato directo en español', 'Hablas con quien hace el programa, no con un centro de llamadas.'],
   [`Desde ${lowest}/mes`, 'Cuatro tarifas, del autónomo a la empresa con varias oficinas.'],
@@ -46,7 +46,7 @@ const flow = [
 
 const reasons = [
   ['Hecho desde el sector', 'TransGest nace de problemas reales de tráfico, documentación y administración, no de una plantilla genérica de ERP.'],
-  ['Sin pagar por usuario ni por camión', 'En Go, Pro y Pro Intelligence puedes dar acceso a toda la oficina y a todos los chóferes sin que suba la cuota.'],
+  ['Sin pagar por camión', 'Todos tus vehículos y chóferes, sin que suba la cuota. En Pro y Pro Intelligence, además, toda la oficina sin límite de usuarios.'],
   ['Trato directo en español', 'Te atiende el equipo que diseña el programa. Las mejoras que pides llegan antes.'],
   ['Crece contigo', 'Empiezas con la tarifa que necesitas hoy y pasas a la siguiente sin perder datos ni cambiar de programa.'],
 ];
@@ -61,7 +61,7 @@ const onboarding = [
 const faqs = [
   { question: '¿Qué es TransGest?', answer: 'TransGest es un software de gestión para empresas de transporte (un TMS) creado por Gauna Software. Reúne pedidos, tráfico, app del chófer, documentación (DeCA, eCMR, albaranes), facturación con VeriFactu, portal de cliente y análisis de rentabilidad en un solo programa en la nube.' },
   { question: '¿Cuánto cuesta TransGest?', answer: `Autónomo cuesta ${lowest} al mes + IVA. Go parte de ${moneyFrom(salesTiers[1].from)} (${moneyFrom(salesTiers[1].full)} el plan completo), Pro de ${moneyFrom(salesTiers[2].from)} (${moneyFrom(salesTiers[2].full)} completo) y Pro Intelligence de ${moneyFrom(salesTiers[3].from)} (${moneyFrom(salesTiers[3].full)} completo, con IA sin límite para el uso normal), al mes + IVA. Puedes empezar por la base y añadir solo los bloques que uses. Con pago anual, la suscripción tiene un 15 % de descuento.` },
-  { question: '¿Se paga por usuario o por vehículo?', answer: 'No en Go, Pro y Pro Intelligence: los usuarios y los vehículos son ilimitados. Solo la tarifa Autónomo tiene un límite de 3 vehículos y 2 usuarios.' },
+  { question: '¿Se paga por usuario o por vehículo?', answer: 'Por vehículo, no: en Go, Pro y Pro Intelligence los vehículos son ilimitados. Pro y Pro Intelligence tienen además usuarios ilimitados; Go incluye 3 usuarios de oficina, ampliables. Autónomo llega hasta 3 vehículos y 2 usuarios.' },
   { question: '¿Sirve para autónomos?', answer: `Sí. TransGest Autónomo cuesta ${lowest} al mes + IVA, se contrata en la web sin demo y sin coste de puesta en marcha, y no tiene permanencia.` },
   { question: '¿Incluye app para los chóferes?', answer: 'Sí. Los chóferes reciben los servicios en el móvil, adjuntan documentos y fotos, registran gastos y firman la entrega. La oficina lo ve al momento.' },
   { question: '¿TransGest hace el DeCA y el eCMR?', answer: 'Sí. El DeCA y la carta de porte electrónica (eCMR) se generan a partir de los datos del servicio y quedan guardados en su expediente.' },
@@ -129,7 +129,7 @@ const seoSchema = [
      <DemoBooking label="Reservar en el calendario" />
     </div>
     <ul class="hero-checks" aria-label="Lo esencial">
-     <li>Desde {lowest}/mes + IVA</li><li>Usuarios y vehículos ilimitados</li><li>Trato directo en español</li>
+     <li>Desde {lowest}/mes + IVA</li><li>Vehículos ilimitados</li><li>Trato directo en español</li>
     </ul>
    </div>
    <figure class="sales-hero-media">
@@ -188,7 +188,7 @@ const seoSchema = [
   </section>
 
   <section class="section" id="precios">
-   <div class="section-heading centered"><p class="eyebrow">Precios</p><h2>Precios claros. Elige según tu empresa.</h2><p>Cuatro tarifas. Sin pagar por usuario ni por vehículo en Go, Pro y Pro Intelligence.</p></div>
+   <div class="section-heading centered"><p class="eyebrow">Precios</p><h2>Precios claros. Elige según tu empresa.</h2><p>Cuatro tarifas. Sin pagar por vehículo, y con usuarios ilimitados en Pro y Pro Intelligence.</p></div>
    <PricingTiers />
    <div class="sales-actions"><a class="button secondary" href="/transgest/precios/#comparativa">Comparar las tarifas</a></div>
   </section>

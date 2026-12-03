@@ -24,7 +24,8 @@ test('TransGest has one professional headline and retains its commercial model',
   assert.equal(headings[0][1].trim(), 'TransGest: software de gestión de transporte para empresas y autónomos');
   assert.ok(page.includes(`<p class="hero-tagline">${headline}</p>`));
   assert.ok(page.includes('canonical="/transgest/"'));
-  assert.ok(page.includes('Sin precio por usuario ni por número de vehículos.'));
+  // 03/12/2026: Go incluye 3 usuarios de oficina ampliables; lo que no se cobra en ningún plan de empresa son los vehículos.
+  assert.ok(page.includes('Sin precio por número de vehículos.'));
   assert.ok(page.includes('href="/solicitar-demo/"'));
 });
 
