@@ -113,4 +113,4 @@ La versión **Pro Intelligence** incorpora **Trania**, la IA de TransGest, que a
 
 Las decisiones siguen siendo de las personas: Trania no factura, no paga, no firma ni compromete precios por su cuenta.
 
-Puedes ver qué incluye cada versión en la [página de versiones](/transgest/precios/).
+Puedes ver qué incluye cada tarifa y su precio en la [página de precios de TransGest](/transgest/precios/).

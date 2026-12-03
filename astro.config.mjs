@@ -37,7 +37,9 @@ const seoUpdatedPages = new Map([
   ['/blog/', '2026-10-25'],
   ['/software-deca/', '2026-11-19'],
   ['/deca-2026/', '2026-10-18'],
-  ['/transgest/', '2026-11-02'],
+  ['/transgest/', '2026-12-03'],
+  ['/', '2026-12-03'],
+  ['/transgest/precios/', '2026-12-03'],
 ]);
 
 const excludedFromSitemap = new Set([

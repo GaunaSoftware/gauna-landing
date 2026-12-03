@@ -55,7 +55,7 @@ Esto puede ser razonable en determinados productos, pero también puede hacer qu
 
 En TransGest hemos optado por otro planteamiento: las versiones se diferencian por el **nivel de gestión y funcionalidad**, no por el número de vehículos. Los usuarios son ilimitados en Pro y Pro Intelligence.
 
-Puedes consultar las [versiones de TransGest](/transgest/precios/) para ver cómo se organiza este enfoque.
+Puedes consultar los [precios de TransGest](/transgest/precios/) para ver cómo se organiza este enfoque.
 
 ## 4. Integraciones
 

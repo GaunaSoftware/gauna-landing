@@ -33,7 +33,7 @@ test('cost guide uses the same pricing-model wording without changing its title'
   const guide = read('src/content/blog/cuanto-cuesta-software-transporte.md');
   assert.match(guide, /^## La gestión profesional del transporte, con un modelo de precio diferente$/m);
   assert.ok(guide.includes('title: "Cuánto cuesta un software de transporte y qué comparar antes de contratarlo"'));
-  assert.ok(guide.includes('[versiones de TransGest](/transgest/precios/)'));
+  assert.ok(guide.includes('[precios de TransGest](/transgest/precios/)'));
 });
 
 test('the rejected price slogan is absent from authored site sources', () => {

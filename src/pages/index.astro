@@ -15,15 +15,15 @@ const pageDescription = `TransGest reúne pedidos, tráfico, app del chófer, De
 const proofs = [
   ['Vehículos ilimitados', 'No pagas por camión. En Pro y Pro Intelligence, tampoco por usuario.'],
   ['DeCA, eCMR y VeriFactu', 'La documentación del servicio sale del mismo programa.'],
-  ['Trato directo en español', 'Hablas con quien hace el programa, no con un centro de llamadas.'],
+  ['Atención en castellano', 'Hablas con quien hace el programa, no con un centro de llamadas.'],
   [`Desde ${lowest}/mes`, 'Cuatro tarifas, del autónomo a la empresa con varias oficinas.'],
 ];
 
 const problems = [
-  { quote: '«No sé si gano dinero con cada viaje»', text: 'Costes, kilómetros y facturación del mismo servicio, juntos. Ves el margen por cliente y por viaje sin montar un Excel.', link: '/transgest/#capacidades', label: 'Rentabilidad por viaje' },
-  { quote: '«Me paso el día al teléfono»', text: 'El chófer recibe el servicio en el móvil y tu cliente consulta el estado en su portal. Menos llamadas para preguntar dónde está la carga.', link: '/transgest/#capacidades', label: 'App del chófer y portal de cliente' },
-  { quote: '«El papeleo se come la oficina»', text: 'DeCA, eCMR, albaranes y documentos del vehículo quedan en el expediente del servicio, listos para enseñar o facturar.', link: '/software-deca/', label: 'Documentación digital' },
-  { quote: '«Facturo tarde y se escapan servicios»', text: 'Lo que se hace en tráfico pasa a la factura sin volver a teclearlo. Sabes qué está pendiente de facturar y de cobrar.', link: '/transgest/#capacidades', label: 'Facturación y cobros' },
+  { quote: 'Sabes lo que facturas, pero no lo que deja cada camión', text: 'Gasóleo, peajes, dietas y kilómetros se suman al servicio que los generó. Al cerrar el mes ves el margen de cada cliente, ruta y vehículo.', link: '/transgest/#capacidades', label: 'Rentabilidad por viaje' },
+  { quote: 'Media mañana se va en llamadas para saber dónde va la carga', text: 'El chófer marca cada paso en la app y el cliente lo consulta en su portal. La oficina se entera sin descolgar el teléfono.', link: '/transgest/#capacidades', label: 'App del chófer y portal de cliente' },
+  { quote: 'Los albaranes llegan tarde, arrugados o no llegan', text: 'El chófer los escanea con el móvil al entregar y quedan en el servicio, junto al DeCA y el eCMR, listos para facturar o enseñar en una inspección.', link: '/software-deca/', label: 'Documentación digital' },
+  { quote: 'Hay portes hechos que nadie ha facturado', text: 'Lo que se cierra en tráfico pasa a facturación sin volver a teclearlo, y una lista te dice qué falta por facturar y por cobrar.', link: '/transgest/#capacidades', label: 'Facturación y cobros' },
 ];
 
 const modules = [
@@ -47,7 +47,7 @@ const flow = [
 const reasons = [
   ['Hecho desde el sector', 'TransGest nace de problemas reales de tráfico, documentación y administración, no de una plantilla genérica de ERP.'],
   ['Sin pagar por camión', 'Todos tus vehículos y chóferes, sin que suba la cuota. En Pro y Pro Intelligence, además, toda la oficina sin límite de usuarios.'],
-  ['Trato directo en español', 'Te atiende el equipo que diseña el programa. Las mejoras que pides llegan antes.'],
+  ['Atención en castellano', 'Te atiende el equipo que diseña el programa. Las mejoras que pides llegan antes.'],
   ['Crece contigo', 'Empiezas con la tarifa que necesitas hoy y pasas a la siguiente sin perder datos ni cambiar de programa.'],
 ];
 
@@ -122,14 +122,14 @@ const seoSchema = [
    <div class="sales-hero-copy">
     <p class="eyebrow">TransGest · by Gauna</p>
     <h1>Software de gestión para empresas de <em>transporte</em></h1>
-    <p class="lead">Pedidos, tráfico, app del chófer, DeCA, eCMR y facturación en un solo programa. Menos teléfono, menos papel y sabiendo lo que gana cada viaje.</p>
+    <p class="lead">Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Menos teléfono, menos papel y sabiendo lo que deja cada viaje.</p>
     <div class="sales-actions">
-     <a class="button" href="/solicitar-demo/">Quiero una demo gratuita <span aria-hidden="true">→</span></a>
+     <a class="button" href="/solicitar-demo/">Pedir demo gratuita <span aria-hidden="true">→</span></a>
      <a class="button secondary" href="#precios">Ver precios</a>
      <DemoBooking label="Reservar en el calendario" />
     </div>
     <ul class="hero-checks" aria-label="Lo esencial">
-     <li>Desde {lowest}/mes + IVA</li><li>Vehículos ilimitados</li><li>Trato directo en español</li>
+     <li>Desde {lowest}/mes + IVA</li><li>Vehículos ilimitados</li><li>Atención en castellano</li>
     </ul>
    </div>
    <figure class="sales-hero-media">
@@ -145,11 +145,11 @@ const seoSchema = [
   </section>
 
   <section class="section" id="problemas">
-   <div class="section-heading"><p class="eyebrow">Lo que oímos cada semana</p><h2>Cuatro problemas que tienen casi todas las empresas de transporte.</h2></div>
+   <div class="section-heading"><p class="eyebrow">El día a día de una empresa de transporte</p><h2>Donde se pierden horas y dinero sin que nadie lo vea.</h2></div>
    <div class="problem-grid">
     {problems.map((item) => <article class="problem-card"><h3>{item.quote}</h3><p>{item.text}</p><a href={item.link}>{item.label} <span aria-hidden="true">→</span></a></article>)}
    </div>
-   <div class="sales-actions"><a class="button" href="/solicitar-demo/">Resolverlo en mi empresa <span aria-hidden="true">→</span></a></div>
+   <div class="sales-actions"><a class="button" href="/solicitar-demo/">Verlo con mis servicios <span aria-hidden="true">→</span></a></div>
   </section>
 
   <section class="section modules-section" id="funciones">
@@ -176,7 +176,7 @@ const seoSchema = [
   <section class="section ai-band" id="inteligencia-artificial">
    <div>
     <p class="eyebrow">Pro Intelligence</p>
-    <h2>Y con inteligencia artificial, para lo repetitivo.</h2>
+    <h2>Inteligencia artificial para el trabajo que nadie quiere hacer.</h2>
     <p>Los pedidos que llegan por correo, los documentos que hay que revisar y las preguntas de siempre de los clientes. TransGest Pro Intelligence te quita ese trabajo de encima para que la oficina se dedique a lo que da dinero.</p>
    </div>
    <ul>
@@ -188,7 +188,7 @@ const seoSchema = [
   </section>
 
   <section class="section" id="precios">
-   <div class="section-heading centered"><p class="eyebrow">Precios</p><h2>Precios claros. Elige según tu empresa.</h2><p>Cuatro tarifas. Sin pagar por vehículo, y con usuarios ilimitados en Pro y Pro Intelligence.</p></div>
+   <div class="section-heading centered"><p class="eyebrow">Precios</p><h2>Lo que cuesta, a la vista.</h2><p>Cuatro tarifas. Sin pagar por vehículo, y con usuarios ilimitados en Pro y Pro Intelligence.</p></div>
    <PricingTiers />
    <div class="sales-actions"><a class="button secondary" href="/transgest/precios/#comparativa">Comparar las tarifas</a></div>
   </section>
@@ -200,7 +200,7 @@ const seoSchema = [
   </section>
 
   <section class="section onboarding-section" id="primer-mes">
-   <div class="section-heading centered"><p class="eyebrow">Empezar</p><h2>Así es tu primer mes con TransGest.</h2></div>
+   <div class="section-heading centered"><p class="eyebrow">Empezar</p><h2>Cómo empezamos a trabajar contigo.</h2></div>
    <ol class="onboarding">{onboarding.map(([title, text], index) => <li><span class="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
    <div class="sales-actions"><a class="button" href="/solicitar-demo/">Empezar con una demo <span aria-hidden="true">→</span></a></div>
   </section>
@@ -211,7 +211,7 @@ const seoSchema = [
 
   <section class="closing-cta">
    <div class="wrap">
-    <h2>Te lo enseñamos con los datos de tu empresa.</h2>
+    <h2>Míralo funcionando con un caso como el tuyo.</h2>
     <p>Una demo gratuita y sin compromiso. Si prefieres hablar antes, llámanos o escríbenos por WhatsApp.</p>
     <div class="sales-actions">
      <a class="button light" href="/solicitar-demo/">Solicitar demo gratuita <span aria-hidden="true">→</span></a>
