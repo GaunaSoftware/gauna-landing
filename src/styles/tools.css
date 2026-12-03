@@ -28,3 +28,4 @@
 .storefront .tool{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .storefront .tool-form select,.storefront .tool-form input{width:100%;min-width:0;max-width:100%}
 @media (max-width:900px){.storefront .tool{grid-template-columns:minmax(0,1fr)}}
+.storefront .tool-grid{align-items:start}.storefront .tool-form small a{text-decoration:underline;color:var(--forest)}

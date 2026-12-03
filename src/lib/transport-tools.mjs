@@ -72,3 +72,73 @@ export function costPerKm(input) {
  return {ok: true, fixed, fixedTotal, variable, variablePerKm, fixedPerKm, perKm, annual,
   perDay: days ? annual / days : null, priceWithMargin: perKm / (1 - margin / 100), margin};
 }
+
+/** «4:30», «4,5» o «4.5» → horas en decimal. */
+export function hours(value) {
+ const text = String(value ?? '').trim();
+ if (!text) return 0;
+ const hm = text.match(/^(\d{1,3}):([0-5]?\d)$/);
+ if (hm) return Number(hm[1]) + Number(hm[2]) / 60;
+ const n = num(text);
+ return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/**
+ * Tiempos de conducción del Reglamento (CE) 561/2006: 9 h al día (10 h dos veces por semana),
+ * 56 h a la semana, 90 h en dos semanas consecutivas y pausa de 45 min tras 4 h 30 min.
+ */
+export const DRIVING_RULES = {daily: 9, extended: 10, extensionsPerWeek: 2, weekly: 56, fortnight: 90, beforeBreak: 4.5};
+export function drivingTime({today, extensionsUsed = 0, week, previousWeek, sinceBreak}) {
+ const r = DRIVING_RULES;
+ const t = hours(today), w = Math.max(hours(week), t), p = hours(previousWeek), s = hours(sinceBreak);
+ const used = Math.min(r.extensionsPerWeek, Math.max(0, Math.floor(num(extensionsUsed) || 0)));
+ const canExtend = used < r.extensionsPerWeek;
+ const dailyLimit = canExtend ? r.extended : r.daily;
+ const left = {
+  day: Math.max(0, dailyLimit - t),
+  dayWithoutExtension: Math.max(0, r.daily - t),
+  week: Math.max(0, r.weekly - w),
+  fortnight: Math.max(0, r.fortnight - (p + w)),
+ };
+ const today_ = Math.min(left.day, left.week, left.fortnight);
+ const limitedBy = today_ === left.fortnight && left.fortnight < left.day && left.fortnight <= left.week ? 'fortnight' : today_ === left.week && left.week < left.day ? 'week' : 'day';
+ return {canExtend, dailyLimit, left, leftToday: today_, leftWithoutExtension: Math.min(left.dayWithoutExtension, left.week, left.fortnight), limitedBy,
+  untilBreak: Math.max(0, r.beforeBreak - s), breakNow: s >= r.beforeBreak, nextWeekMax: Math.max(0, Math.min(r.weekly, r.fortnight - w))};
+}
+
+/**
+ * Palets que caben en el suelo de la caja: filas de una orientación y de la otra, buscando el máximo.
+ * Medidas en metros. La holgura se descuenta del ancho y del largo útiles.
+ */
+export function palletsFit({length, width, palletLength, palletWidth, gap = 0, layers = 1, palletWeight = 0, maxPayload = 0}) {
+ const L = num(length) - (num(gap) || 0), W = num(width) - (num(gap) || 0), a = num(palletLength), b = num(palletWidth);
+ if (!(L > 0) || !(W > 0) || !(a > 0) || !(b > 0)) return {ok: false};
+ const eps = 1e-9;
+ const perRowA = Math.floor(W / b + eps), depthA = a; // lado largo del palet a lo largo de la caja
+ const perRowB = Math.floor(W / a + eps), depthB = b; // lado largo del palet a lo ancho
+ let best = {count: 0, rowsA: 0, rowsB: 0};
+ for (let k = 0; k * depthA <= L + eps; k++) {
+  const m = perRowB > 0 ? Math.floor((L - k * depthA) / depthB + eps) : 0;
+  const count = k * perRowA + m * perRowB;
+  if (count > best.count || (count === best.count && k > best.rowsA)) best = {count, rowsA: k, rowsB: m};
+ }
+ const floor = best.count;
+ const stacked = floor * Math.max(1, Math.floor(num(layers) || 1));
+ const w = num(palletWeight), max = num(maxPayload);
+ const byWeight = w > 0 && max > 0 ? Math.floor(max / w + eps) : null;
+ return {ok: true, floor, stacked, perRowA, perRowB, rowsA: best.rowsA, rowsB: best.rowsB,
+  usedLength: best.rowsA * depthA + best.rowsB * depthB, byWeight, total: byWeight === null ? stacked : Math.min(stacked, byWeight)};
+}
+
+/** Rentabilidad de un porte: coste de todos los km (cargados y en vacío) más gastos del viaje, frente al precio. */
+export function tripProfit({price, loadedKm, emptyKm, costPerKm, tolls, other, targetMargin}) {
+ const P = num(price), lk = num(loadedKm), ek = Math.max(0, num(emptyKm) || 0), c = num(costPerKm);
+ if (!(P >= 0) || !(lk > 0) || !(c > 0)) return {ok: false};
+ const extras = Math.max(0, num(tolls) || 0) + Math.max(0, num(other) || 0);
+ const km = lk + ek;
+ const cost = km * c + extras;
+ const profit = P - cost;
+ const target = Math.min(90, Math.max(0, num(targetMargin) || 0));
+ return {ok: true, km, cost, profit, margin: P > 0 ? profit / P * 100 : null, perLoadedKm: P / lk, perKm: P / km,
+  emptyShare: ek / km * 100, minPrice: cost / (1 - target / 100), target};
+}
