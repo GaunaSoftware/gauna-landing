@@ -1,0 +1,31 @@
+---
+// Plantilla de las herramientas gratuitas (03/12/2026): cabecera, calculadora (slot), explicación (slot «explain»),
+// preguntas frecuentes con datos estructurados y enlace a las demás herramientas.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@/styles/sales.css';
+import '@/styles/tools.css';
+interface Faq { question: string; answer: string; }
+interface Props { path: string; title: string; description: string; h1: string; intro: string; appName: string; faqs: Faq[]; faqTitle: string; }
+const { path, title, description, h1, intro, appName, faqs, faqTitle } = Astro.props;
+const url = `https://gauna.es${path}`;
+const schema = [
+ { '@context': 'https://schema.org', '@type': 'WebApplication', name: appName, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': 'https://gauna.es/#organization' }, inLanguage: 'es-ES' },
+ { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://gauna.es/' },
+  { '@type': 'ListItem', position: 2, name: 'Herramientas', item: 'https://gauna.es/herramientas/' },
+  { '@type': 'ListItem', position: 3, name: appName, item: url },
+ ] },
+ { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+];
+---
+<BaseLayout title={title} description={description} canonical={path} schema={schema} storefront="product">
+ <div class="storefront sales">
+  <section class="section">
+   <div class="section-heading"><p class="eyebrow"><a href="/herramientas/">Herramientas gratuitas</a></p><h1>{h1}</h1><p>{intro}</p></div>
+   <slot />
+  </section>
+  <section class="section tool-explain"><slot name="explain" /></section>
+  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>{faqTitle}</h2></div>{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+  <section class="section related-section"><p class="eyebrow">Más herramientas</p><p><a class="button secondary" href="/herramientas/">Ver todas las herramientas gratuitas</a></p></section>
+ </div>
+</BaseLayout>

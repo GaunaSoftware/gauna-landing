@@ -1,0 +1,71 @@
+---
+import ToolPage from '@components/ToolPage.astro';
+export const prerender = true;
+const vehicles = [
+ ['trailer', 'Semirremolque (13,60 × 2,45 m)', '13.60', '2.45'],
+ ['rigido', 'Camión rígido (7,20 × 2,45 m)', '7.20', '2.45'],
+ ['furgon', 'Furgón grande (4,20 × 2,05 m)', '4.20', '2.05'],
+ ['custom', 'Otras medidas', '', ''],
+];
+const pallets = [
+ ['euro', 'Europalet (1,20 × 0,80 m)', '1.20', '0.80'],
+ ['americano', 'Palet americano o universal (1,20 × 1,00 m)', '1.20', '1.00'],
+ ['medio', 'Medio palet (0,80 × 0,60 m)', '0.80', '0.60'],
+ ['custom', 'Otras medidas', '', ''],
+];
+const faqs = [
+ { question: '¿Cuántos europalets caben en un tráiler?', answer: 'En una caja de 13,60 × 2,45 m caben 33 europalets en el suelo dejando unos centímetros de holgura, y hasta 34 si se combinan filas en las dos orientaciones y la caja tiene la medida exacta. Comprueba siempre las medidas interiores reales de tu caja.' },
+ { question: '¿Y palets americanos?', answer: 'En la misma caja de 13,60 × 2,45 m caben 26 palets americanos (1,20 × 1,00 m) en el suelo.' },
+ { question: '¿Tiene en cuenta el peso?', answer: 'Sí, si indicas el peso de cada palet y la carga útil del vehículo: el resultado es el menor entre lo que cabe y lo que se puede cargar.' },
+ { question: '¿Las medidas de los vehículos son exactas?', answer: 'Son medidas interiores habituales de ejemplo. Cada carrocería es distinta: pon las de tu vehículo en «Otras medidas».' },
+];
+---
+<ToolPage path="/herramientas/palets-por-camion/" title="Calculadora de palets por camión y tráiler | Gauna" description="Calcula cuántos europalets o palets americanos caben en un tráiler, un camión rígido o un furgón, con la mejor colocación, apilado y límite de peso." h1="¿Cuántos palets caben en mi camión?" intro="Elige el vehículo y el palet, y te decimos cuántos caben en el suelo y cómo colocarlos. Si apilas o vas justo de peso, también lo tiene en cuenta." appName="Calculadora de palets por camión" faqs={faqs} faqTitle="Sobre la carga de palets.">
+ <div class="tool">
+  <form class="tool-form" id="pallet-form" novalidate>
+   <fieldset><legend>Vehículo</legend>
+    <label>Tipo<select name="vehicle">{vehicles.map(([id, label, l, w]) => <option value={id} data-l={l} data-w={w}>{label}</option>)}</select></label>
+    <div class="tool-grid"><label>Largo interior (m)<input name="length" type="number" step="0.01" min="0" value="13.60" /></label><label>Ancho interior (m)<input name="width" type="number" step="0.01" min="0" value="2.45" /></label></div>
+   </fieldset>
+   <fieldset><legend>Palet</legend>
+    <label>Tipo<select name="pallet">{pallets.map(([id, label, l, w]) => <option value={id} data-l={l} data-w={w}>{label}</option>)}</select></label>
+    <div class="tool-grid"><label>Largo (m)<input name="palletLength" type="number" step="0.01" min="0" value="1.20" /></label><label>Ancho (m)<input name="palletWidth" type="number" step="0.01" min="0" value="0.80" /></label></div>
+   </fieldset>
+   <fieldset><legend>Opciones</legend><div class="tool-grid">
+    <label>Holgura (m)<input name="gap" type="number" step="0.01" min="0" value="0.05" /><small>Margen para cargar y cerrar puertas.</small></label>
+    <label>Alturas (apilado)<input name="layers" type="number" step="1" min="1" max="3" value="1" /></label>
+    <label>Peso de cada palet (kg)<input name="palletWeight" type="number" step="1" min="0" placeholder="Opcional" /></label>
+    <label>Carga útil del vehículo (kg)<input name="maxPayload" type="number" step="1" min="0" placeholder="Opcional" /></label>
+   </div></fieldset>
+  </form>
+  <div class="tool-result" aria-live="polite" id="pallet-result"></div>
+ </div>
+ <Fragment slot="explain">
+  <h2>Cómo se calcula</h2>
+  <p>La calculadora prueba todas las combinaciones de filas con el palet a lo largo y a lo ancho de la caja, y se queda con la que más palets mete en el suelo. Después multiplica por las alturas que apiles y, si indicas pesos, lo limita a lo que puede cargar el vehículo.</p>
+  <h2>Del palet al pedido</h2>
+  <p>En <a href="/transgest/">TransGest</a> cada pedido lleva sus palets y su peso, y puedes llevar el control de los palets del almacén. <a href="/solicitar-demo/">Pide una demo</a>.</p>
+ </Fragment>
+</ToolPage>
+<script>
+ import { palletsFit } from '../../../lib/transport-tools.mjs';
+ const form = document.getElementById('pallet-form') as HTMLFormElement;
+ const out = document.getElementById('pallet-result')!;
+ const preset = (select: string, a: string, b: string) => {
+  const option = (form.elements.namedItem(select) as HTMLSelectElement).selectedOptions[0];
+  if (option?.dataset.l) { (form.elements.namedItem(a) as HTMLInputElement).value = option.dataset.l; (form.elements.namedItem(b) as HTMLInputElement).value = option.dataset.w!; }
+ };
+ const render = () => {
+  const r = palletsFit(Object.fromEntries(new FormData(form)) as never) as any;
+  if (!r.ok) { out.innerHTML = '<p>Indica las medidas del vehículo y del palet.</p>'; return; }
+  const rows = [r.rowsA ? `${r.rowsA} filas de ${r.perRowA} con el palet a lo largo` : '', r.rowsB ? `${r.rowsB} filas de ${r.perRowB} con el palet a lo ancho` : ''].filter(Boolean).join(' y ');
+  out.innerHTML = `<p>Caben</p><p class="big">${r.total} palets</p>
+   <p>${rows || 'No cabe ninguno con estas medidas'}.</p>
+   <dl><div><dt>En el suelo</dt><dd>${r.floor}</dd></div>
+   ${r.stacked !== r.floor ? `<div><dt>Con apilado</dt><dd>${r.stacked}</dd></div>` : ''}
+   ${r.byWeight !== null ? `<div><dt>Por peso</dt><dd>${r.byWeight}</dd></div>` : ''}
+   <div><dt>Largo ocupado</dt><dd>${r.usedLength.toLocaleString('es-ES', { maximumFractionDigits: 2 })} m</dd></div></dl>`;
+ };
+ form.addEventListener('change', (e) => { const n = (e.target as HTMLElement).getAttribute('name'); if (n === 'vehicle') preset('vehicle', 'length', 'width'); if (n === 'pallet') preset('pallet', 'palletLength', 'palletWidth'); render(); });
+ form.addEventListener('input', render); render();
+</script>

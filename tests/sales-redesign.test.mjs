@@ -191,3 +191,26 @@ test('herramientas: cláusula de gasóleo (RDL 9/2026) y coste por kilómetro', 
  assert.equal(km.perDay, (60000 + 0.4 * 100000) / 200);
  assert.equal(costPerKm({km: '0'}).ok, false);
 });
+
+test('herramientas: tiempos de conducción (561/2006), palets por camión y rentabilidad de un porte', async () => {
+ const {drivingTime, hours, palletsFit, tripProfit} = await import('../src/lib/transport-tools.mjs');
+ assert.equal(hours('4:30'), 4.5); assert.equal(hours('4,5'), 4.5); assert.equal(hours(''), 0);
+ const d = drivingTime({today: '6:30', extensionsUsed: 1, week: '38', previousWeek: '45', sinceBreak: '3:15'});
+ assert.equal(d.dailyLimit, 10); assert.equal(d.leftToday, 3.5); assert.equal(d.leftWithoutExtension, 2.5); assert.equal(d.untilBreak, 1.25);
+ assert.equal(drivingTime({today: '6', extensionsUsed: 2, week: '30', previousWeek: '0', sinceBreak: '0'}).leftToday, 3, 'No more 10-hour days left');
+ assert.equal(drivingTime({today: '2', week: '54', previousWeek: '0'}).leftToday, 2, 'Weekly 56 h limit');
+ const f = drivingTime({today: '2', week: '40', previousWeek: '49'});
+ assert.equal(f.leftToday, 1); assert.equal(f.limitedBy, 'fortnight');
+ assert.equal(drivingTime({sinceBreak: '4:30'}).breakNow, true);
+ assert.equal(palletsFit({length: 13.6, width: 2.45, palletLength: 1.2, palletWidth: 0.8, gap: 0.05}).floor, 33);
+ assert.equal(palletsFit({length: 13.6, width: 2.45, palletLength: 1.2, palletWidth: 0.8}).floor, 34);
+ assert.equal(palletsFit({length: 13.6, width: 2.45, palletLength: 1.2, palletWidth: 1.0, gap: 0.05}).floor, 26);
+ const w = palletsFit({length: 13.6, width: 2.45, palletLength: 1.2, palletWidth: 0.8, gap: 0.05, layers: 2, palletWeight: 600, maxPayload: 24000});
+ assert.equal(w.stacked, 66); assert.equal(w.byWeight, 40); assert.equal(w.total, 40);
+ const t = tripProfit({price: 900, loadedKm: 500, emptyKm: 150, costPerKm: 1.1, tolls: 40, targetMargin: 10});
+ assert.ok(Math.abs(t.cost - 755) < 1e-9 && Math.abs(t.profit - 145) < 1e-9);
+ assert.ok(Math.abs(t.minPrice - 755 / 0.9) < 1e-9);
+ assert.ok(tripProfit({price: 500, loadedKm: 500, costPerKm: 1.1}).profit < 0);
+ const {FREE_TOOLS} = await import('../src/config/tools.mjs');
+ assert.equal(FREE_TOOLS.length, 5);
+});

@@ -40,7 +40,7 @@ const schema = [
 <BaseLayout title={title} description={description} canonical="/herramientas/coste-por-kilometro-camion/" schema={schema} storefront="product">
  <div class="storefront sales">
   <section class="section">
-   <div class="section-heading"><p class="eyebrow">Herramienta gratuita</p><h1>Calculadora del coste por kilómetro de un camión</h1><p>Mete los datos de tu camión y descubre cuánto te cuesta cada kilómetro y a cuánto deberías cobrarlo. Los valores que vienen puestos son solo un ejemplo.</p></div>
+   <div class="section-heading"><p class="eyebrow"><a href="/herramientas/">Herramientas gratuitas</a></p><h1>Calculadora del coste por kilómetro de un camión</h1><p>Mete los datos de tu camión y descubre cuánto te cuesta cada kilómetro y a cuánto deberías cobrarlo. Los valores que vienen puestos son solo un ejemplo.</p></div>
    <div class="tool">
     <form class="tool-form" id="km-form" novalidate>
      <fieldset><legend>Costes fijos del año</legend><div class="tool-grid">{fixedFields.map(([name, label, value]) => <label>{label}<input name={name} type="number" inputmode="decimal" min="0" step="1" value={value} /></label>)}</div></fieldset>

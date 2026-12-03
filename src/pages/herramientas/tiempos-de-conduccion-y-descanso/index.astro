@@ -1,0 +1,61 @@
+---
+import ToolPage from '@components/ToolPage.astro';
+export const prerender = true;
+const faqs = [
+ { question: '¿Cuántas horas puede conducir un camionero al día?', answer: 'Nueve horas como máximo. Dos veces por semana se pueden ampliar a diez.' },
+ { question: '¿Cuántas horas se pueden conducir a la semana?', answer: 'Un máximo de 56 horas en la semana, y no más de 90 horas sumando dos semanas consecutivas.' },
+ { question: '¿Cuándo hay que hacer la pausa?', answer: 'Después de 4 horas y 30 minutos de conducción hay que parar al menos 45 minutos. La pausa se puede dividir en dos: primero al menos 15 minutos y después al menos 30.' },
+ { question: '¿Cuánto debe durar el descanso diario?', answer: 'Al menos 11 horas seguidas. Se puede dividir en 3 horas y después 9, o reducirse a 9 horas como máximo tres veces entre dos descansos semanales.' },
+ { question: '¿Y el descanso semanal?', answer: 'Al menos 45 horas seguidas. Se puede reducir a 24 horas en semanas alternas, compensando la diferencia antes del final de la tercera semana siguiente.' },
+ { question: '¿Esta calculadora sustituye al tacógrafo?', answer: 'No. Es una ayuda para planificar el día con las horas que indiques. Lo que cuenta ante una inspección es lo que registra el tacógrafo.' },
+];
+---
+<ToolPage path="/herramientas/tiempos-de-conduccion-y-descanso/" title="Calculadora de tiempos de conducción y descanso del camión | Gauna" description="Calcula cuántas horas puede conducir todavía un camionero hoy, esta semana y en las dos últimas semanas, y cuándo toca la pausa, según el Reglamento (CE) 561/2006." h1="Calculadora de tiempos de conducción y descanso" intro="Mete lo que llevas conducido y te decimos cuánto puedes conducir todavía hoy y cuándo toca parar, con las normas europeas de tiempos de conducción." appName="Calculadora de tiempos de conducción y descanso" faqs={faqs} faqTitle="Sobre los tiempos de conducción.">
+ <div class="tool">
+  <form class="tool-form" id="drive-form" novalidate>
+   <fieldset><legend>Hoy</legend><div class="tool-grid">
+    <label>Conducido hoy<input name="today" inputmode="decimal" value="6:30" /><small>Horas y minutos, por ejemplo 6:30.</small></label>
+    <label>Conducido desde la última pausa<input name="sinceBreak" inputmode="decimal" value="3:15" /></label>
+   </div></fieldset>
+   <fieldset><legend>Esta semana y la anterior</legend><div class="tool-grid">
+    <label>Conducido esta semana, con hoy<input name="week" inputmode="decimal" value="38:00" /></label>
+    <label>Conducido la semana pasada<input name="previousWeek" inputmode="decimal" value="45:00" /></label>
+    <label>Días de 10 horas ya usados esta semana<select name="extensionsUsed"><option value="0">Ninguno</option><option value="1" selected>Uno</option><option value="2">Dos</option></select></label>
+   </div></fieldset>
+  </form>
+  <div class="tool-result" aria-live="polite" id="drive-result"></div>
+ </div>
+ <p class="tool-note">Cálculo orientativo con las horas que indiques. Lo que cuenta es el registro del tacógrafo. En situaciones excepcionales, el BOE puede publicar flexibilizaciones temporales de estos límites.</p>
+ <Fragment slot="explain">
+  <h2>Las normas, en resumen</h2>
+  <table><thead><tr><th>Límite</th><th>Máximo</th></tr></thead><tbody>
+   <tr><td>Conducción diaria</td><td>9 horas (10 horas dos veces por semana)</td></tr>
+   <tr><td>Conducción semanal</td><td>56 horas</td></tr>
+   <tr><td>Conducción en dos semanas seguidas</td><td>90 horas</td></tr>
+   <tr><td>Pausa</td><td>45 minutos tras 4 h 30 min de conducción (o 15 + 30 minutos)</td></tr>
+   <tr><td>Descanso diario</td><td>11 horas (o 3 + 9; reducido a 9 horas, tres veces entre descansos semanales)</td></tr>
+   <tr><td>Descanso semanal</td><td>45 horas (reducido a 24 horas en semanas alternas, con compensación)</td></tr>
+  </tbody></table>
+  <p>Fuente: Reglamento (CE) n.º 561/2006, modificado por los Reglamentos (UE) 2020/1054 y 2024/1258.</p>
+  <h2>Que la oficina lo vea sin preguntar</h2>
+  <p>Con la <a href="/app-conductores-transporte/">app del chófer de TransGest</a>, el conductor abre y cierra la jornada desde el móvil y la oficina la ve al planificar. <a href="/solicitar-demo/">Pide una demo</a> y te lo enseñamos.</p>
+ </Fragment>
+</ToolPage>
+<script>
+ import { drivingTime } from '../../../lib/transport-tools.mjs';
+ const form = document.getElementById('drive-form') as HTMLFormElement;
+ const out = document.getElementById('drive-result')!;
+ const hm = (h: number) => { const total = Math.round(h * 60); return `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`; };
+ const why: Record<string, string> = { day: 'el límite diario', week: 'el límite semanal de 56 h', fortnight: 'el límite de 90 h en dos semanas' };
+ const render = () => {
+  const r = drivingTime(Object.fromEntries(new FormData(form)) as never) as any;
+  out.innerHTML = `<span class="tag${r.breakNow ? '' : ' off'}">${r.breakNow ? 'Toca pausa ya: 45 minutos' : `Pausa dentro de ${hm(r.untilBreak)}`}</span>
+   <p>Puedes conducir hoy todavía</p><p class="big">${hm(r.leftToday)}</p>
+   <p>Lo marca ${why[r.limitedBy]}${r.canExtend ? ', usando un día de 10 horas' : ''}.</p>
+   <dl>${r.canExtend ? `<div><dt>Sin usar el día de 10 horas</dt><dd>${hm(r.leftWithoutExtension)}</dd></div>` : ''}
+   <div><dt>Queda esta semana</dt><dd>${hm(r.left.week)}</dd></div>
+   <div><dt>Queda en estas dos semanas</dt><dd>${hm(r.left.fortnight)}</dd></div>
+   <div><dt>Máximo la semana que viene, si no conduces más esta</dt><dd>${hm(r.nextWeekMax)}</dd></div></dl>`;
+ };
+ form.addEventListener('input', render); form.addEventListener('change', render); render();
+</script>

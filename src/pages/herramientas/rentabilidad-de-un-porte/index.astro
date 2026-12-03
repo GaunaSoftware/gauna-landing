@@ -1,0 +1,57 @@
+---
+import ToolPage from '@components/ToolPage.astro';
+export const prerender = true;
+const faqs = [
+ { question: '¿Cómo sé si un porte es rentable?', answer: 'Suma lo que te cuestan todos los kilómetros del viaje, también los de ida o vuelta en vacío, y los gastos propios del viaje (peajes, dietas). Si el precio no cubre ese coste con margen, el porte pierde dinero aunque lo factures.' },
+ { question: '¿De dónde saco mi coste por kilómetro?', answer: 'Con nuestra calculadora del coste por kilómetro de un camión: suma tus costes fijos y variables y los reparte entre los kilómetros que haces al año.' },
+ { question: '¿Por qué cuentan los kilómetros en vacío?', answer: 'Porque el camión gasta y se amortiza igual vaya cargado o vacío. Un porte que parece bueno por kilómetro cargado puede perder dinero si obliga a volver de vacío.' },
+ { question: '¿Qué es el precio mínimo?', answer: 'Lo que tendrías que cobrar como mínimo para cubrir el coste del viaje y quedarte con el margen que indiques sobre el precio.' },
+];
+---
+<ToolPage path="/herramientas/rentabilidad-de-un-porte/" title="Calculadora de rentabilidad de un porte | Gauna" description="Calcula si un porte de camión gana o pierde dinero: precio, kilómetros cargado y en vacío, coste por kilómetro, peajes y gastos. Con el precio mínimo para tu margen." h1="¿Este porte me deja dinero?" intro="Pon el precio que te ofrecen, los kilómetros y tu coste por kilómetro, y te decimos cuánto ganas o pierdes y cuánto deberías cobrar como mínimo." appName="Calculadora de rentabilidad de un porte" faqs={faqs} faqTitle="Sobre la rentabilidad de los portes.">
+ <div class="tool">
+  <form class="tool-form" id="trip-form" novalidate>
+   <fieldset><legend>El porte</legend><div class="tool-grid">
+    <label>Precio del porte (€, sin IVA)<input name="price" type="number" step="0.01" min="0" value="900" /></label>
+    <label>Kilómetros con carga<input name="loadedKm" type="number" step="1" min="0" value="500" /></label>
+    <label>Kilómetros en vacío<input name="emptyKm" type="number" step="1" min="0" value="150" /><small>Hasta la carga y de vuelta, si no hay retorno.</small></label>
+   </div></fieldset>
+   <fieldset><legend>Tus costes</legend><div class="tool-grid">
+    <label>Coste por kilómetro (€)<input name="costPerKm" type="number" step="0.001" min="0" value="1.100" /><small><a href="/herramientas/coste-por-kilometro-camion/">Calcula el tuyo</a></small></label>
+    <label>Peajes del viaje (€)<input name="tolls" type="number" step="0.01" min="0" value="40" /></label>
+    <label>Otros gastos del viaje (€)<input name="other" type="number" step="0.01" min="0" value="0" /><small>Dietas, esperas, transbordador…</small></label>
+    <label>Margen que quieres (%)<input name="targetMargin" type="number" step="1" min="0" max="90" value="10" /></label>
+   </div></fieldset>
+  </form>
+  <div class="tool-result" aria-live="polite" id="trip-result"></div>
+ </div>
+ <p class="tool-note">Si tu coste por kilómetro ya incluye los peajes, deja los peajes del viaje en 0 para no contarlos dos veces. Los valores que vienen puestos son un ejemplo.</p>
+ <Fragment slot="explain">
+  <h2>Cómo se calcula</h2>
+  <p class="formula">Beneficio = precio − (km cargado + km en vacío) × coste por km − gastos del viaje</p>
+  <p>El margen se calcula sobre el precio: con un 10 %, de cada 100 € que cobras, 10 son beneficio. El precio mínimo es el coste del viaje dividido entre (1 − margen).</p>
+  <h2>Cada porte, sin calculadora</h2>
+  <p>En <a href="/transgest/">TransGest</a> los kilómetros, el gasóleo, los peajes y las dietas de cada viaje se suman a su servicio, y ves el margen de cada porte, cliente y ruta en cuanto se termina. <a href="/solicitar-demo/">Pide una demo</a>.</p>
+ </Fragment>
+</ToolPage>
+<script>
+ import { tripProfit } from '../../../lib/transport-tools.mjs';
+ const form = document.getElementById('trip-form') as HTMLFormElement;
+ const out = document.getElementById('trip-result')!;
+ const eur = (n: number, d = 2) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+ const pct = (n: number) => n.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %';
+ const render = () => {
+  const r = tripProfit(Object.fromEntries(new FormData(form)) as never) as any;
+  if (!r.ok) { out.innerHTML = '<p>Indica el precio, los kilómetros con carga y tu coste por kilómetro.</p>'; return; }
+  const good = r.profit >= 0 && (r.margin ?? 0) >= r.target;
+  out.innerHTML = `<span class="tag${good ? '' : ' off'}">${r.profit < 0 ? 'Este porte pierde dinero' : good ? 'Cubre tu margen' : 'Gana, pero por debajo de tu margen'}</span>
+   <p>${r.profit < 0 ? 'Pierdes' : 'Ganas'}</p><p class="big">${eur(Math.abs(r.profit))}</p>
+   <dl><div><dt>Margen sobre el precio</dt><dd>${r.margin === null ? '—' : pct(r.margin)}</dd></div>
+   <div><dt>Precio mínimo con un ${r.target} % de margen</dt><dd>${eur(r.minPrice)}</dd></div>
+   <div><dt>Coste del viaje</dt><dd>${eur(r.cost)}</dd></div>
+   <div><dt>Precio por km cargado</dt><dd>${eur(r.perLoadedKm, 3)}</dd></div>
+   <div><dt>Precio por km total</dt><dd>${eur(r.perKm, 3)}</dd></div>
+   <div><dt>Kilómetros en vacío</dt><dd>${pct(r.emptyShare)}</dd></div></dl>`;
+ };
+ form.addEventListener('input', render); render();
+</script>
