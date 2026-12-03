@@ -45,13 +45,14 @@ test('cost guidance shows the approved public tariffs and implementation conditi
 
 test('page identity and existing conversion destinations remain stable', () => {
   assert.ok(source.includes("'Planes de TransGest | TMS para empresas de transporte'"));
-  // 26/11/2026: sin precios, la página se presenta como «Versiones» y la pregunta «¿Cuánto cuesta?» da el «desde».
-  assert.ok(source.includes("'Versiones de TransGest y precio | TMS para empresas de transporte'"));
+  // 03/12/2026: con los precios «desde» a la vista, la página se presenta como «Precios».
+  assert.ok(source.includes("'Precios de TransGest | Software de transporte desde 49 €/mes'"));
   assert.ok(source.includes("question: '¿Cuánto cuesta TransGest?'") && source.includes('moneyFrom(transgestPriceFrom)'));
   assert.ok(source.includes('Compara TransGest Go, Pro y Pro Intelligence según el nivel de gestión que necesita tu empresa de transporte.'));
   assert.ok(source.includes('canonical="/transgest/precios/"'));
   assert.equal((source.match(/<h1\b/g) || []).length, 1);
-  assert.match(source, /<h1\b[^>]*>Una versión para cada nivel de operativa\.<\/h1>/);
+  assert.match(source, /<h1\b[^>]*>Precios claros para cada empresa de transporte\.<\/h1>/);
+  assert.match(source, /<PricingTiers headingLevel="h2" anchors \/>/);
   assert.ok(source.includes('<PlanComparison plans={plans} />'));
   assert.match(source, /href=\{'\/transgest\/contratar\/\?plan='/);
   assert.match(source, /<a\b[^>]*href="\/solicitar-demo\/"[^>]*>Solicitar una demo<\/a>/);

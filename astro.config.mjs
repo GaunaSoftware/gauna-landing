@@ -58,8 +58,9 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         // Checkout and its result are noindex; assets are not HTML landing pages.
+        // El tarificador es privado (usuario y clave): nunca en el sitemap.
         const pathname = new URL(page).pathname;
-        return !pathname.startsWith('/guias/') && !pathname.startsWith('/og/') && !pathname.startsWith('/transgest/contratar/') && !excludedFromSitemap.has(normalizePage(page));
+        return !pathname.startsWith('/tarificador/') && !pathname.startsWith('/guias/') && !pathname.startsWith('/og/') && !pathname.startsWith('/transgest/contratar/') && !excludedFromSitemap.has(normalizePage(page));
       },
 
       customPages: [

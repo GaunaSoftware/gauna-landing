@@ -21,7 +21,8 @@ test('approved wordmark and separate T remain the exact clean vector artwork',()
  }
 });
 test('the production presentation retains working conversion routes instead of preview simulations',()=>{
- for(const file of ['corporate.html','product.html']){
+ // 03/12/2026: la home ya no usa la presentación corporativa (corporate.html), solo queda la de producto.
+ for(const file of ['product.html']){
   const source=read('src/components/storefront/'+file);
   assert.doesNotMatch(source,/noindex|preview-banner|data-demo|\/transgest\/contratar\/|\/transgest\/formacion\/|<video\b|pendiente de grabación|espacio preparado/i);
   assert.match(source,/href="\/solicitar-demo\/"/);

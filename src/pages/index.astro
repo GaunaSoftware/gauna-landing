@@ -1,64 +1,71 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import StorefrontContent from '@components/StorefrontContent.astro';
+import PricingTiers from '@components/PricingTiers.astro';
+import { salesTiers, moneyFrom, transgestPriceFrom } from '../config/commerce.mjs';
+import '@/styles/sales.css';
 
+// 03/12/2026: la home pasa de presentación corporativa a página de venta de TransGest.
 export const prerender = true;
 
-const pageTitle = 'Gauna Software | Software para empresas de transporte';
-const pageDescription =
-  'Gauna Software desarrolla software para empresas de transporte. Con TransGest, centraliza tráfico, documentación, clientes, vehículos, conductores, facturación e integraciones en una sola plataforma.';
+const lowest = moneyFrom(salesTiers[0].from);
+const pageTitle = 'Software de gestión de transporte | TransGest de Gauna';
+const pageDescription = `TransGest reúne pedidos, tráfico, app del chófer, DeCA, eCMR y facturación en un solo programa para empresas de transporte. Desde ${lowest}/mes + IVA. Pide una demo con tus datos.`;
 
-const productAreas = [
-  {
-    title: 'Tráfico y operaciones',
-    description: 'Servicios, cargas, planificación, vehículos, conductores, rutas, estados e incidencias conectados en un mismo entorno.',
-  },
-  {
-    title: 'Documentación y cumplimiento',
-    description: 'Expediente digital, documentación por servicio y una arquitectura preparada para DeCA, eCMR y evolución hacia eFTI.',
-  },
-  {
-    title: 'Administración y control',
-    description: 'Facturación, cobros, costes, márgenes, clientes, avisos e información operativa sin depender de herramientas separadas.',
-  },
+const proofs = [
+  ['Usuarios y vehículos ilimitados', 'En Go, Pro y Pro Intelligence no pagas por puesto ni por camión.'],
+  ['DeCA, eCMR y VeriFactu', 'La documentación del servicio sale del mismo programa.'],
+  ['Equipo en Elche', 'Hablas con quien hace el programa, no con un centro de llamadas.'],
+  [`Desde ${lowest}/mes`, 'Cuatro tarifas, del autónomo a la empresa con varias oficinas.'],
+];
+
+const problems = [
+  { quote: '«No sé si gano dinero con cada viaje»', text: 'Costes, kilómetros y facturación del mismo servicio, juntos. Ves el margen por cliente y por viaje sin montar un Excel.', link: '/transgest/#capacidades', label: 'Rentabilidad por viaje' },
+  { quote: '«Me paso el día al teléfono»', text: 'El chófer recibe el servicio en el móvil y tu cliente consulta el estado en su portal. Menos llamadas para preguntar dónde está la carga.', link: '/transgest/#capacidades', label: 'App del chófer y portal de cliente' },
+  { quote: '«El papeleo se come la oficina»', text: 'DeCA, eCMR, albaranes y documentos del vehículo quedan en el expediente del servicio, listos para enseñar o facturar.', link: '/software-deca/', label: 'Documentación digital' },
+  { quote: '«Facturo tarde y se escapan servicios»', text: 'Lo que se hace en tráfico pasa a la factura sin volver a teclearlo. Sabes qué está pendiente de facturar y de cobrar.', link: '/transgest/#capacidades', label: 'Facturación y cobros' },
+];
+
+const modules = [
+  ['Pedidos y tráfico', 'Servicios, cargas, rutas y estados en una mesa de tráfico visual.', '/transgest/#capacidades'],
+  ['App del chófer', 'Servicios, documentos, fotos, gastos y firma de la entrega desde el móvil.', '/transgest/#capacidades'],
+  ['DeCA digital', 'El documento de control con su PDF, QR y URL de inspección.', '/software-deca/'],
+  ['eCMR', 'Carta de porte electrónica firmada en la entrega.', '/blog/e-cmr-carta-de-porte-electronica/'],
+  ['Albaranes digitales', 'Escanea y archiva cada albarán con su servicio.', '/blog/digitalizacion-albaranes-transporte/'],
+  ['Facturación con VeriFactu', 'Facturas, cobros y vencimientos a partir del trabajo hecho.', '/transgest/#capacidades'],
+  ['Rentabilidad y KPIs', 'Margen por cliente, viaje y vehículo, e informes para gerencia.', '/transgest/precios/#plan-pro'],
+  ['Portal de cliente', 'Tus clientes ven sus servicios y documentos sin llamarte.', '/transgest/#capacidades'],
+];
+
+const flow = [
+  ['01', 'Entra el pedido', 'Lo creas en un minuto o llega por correo y TransGest lo prepara (Pro Intelligence).'],
+  ['02', 'Lo planificas', 'Asignas vehículo y chófer en la mesa de tráfico. El chófer lo recibe en la app.'],
+  ['03', 'Se documenta solo', 'DeCA, eCMR, albaranes y fotos se guardan en el servicio mientras se hace.'],
+  ['04', 'Facturas y cobras', 'El servicio terminado pasa a factura y ves el margen que ha dejado.'],
 ];
 
 const reasons = [
-  {
-    title: 'Creado desde dentro del sector',
-    description: 'Diseñamos software a partir de problemas reales de tráfico, documentación, administración, conductores y clientes.',
-  },
-  {
-    title: 'Menos tareas repetitivas',
-    description: 'Buscamos que la información se introduzca una vez y pueda reutilizarse en toda la operativa, reduciendo duplicidades y trabajo manual.',
-  },
-  {
-    title: 'Preparado para seguir evolucionando',
-    description: 'El transporte cambia rápido. Construimos una base conectada, modular y preparada para nuevas integraciones, automatizaciones y requisitos documentales.',
-  },
+  ['Hecho desde el sector', 'TransGest nace de problemas reales de tráfico, documentación y administración, no de una plantilla genérica de ERP.'],
+  ['Sin pagar por usuario ni por camión', 'En Go, Pro y Pro Intelligence puedes dar acceso a toda la oficina y a todos los chóferes sin que suba la cuota.'],
+  ['Trato directo desde Elche', 'Te atiende el equipo que diseña el programa. Las mejoras que pides llegan antes.'],
+  ['Crece contigo', 'Empiezas con la tarifa que necesitas hoy y pasas a la siguiente sin perder datos ni cambiar de programa.'],
+];
+
+const onboarding = [
+  ['Demo con tu caso', 'Te enseñamos TransGest con servicios parecidos a los tuyos y resolvemos tus dudas.'],
+  ['Propuesta cerrada', 'Revisamos cómo trabajas y te damos un precio por escrito, sin sorpresas.'],
+  ['Configuración y datos', 'Cargamos clientes, vehículos, chóferes y tarifas para que empieces con tu información.'],
+  ['Formación y acompañamiento', 'Formamos a oficina y chóferes y seguimos contigo las primeras semanas.'],
 ];
 
 const faqs = [
-  {
-    question: '¿Qué es Gauna Software?',
-    answer:
-      'Gauna Software es una empresa de software especializada en transporte. Desarrolla herramientas digitales para ayudar a empresas de transporte a centralizar su operativa, reducir tareas manuales y trabajar con más control.',
-  },
-  {
-    question: '¿Qué es TransGest?',
-    answer:
-      'TransGest es el TMS de Gauna Software. Centraliza tráfico, servicios, clientes, vehículos, conductores, documentación, facturación, portal cliente, app conductor e integraciones en una sola plataforma.',
-  },
-  {
-    question: '¿Para qué empresas está pensado TransGest?',
-    answer:
-      'Está pensado para autónomos, pymes, empresas de transporte por carretera y operadores logísticos que quieren reducir la dependencia de Excel, papel, WhatsApp y herramientas desconectadas.',
-  },
-  {
-    question: '¿TransGest ya está disponible?',
-    answer:
-      'Sí. TransGest está disponible para empresas de transporte que quieren modernizar su gestión y centralizar su operativa diaria.',
-  },
+  { question: '¿Qué es TransGest?', answer: 'TransGest es un software de gestión para empresas de transporte (un TMS) creado por Gauna Software en Elche. Reúne pedidos, tráfico, app del chófer, documentación (DeCA, eCMR, albaranes), facturación con VeriFactu, portal de cliente y análisis de rentabilidad en un solo programa en la nube.' },
+  { question: '¿Cuánto cuesta TransGest?', answer: `Hay cuatro tarifas: Autónomo por ${lowest} al mes + IVA, y Go, Pro y Pro Intelligence desde ${moneyFrom(transgestPriceFrom)}, ${moneyFrom(salesTiers[2].from)} y ${moneyFrom(salesTiers[3].from)} al mes + IVA. El precio final de Go, Pro y Pro Intelligence se concreta en una propuesta tras la demo. Con pago anual, la suscripción tiene un 15 % de descuento.` },
+  { question: '¿Se paga por usuario o por vehículo?', answer: 'No en Go, Pro y Pro Intelligence: los usuarios y los vehículos son ilimitados. Solo la tarifa Autónomo tiene un límite de 3 vehículos y 2 usuarios.' },
+  { question: '¿Sirve para autónomos?', answer: `Sí. TransGest Autónomo cuesta ${lowest} al mes + IVA, se contrata en la web sin demo y sin coste de puesta en marcha, y no tiene permanencia.` },
+  { question: '¿Incluye app para los chóferes?', answer: 'Sí. Los chóferes reciben los servicios en el móvil, adjuntan documentos y fotos, registran gastos y firman la entrega. La oficina lo ve al momento.' },
+  { question: '¿TransGest hace el DeCA y el eCMR?', answer: 'Sí. El DeCA y la carta de porte electrónica (eCMR) se generan a partir de los datos del servicio y quedan guardados en su expediente.' },
+  { question: '¿Cómo es la puesta en marcha?', answer: 'Revisamos tu operativa, configuramos el programa, cargamos tus datos de partida y formamos al equipo. En Pro Intelligence va incluida; en Go y Pro se concreta en la propuesta.' },
+  { question: '¿Se conecta con mi programa de contabilidad o ERP?', answer: 'Sí, mediante integraciones. La integración estándar y las conexiones específicas se presupuestan según el programa que uses.' },
 ];
 
 const seoSchema = [
@@ -71,7 +78,7 @@ const seoSchema = [
     description: pageDescription,
     inLanguage: 'es-ES',
     isPartOf: { '@id': 'https://gauna.es/#website' },
-    about: { '@id': 'https://gauna.es/#organization' },
+    about: { '@id': 'https://gauna.es/transgest/#software' },
   },
   {
     '@context': 'https://schema.org',
@@ -79,22 +86,20 @@ const seoSchema = [
     '@id': 'https://gauna.es/transgest/#software',
     name: 'TransGest',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    operatingSystem: 'Web, Android',
     url: 'https://gauna.es/transgest/',
-    description:
-      'TMS para empresas de transporte que centraliza tráfico, servicios, clientes, vehículos, conductores, documentación, facturación, portal cliente, app conductor e integraciones.',
+    description: 'Software de gestión para empresas de transporte: pedidos, tráfico, app del chófer, DeCA, eCMR, facturación con VeriFactu, portal de cliente y rentabilidad.',
     inLanguage: 'es-ES',
     creator: { '@id': 'https://gauna.es/#organization' },
     offers: {
-      '@type': 'Offer',
-      url: 'https://gauna.es/solicitar-demo/',
+      '@type': 'AggregateOffer',
+      url: 'https://gauna.es/transgest/precios/',
       priceCurrency: 'EUR',
+      lowPrice: (salesTiers[0].from / 100).toFixed(2),
+      offerCount: salesTiers.length,
       availability: 'https://schema.org/InStock',
     },
-    audience: {
-      '@type': 'Audience',
-      audienceType: 'Empresas de transporte por carretera',
-    },
+    audience: { '@type': 'Audience', audienceType: 'Empresas de transporte por carretera' },
   },
   {
     '@context': 'https://schema.org',
@@ -109,10 +114,108 @@ const seoSchema = [
 ];
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonical="/" ogImageAlt="Gauna Software, software para empresas de transporte" schema={seoSchema} storefront="corporate">
- <div class="storefront" data-page="corporate">
-  <StorefrontContent kind="corporate" />
+<BaseLayout title={pageTitle} description={pageDescription} canonical="/" ogImageAlt="TransGest, software de gestión para empresas de transporte" schema={seoSchema} storefront="corporate">
+ <div class="storefront sales" data-page="home">
+
+  <section class="sales-hero wrap">
+   <div class="sales-hero-copy">
+    <p class="eyebrow">TransGest · by Gauna</p>
+    <h1>Software de gestión para empresas de <em>transporte</em></h1>
+    <p class="lead">Pedidos, tráfico, app del chófer, DeCA, eCMR y facturación en un solo programa. Menos teléfono, menos papel y sabiendo lo que gana cada viaje.</p>
+    <div class="sales-actions">
+     <a class="button" href="/solicitar-demo/">Quiero una demo gratuita <span aria-hidden="true">→</span></a>
+     <a class="button secondary" href="#precios">Ver precios</a>
+    </div>
+    <ul class="hero-checks" aria-label="Lo esencial">
+     <li>Desde {lowest}/mes + IVA</li><li>Usuarios y vehículos ilimitados</li><li>Equipo en Elche</li>
+    </ul>
+   </div>
+   <figure class="sales-hero-media">
+    <div class="browser-frame"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>TransGest / <b>Mesa de tráfico</b></span><span class="screen-demo">Datos demo</span></div>
+     <img src="/media/transgest/mesa-nueva.webp" width="1448" height="1086" alt="Mesa de tráfico de TransGest con datos de demostración" loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+    <figcaption class="media-note">Captura del producto con datos ilustrativos.</figcaption>
+   </figure>
+  </section>
+
+  <section class="wrap" aria-label="Por qué TransGest">
+   <div class="proof-strip">{proofs.map(([title, text]) => <div><strong>{title}</strong><span>{text}</span></div>)}</div>
+  </section>
+
+  <section class="section" id="problemas">
+   <div class="section-heading"><p class="eyebrow">Lo que oímos cada semana</p><h2>Cuatro problemas que tienen casi todas las empresas de transporte.</h2></div>
+   <div class="problem-grid">
+    {problems.map((item) => <article class="problem-card"><h3>{item.quote}</h3><p>{item.text}</p><a href={item.link}>{item.label} <span aria-hidden="true">→</span></a></article>)}
+   </div>
+   <div class="sales-actions"><a class="button" href="/solicitar-demo/">Resolverlo en mi empresa <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="section modules-section" id="funciones">
+   <div class="section-heading"><p class="eyebrow">Un solo programa</p><h2>Todo tu transporte, conectado <span class="muted-heading">de la carga a la factura.</span></h2></div>
+   <div class="module-grid">
+    {modules.map(([title, text, href]) => <a class="module-card" href={href}><h3>{title}</h3><p>{text}</p></a>)}
+   </div>
+  </section>
+
+  <section class="section flow-section" id="como-funciona">
+   <div class="flow-copy">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>Del pedido a la factura, sin teclear dos veces.</h2>
+    <ol class="flow-list">
+     {flow.map(([n, title, text]) => <li><span class="step-number">{n}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}
+    </ol>
+    <a class="button secondary" href="/transgest/">Ver TransGest por dentro <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="browser-frame flow-media"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>TransGest / <b>Dashboard</b></span><span class="screen-demo">Datos demo</span></div>
+    <img src="/media/transgest/dashboard.webp" width="1448" height="1086" alt="Dashboard de TransGest con datos de demostración" loading="lazy" decoding="async" />
+   </div>
+  </section>
+
+  <section class="section ai-band" id="inteligencia-artificial">
+   <div>
+    <p class="eyebrow">Pro Intelligence</p>
+    <h2>Y con inteligencia artificial, para lo repetitivo.</h2>
+    <p>Los pedidos que llegan por correo, los documentos que hay que revisar y las preguntas de siempre de los clientes. TransGest Pro Intelligence te quita ese trabajo de encima para que la oficina se dedique a lo que da dinero.</p>
+   </div>
+   <ul>
+    <li><strong>Menos pedidos a mano</strong><span>Los pedidos que llegan por escrito se preparan solos para que solo tengas que revisarlos.</span></li>
+    <li><strong>Menos papeleo</strong><span>Los documentos del servicio se leen y se ordenan sin copiar datos.</span></li>
+    <li><strong>Menos llamadas</strong><span>Respuestas rápidas sobre la operativa sin buscar en cinco sitios.</span></li>
+   </ul>
+   <a class="button light" href="/blog/ia-transporte-como-prepararse/">Cómo prepararse para la IA en el transporte <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="section" id="precios">
+   <div class="section-heading centered"><p class="eyebrow">Precios</p><h2>Precios claros. Elige según tu empresa.</h2><p>Cuatro tarifas. Sin pagar por usuario ni por vehículo en Go, Pro y Pro Intelligence.</p></div>
+   <PricingTiers />
+   <div class="sales-actions"><a class="button secondary" href="/transgest/precios/#comparativa">Comparar las tarifas</a></div>
+  </section>
+
+  <section class="section reasons-section">
+   <div class="section-heading"><p class="eyebrow">Por qué Gauna</p><h2>Un programa de transporte <span class="muted-heading">hecho por gente que lo entiende.</span></h2></div>
+   <div class="reason-grid">{reasons.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
+   <div class="sales-actions"><a class="button secondary" href="/sobre-nosotros/">Conoce al equipo</a></div>
+  </section>
+
+  <section class="section onboarding-section" id="primer-mes">
+   <div class="section-heading centered"><p class="eyebrow">Empezar</p><h2>Así es tu primer mes con TransGest.</h2></div>
+   <ol class="onboarding">{onboarding.map(([title, text], index) => <li><span class="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+   <div class="sales-actions"><a class="button" href="/solicitar-demo/">Empezar con una demo <span aria-hidden="true">→</span></a></div>
+  </section>
+
   <section class="section"><div class="resource-callout"><p class="eyebrow">Documentación digital</p><h2>DeCA 2026, con información clara.</h2><p>Consulta la guía sobre el Documento electrónico de Control Administrativo, los requisitos del PDF, el QR y la URL de inspección.</p><p>Para el resto de la documentación del servicio, lee nuestras guías de <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium underline underline-offset-4">digitalización de albaranes</a> y del <a href="/blog/e-cmr-carta-de-porte-electronica/" class="font-medium underline underline-offset-4">e-CMR o carta de porte electrónica</a>.</p><a class="button" href="/deca-2026/">Ver guía DeCA 2026 ↗</a></div></section>
-  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo esencial antes de ver una demo.</h2></div>{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+
+  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo que nos preguntan antes de ver una demo.</h2></div>{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+
+  <section class="closing-cta">
+   <div class="wrap">
+    <h2>Te lo enseñamos con los datos de tu empresa.</h2>
+    <p>Una demo gratuita y sin compromiso. Si prefieres hablar antes, llámanos o escríbenos por WhatsApp.</p>
+    <div class="sales-actions">
+     <a class="button light" href="/solicitar-demo/">Solicitar demo gratuita <span aria-hidden="true">→</span></a>
+     <a class="button outline-light" href="tel:+34624067213">Llamar al 624 067 213</a>
+    </div>
+   </div>
+  </section>
  </div>
 </BaseLayout>

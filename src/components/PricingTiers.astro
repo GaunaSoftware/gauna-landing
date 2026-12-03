@@ -1,0 +1,59 @@
+---
+// Las cuatro tarifas de TransGest con su precio «desde» (Autónomo, precio fijo).
+// Los importes salen de salesTiers en src/config/commerce.mjs: cambiar allí, no aquí.
+import { salesTiers, moneyFrom } from '../config/commerce.mjs';
+import { planAnchor } from '../config/public-site.mjs';
+
+interface Props { headingLevel?: 'h2' | 'h3'; anchors?: boolean; }
+const { headingLevel = 'h3', anchors = false } = Astro.props;
+const Heading = headingLevel;
+
+const details = {
+  autonomo: {
+    audience: 'Para autónomos del transporte con hasta 3 vehículos.',
+    features: ['Pedidos, viajes y app del chófer', 'eCMR y escáner de albaranes', 'Facturación con VeriFactu', 'Portal de cliente', 'Hasta 3 vehículos y 2 usuarios'],
+    note: 'Sin permanencia ni puesta en marcha. Alta y pago en la web.',
+    cta: { label: 'Contratar Autónomo', href: '/transgest/autonomo/' },
+  },
+  go: {
+    audience: 'Para pequeñas empresas que quieren ordenar su operativa.',
+    features: ['Servicios y tráfico esencial', 'App del chófer básica', 'Hojas de ruta y gastos por camión', 'Documentación y facturación', 'Portal de cliente'],
+    note: 'Usuarios y vehículos ilimitados.',
+    cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=go' },
+  },
+  pro: {
+    audience: 'Para empresas que quieren controlar todo el negocio.',
+    features: ['Todo lo de Go', 'Gestión integral de la empresa', 'Facturación avanzada', 'KPIs y rentabilidad por cliente y viaje', 'Informes de gestión'],
+    note: 'Usuarios y vehículos ilimitados.',
+    cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=pro' },
+  },
+  intelligence: {
+    audience: 'Para ganar tiempo con automatización e inteligencia artificial.',
+    features: ['Todo lo de Pro', 'Menos pedidos y papeleo a mano', 'Funciones asistidas por IA', '1.000 consultas de IA al mes', 'Puesta en marcha incluida'],
+    note: 'Usuarios y vehículos ilimitados.',
+    cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=intelligence' },
+  },
+};
+const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
+---
+
+<div class="tiers">
+  {tiers.map((tier) => (
+    <article class:list={['tier', tier.highlight && 'tier-highlight']} id={anchors ? planAnchor(tier.name) : undefined} data-tier={tier.id}>
+      {tier.highlight ? <span class="tier-badge">Recomendado</span> : <span class="tier-badge tier-badge-empty" aria-hidden="true"></span>}
+      <Heading class="tier-name">TransGest {tier.name}</Heading>
+      <p class="tier-audience">{tier.audience}</p>
+      <p class="tier-price">
+        {tier.fixed ? <span class="tier-from" aria-hidden="true">&nbsp;</span> : <span class="tier-from">Desde</span>}
+        <strong>{moneyFrom(tier.from)}</strong><span class="tier-period">/mes + IVA</span>
+      </p>
+      <p class="tier-price-note">{tier.fixed ? `O ${moneyFrom(tier.annual)} al año + IVA.` : 'Precio final en tu propuesta.'}</p>
+      <ul>
+        {tier.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      <p class="tier-note">{tier.note}</p>
+      <a class:list={['button full', !tier.highlight && !tier.fixed && 'secondary', tier.highlight && 'light']} href={tier.cta.href} data-plan={tier.id}>{tier.cta.label}</a>
+    </article>
+  ))}
+</div>
+<p class="tiers-footnote">Precios sin IVA. El «desde» es la cuota mensual de partida; la propuesta final depende de tu operativa, la puesta en marcha (incluida en Pro Intelligence) y las integraciones que necesites. Con pago anual, la suscripción tiene un 15 % de descuento. No se cobra por usuario ni por vehículo, salvo en Autónomo.</p>

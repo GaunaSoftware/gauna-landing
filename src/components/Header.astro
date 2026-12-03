@@ -5,7 +5,7 @@ import { CLIENT_PORTAL_URL } from '../config/public-site.mjs';
 
 const navLinks = [
   { href: '/transgest/', label: 'TransGest' },
-  { href: '/planner/', label: 'Planner' },
+  { href: '/transgest/precios/', label: 'Precios' },
   { href: '/deca-2026/', label: 'Guía DeCA' },
   { href: '/blog/', label: 'Blog' },
   { href: '/sobre-nosotros/', label: 'Sobre nosotros' },
@@ -27,8 +27,9 @@ const {product = false, planner = false} = Astro.props;
     </nav>
 
     <div class="flex items-center gap-3 flex-shrink-0">
-      <a href="/solicitar-demo/" class="hidden lg:inline-flex text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors">Solicitar demo</a>
-      <a href={CLIENT_PORTAL_URL} class="hidden sm:inline-flex btn-primary text-sm py-2 px-4" target="_blank" rel="noopener">Acceso clientes</a>
+      <a href={CLIENT_PORTAL_URL} class="hidden lg:inline-flex text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors" target="_blank" rel="noopener">Acceso clientes</a>
+      <a href="tel:+34624067213" class="hidden xl:inline-flex text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors">624 067 213</a>
+      <a href="/solicitar-demo/" class="hidden sm:inline-flex btn-primary text-sm py-2 px-4 rounded-full">Demo gratuita</a>
       <button type="button" class="md:hidden p-2 -mr-2 text-slate-700" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-toggle">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -43,8 +44,8 @@ const {product = false, planner = false} = Astro.props;
       {navLinks.map((link) => (
         <a href={link.href} class="py-2.5 text-base font-medium text-slate-700">{link.label}</a>
       ))}
-      <a href="/solicitar-demo/" class="py-2.5 text-base font-medium text-slate-700">Solicitar demo</a>
-      <a href={CLIENT_PORTAL_URL} target="_blank" rel="noopener" class="btn-primary mt-3 w-full">Acceso clientes</a>
+      <a href={CLIENT_PORTAL_URL} target="_blank" rel="noopener" class="py-2.5 text-base font-medium text-slate-700">Acceso clientes</a>
+      <a href="/solicitar-demo/" class="btn-primary mt-3 w-full">Solicitar demo gratuita</a>
     </nav>
   </div>
 </header>
