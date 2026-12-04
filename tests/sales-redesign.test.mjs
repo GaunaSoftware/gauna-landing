@@ -13,7 +13,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const walk = (dir) => readdirSync(dir).flatMap((name) => { const p = join(dir, name); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const srcFiles = walk(new URL('src', root).pathname);
 
-test('four public tiers: Autónomo fixed at 49 €, the rest «desde» with a full-plan price', () => {
+test('four public tiers: Autónomo fixed at 49 €, the rest only «desde» (no full-plan price on the web)', () => {
  assert.deepEqual(salesTiers.map((t) => t.id), ['autonomo', 'go', 'pro', 'intelligence']);
  const autonomo = salesTiers[0];
  assert.equal(autonomo.fixed, true);
@@ -21,8 +21,10 @@ test('four public tiers: Autónomo fixed at 49 €, the rest «desde» with a fu
  assert.equal(autonomo.from, commercePlan('autonomo').monthly, 'Autónomo shows the price that is charged online');
  assert.equal(autonomo.annual, commercePlan('autonomo').annual);
  assert.equal(salesTiers.filter((t) => t.fixed).length, 1);
- // 03/12/2026: Go 99/169, Pro 279/349, Pro Intelligence 379/479 (desde / completo).
- assert.deepEqual(salesTiers.slice(1).map((t) => [t.from, t.full]), [[9900, 16900], [27900, 34900], [37900, 47900]]);
+ // 04/12/2026: Go desde 99, Pro desde 179, Pro Intelligence desde 249. El completo no se publica.
+ assert.deepEqual(salesTiers.slice(1).map((t) => t.from), [9900, 17900, 24900]);
+ assert.ok(salesTiers.every((t) => t.full === undefined));
+ for (const file of ['src/components/PricingTiers.astro', 'src/pages/index.astro', 'src/pages/transgest/precios.astro', 'src/pages/transgest/index.astro']) assert.doesNotMatch(read(file), /\.full\b|Completo:|229|399 €|499 €/, file);
  assert.equal(salesTiers[1].from, transgestPriceFrom, 'The «desde» of Go is the published one');
  assert.deepEqual(salesTiers.filter((t) => t.highlight).map((t) => t.name), ['Pro Intelligence']);
  assert.equal(moneyFrom(4900), '49\u00a0€');
