@@ -54,44 +54,46 @@ test('navigation: «Precios» instead of a products tab', () => {
  for (const file of srcFiles) assert.doesNotMatch(readFileSync(file, 'utf8'), /Otros productos|href="\/#productos"/, file);
 });
 
-test('tarificador: base, blocks, full plan, annual −15 %, integration and extras', () => {
- const go = quote(catalog, {plan: 'go', billing: 'monthly'});
- assert.equal(go.list.monthly, 9900);
- assert.equal(go.oneOffTotal, 150000);
+test('tarificador 04/12/2026: base + Pack Flota + módulos, implantación por flota, anual −10 %', () => {
+ // Simulación de referencia: 110 camiones, Pro Intelligence + Pack Flota + contabilidad + taller, 1 jornada presencial.
+ const intel = quote(catalog, {plan: 'intelligence', vehicles: 110, modules: ['contabilidad', 'taller'], trainingDays: 1});
+ assert.equal(intel.subscription.monthly, 24900 + 13900 + 3900 + 3900);
+ assert.equal(intel.oneOffTotal, 150000 + 50000);
+ assert.equal(intel.firstYear.net, 46600 * 12 + 200000);
+ assert.equal(intel.renewal.net, 46600 * 12);
+ const intelAnnual = quote(catalog, {plan: 'intelligence', billing: 'annual', vehicles: 110, modules: ['contabilidad', 'taller'], trainingDays: 1});
+ assert.equal(intelAnnual.subscription.annual, Math.round(46600 * 12 * 0.9));
+ assert.equal(intelAnnual.firstPayment.net, Math.round(46600 * 12 * 0.9) + 200000);
+ assert.equal(intel.growthBlocks, 0, '250 GB cover two years of 110 trucks');
 
- const goBlocks = quote(catalog, {plan: 'go', blocks: ['portal', 'comercial']});
- assert.equal(goBlocks.list.monthly, 9900 + 2500 + 2500);
- assert.equal(goBlocks.full, false);
+ // Implantación según la flota y que se pueda ajustar o quitar.
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 20}).oneOffTotal, 65000);
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 21}).oneOffTotal, 150000);
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setupAmount: '900'}).oneOffTotal, 90000);
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setup: false}).oneOffTotal, 0);
 
- // Todos los bloques sueltos = plan completo, al precio del completo.
- const goAll = quote(catalog, {plan: 'go', blocks: ['portal', 'colaboradores', 'comercial']});
- assert.equal(goAll.full, true);
- assert.equal(goAll.list.monthly, 16900);
+ // Los módulos solo cuentan en los planes donde existen; los que están «por llegar» no se cobran.
+ const go = quote(catalog, {plan: 'go', vehicles: 8, modules: ['portal', 'taller', 'ia_basica', 'tacografo', 'ia_ilimitada']});
+ assert.deepEqual(go.modules.map((m) => m.id), ['ia_basica', 'portal']);
+ assert.equal(go.subscription.monthly, 9900 + 8900 + 2900 + 2900);
+ assert.equal(quote(catalog, {plan: 'pro', modules: ['portal']}).modules.length, 0, 'Portal is already in Pro');
+ assert.equal(quote(catalog, {plan: 'intelligence', modules: ['ia_basica', 'ia_ilimitada']}).modules.map((m) => m.id).join(), 'ia_ilimitada');
 
- const proThree = quote(catalog, {plan: 'pro', blocks: ['taller', 'almacen', 'nominas']});
- assert.equal(proThree.list.monthly, 27900 + 7500);
- assert.equal(proThree.fullIsCheaper, true, 'Warn when the full plan is cheaper than the chosen blocks');
+ // Sin Pack Flota.
+ assert.equal(quote(catalog, {plan: 'pro', pack: false, setup: false}).subscription.monthly, 17900);
 
- const intelligence = quote(catalog, {plan: 'intelligence', full: true, billing: 'annual', storageBlocks: 2});
- assert.equal(intelligence.list.monthly, 47900);
- assert.equal(intelligence.subscription.annual, Math.round(47900 * 12 * 0.85));
- assert.deepEqual(intelligence.oneOff, [{concept: 'Integración estándar', amount: 0, included: true}]);
- assert.equal(intelligence.extrasMonthly, 7800);
- assert.equal(intelligence.firstPayment.net, Math.round(47900 * 12 * 0.85) + 7800);
-
- const intelligenceBase = quote(catalog, {plan: 'intelligence', full: false});
- assert.equal(intelligenceBase.list.monthly, 37900);
- assert.equal(intelligenceBase.oneOffTotal, 150000, 'Integration is only included in the full plan');
-
- const autonomo = quote(catalog, {plan: 'autonomo', billing: 'annual', full: true, storageBlocks: 2});
+ // Autónomo: 49 €, 499 € al año sin módulos, sin implantación; IA básica a 19 €.
+ const autonomo = quote(catalog, {plan: 'autonomo', billing: 'annual', vehicles: 3, extraUsers: 4, storageBlocks: 0});
  assert.equal(autonomo.subscription.annual, 49900);
- assert.equal(autonomo.full, false);
- assert.equal(autonomo.extrasMonthly + autonomo.oneOffTotal, 0);
+ assert.equal(autonomo.oneOffTotal + autonomo.users, 0);
+ const autonomoIa = quote(catalog, {plan: 'autonomo', modules: ['ia_basica']});
+ assert.equal(autonomoIa.subscription.monthly, 4900 + 1900);
 
- const discounted = quote(catalog, {plan: 'pro', full: true, discount: '10', integrationAmount: '1.200,50', customLines: [{concept: 'Móviles', amount: '300', recurring: false}, {concept: 'Soporte', amount: '20', recurring: true}, {concept: '', amount: '99'}]});
- assert.equal(discounted.subscription.monthly, 31410);
- assert.equal(discounted.oneOffTotal, 120050 + 30000);
- assert.equal(discounted.extrasMonthly, 2000);
+ // Descuento comercial sobre las cuotas y conceptos propios.
+ const discounted = quote(catalog, {plan: 'pro', vehicles: 10, discount: '10', customLines: [{concept: 'Migración', amount: '300', recurring: false}, {concept: 'Soporte', amount: '20', recurring: true}, {concept: '', amount: '99'}]});
+ assert.equal(discounted.subscription.monthly, Math.round((17900 + 11900) * 0.9));
+ assert.equal(discounted.oneOffTotal, 65000 + 30000);
+ assert.equal(discounted.customMonthly, 2000);
 
  assert.equal(parseEuros('1500.5'), 150050);
  assert.equal(parseEuros('1.500,50 €'), 150050);
@@ -99,13 +101,15 @@ test('tarificador: base, blocks, full plan, annual −15 %, integration and extr
  assert.equal(euros(172380), '1.723,80\u00a0€');
 });
 
-test('catalog matches the public tiers and every full plan is cheaper than its blocks added up', () => {
- for (const tier of salesTiers) {
-  const plan = catalog.plans.find((p) => p.id === tier.id);
-  assert.equal(plan.base, tier.from, tier.id);
-  assert.equal(plan.full, tier.full ?? null, tier.id);
-  if (plan.full && plan.blocks.length) assert.ok(plan.base + plan.blocks.reduce((s, b) => s + b.monthly, 0) > plan.full, tier.id);
- }
+test('tarificador 04/12/2026: usuarios, almacenamiento y estimación de crecimiento', () => {
+ assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 10], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
+ assert.equal(catalog.extras.storage.monthly, 4900);
+ const go = quote(catalog, {plan: 'go', vehicles: 110, extraUsers: 2, storageBlocks: 1, setup: false});
+ assert.equal(go.subscription.monthly, 9900 + 8900 + 2000 + 4900);
+ assert.deepEqual(go.storage, {year1: {gb: 88, blocks: 1}, year2: {gb: 176, blocks: 2}});
+ assert.equal(go.growthBlocks, 1);
+ assert.equal(go.renewalWithGrowth, go.renewal.net + 4900 * 12);
+ assert.equal(quote(catalog, {plan: 'intelligence', extraUsers: 9}).users, 0, 'Unlimited users: nothing to add');
 });
 
 test('tarificador access: hidden without credentials, Basic auth otherwise', () => {
@@ -149,21 +153,6 @@ test('demo booking: only valid https links, hidden while empty, no third-party s
  const component = read('src/components/DemoBooking.astro');
  assert.match(component, /target="_blank" rel="noopener noreferrer"/);
  assert.doesNotMatch(component, /<script|assets\.calendly\.com/);
-});
-
-test('03/12/2026: every block costs 25 € and each plan includes its storage', () => {
- for (const plan of catalog.plans) for (const block of plan.blocks) assert.equal(block.monthly, 2500, block.id);
- assert.deepEqual(catalog.plans.map((p) => p.storageIncludedGb), [5, 25, 100, 200]);
- assert.equal(catalog.extras.storage.monthly, 3900);
-});
-
-test('03/12/2026: Go includes 3 office users, each extra one 10 €/month; other plans ignore extra users', () => {
- assert.equal(catalog.extras.user.monthly, 1000);
- assert.deepEqual(catalog.plans.filter((p) => p.includedUsers).map((p) => [p.id, p.includedUsers]), [['go', 3]]);
- const go = quote(catalog, {plan: 'go', full: true, extraUsers: 4, integration: false});
- assert.equal(go.extrasMonthly, 4000);
- assert.equal(go.firstYear.net, (16900 + 4000) * 12);
- assert.equal(quote(catalog, {plan: 'pro', extraUsers: 4}).extrasMonthly, 0);
 });
 
 test('herramientas: cláusula de gasóleo (RDL 9/2026) y coste por kilómetro', async () => {

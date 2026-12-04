@@ -1,43 +1,47 @@
 // Tarifa interna para el tarificador privado (/tarificador/). Céntimos de euro, sin IVA.
 // Solo se importa en el servidor: no debe usarse desde un <script> del navegador ni desde páginas públicas.
-// 03/12/2026: cada plan tiene una base («desde»), bloques que se suman y un plan completo (base con todos
-// sus bloques) más barato que sumarlos sueltos. Pago anual: 15 % de descuento solo en la suscripción
-// (Autónomo: 499 € al año fijo). Los bloques corresponden a módulos de TransGest; su reparto está
-// pendiente de confirmar antes de activarlos en la app. Todos los bloques cuestan 25 €/mes.
-// Almacenamiento documental incluido por plan (03/12/2026): Autónomo 5 GB, Go 25 GB, Pro 100 GB, Pro Intelligence 200 GB.
+// 04/12/2026: tarifa en revisión, comparada con el presupuesto de Kaleidotrans. Todavía NO es la de la web.
+// Vehículos y chóferes ilimitados (salvo Autónomo). Lo que crece con la empresa es el almacenamiento.
+// Cada plan tiene una cuota base, el Pack Flota (app del chófer + DeCA y eCMR), módulos de pago,
+// usuarios de oficina extra y almacenamiento extra. Pago anual: −10 % sobre las cuotas de software.
 export const tarificadorCatalog = {
  vatRate: 21,
- annualDiscount: 15,
+ annualDiscount: 10,
  validityDays: 30,
- plans: [
-  {id:'autonomo',storageIncludedGb:5,name:'TransGest Autónomo',base:4900,annualFixed:49900,full:null,blocks:[],integration:0,storage:false,
-   summary:'Hasta 3 vehículos y 2 usuarios. Pedidos, viajes, app del chófer, eCMR, facturación con VeriFactu y portal de cliente.',
-   fullSummary:''},
-  {id:'go',storageIncludedGb:25,includedUsers:3,name:'TransGest Go',base:9900,full:16900,integration:150000,storage:true,
-   summary:'Vehículos ilimitados y 3 usuarios de oficina, ampliables. Pedidos, tráfico y planificador, app del chófer, DeCA y eCMR, facturación con VeriFactu, hojas de ruta y gastos por camión.',
-   fullSummary:'Incluye además portal de cliente, colaboradores y subcontratas, y comercial y tarifas.',
-   blocks:[
-    {id:'portal',label:'Portal de cliente',monthly:2500},
-    {id:'colaboradores',label:'Colaboradores y subcontratas',monthly:2500},
-    {id:'comercial',label:'Comercial y tarifas',monthly:2500},
-   ]},
-  {id:'pro',storageIncludedGb:100,name:'TransGest Pro',base:27900,full:34900,integration:150000,storage:true,
-   summary:'Usuarios y vehículos ilimitados. Todo Go completo más control de incidencias, KPIs, informes y rentabilidad, facturación avanzada y tesorería.',
-   fullSummary:'Incluye además taller y mantenimiento, almacén y grupajes, nóminas y personal, y contabilidad.',
-   blocks:[
-    {id:'taller',label:'Taller y mantenimiento',monthly:2500},
-    {id:'almacen',label:'Almacén y grupajes',monthly:2500},
-    {id:'nominas',label:'Nóminas y personal',monthly:2500},
-    {id:'contabilidad',label:'Contabilidad',monthly:2500},
-   ]},
-  {id:'intelligence',storageIncludedGb:200,name:'TransGest Pro Intelligence',base:37900,full:47900,integration:150000,integrationInFull:true,storage:true,
-   summary:'Usuarios y vehículos ilimitados. Todo Pro completo, con todos sus bloques, más asistente de inteligencia artificial.',
-   fullSummary:'Incluye además IA sin límite para el uso normal de la empresa (condiciones de uso razonable), automatización de pedidos y documentos e integración estándar.',
-   blocks:[]},
- ],
+ // Estimación orientativa de documentos: unos 0,8 GB por vehículo y año (fotos de albaranes, eCMR, DeCA y facturas).
+ gbPerVehicleYear: 0.8,
+ setup: {smallFleetMax: 20, small: 65000, large: 150000},
+ training: {label: 'Formación presencial (jornada, precio cerrado)', amount: 50000},
+ integration: {label: 'Integración estándar (pago único)', amount: 150000},
  extras: {
-  // 03/12/2026: solo Go limita usuarios de oficina (3 incluidos). Los chóferes no cuentan.
-  user:{label:'Usuario de oficina extra',monthly:1000},
-  storage:{label:'Ampliación documental de 100 GB',monthly:3900},
+  user: {label: 'Usuario de oficina extra', monthly: 1000},
+  storage: {label: 'Almacenamiento extra de 100 GB', monthly: 4900, gb: 100},
  },
+ modules: [
+  {id: 'ia_basica', label: 'IA básica (asistente y lectura de documentos, 300 operaciones al mes)', monthly: 2900, plans: ['go', 'pro'], autonomoMonthly: 1900},
+  {id: 'ia_ilimitada', label: 'IA sin límite para el uso normal de la empresa', monthly: 7900, plans: ['intelligence']},
+  {id: 'portal', label: 'Portal de cliente', monthly: 2900, plans: ['go']},
+  {id: 'colaboradores', label: 'Colaboradores y subcontratas', monthly: 2900, plans: ['go']},
+  {id: 'comercial', label: 'Comercial y tarifas', monthly: 2900, plans: ['go']},
+  {id: 'adr', label: 'ADR (mercancías peligrosas)', monthly: 2900, plans: ['go', 'pro', 'intelligence']},
+  {id: 'whatsapp', label: 'Avisos por WhatsApp (consumo aparte)', monthly: 2900, plans: ['go', 'pro', 'intelligence']},
+  {id: 'taller', label: 'Taller y mantenimiento', monthly: 3900, plans: ['pro', 'intelligence']},
+  {id: 'almacen', label: 'Almacén y grupajes', monthly: 3900, plans: ['pro', 'intelligence']},
+  {id: 'contabilidad', label: 'Contabilidad', monthly: 3900, plans: ['pro', 'intelligence']},
+  {id: 'nominas', label: 'Nóminas y personal', monthly: 4900, plans: ['pro', 'intelligence']},
+  {id: 'edi', label: 'EDI con clientes', monthly: 4900, plans: ['pro', 'intelligence']},
+  {id: 'tacografo', label: 'Tacógrafo', monthly: 4900, plans: ['go', 'pro', 'intelligence'], soon: true},
+  {id: 'rutas', label: 'Optimización de rutas', monthly: 5900, plans: ['pro', 'intelligence'], soon: true},
+ ],
+ plans: [
+  {id: 'autonomo', name: 'TransGest Autónomo', base: 4900, annualFixed: 49900, vehicles: 5, includedUsers: 3, extraUsers: false,
+   storageIncludedGb: 10, pack: null, setup: false,
+   summary: 'Hasta 5 vehículos y 3 usuarios. Pedidos, viajes, app del chófer y eCMR, DeCA (hasta 30 al mes), facturación con VeriFactu sin límite de facturas y portal de cliente.'},
+  {id: 'go', name: 'TransGest Go', base: 9900, includedUsers: 5, extraUsers: true, storageIncludedGb: 25, pack: 8900, setup: true,
+   summary: 'Vehículos ilimitados y 5 usuarios de oficina. Pedidos, tráfico y planificador, facturación con VeriFactu, hojas de ruta, gastos por camión y KPIs básicos.'},
+  {id: 'pro', name: 'TransGest Pro', base: 17900, includedUsers: 15, extraUsers: true, storageIncludedGb: 100, pack: 11900, setup: true,
+   summary: 'Vehículos ilimitados y 15 usuarios de oficina. Todo Go más portal de cliente, colaboradores y subcontratas, comercial y tarifas, incidencias, KPIs y rentabilidad, facturación avanzada y tesorería. Soporte prioritario.'},
+  {id: 'intelligence', name: 'TransGest Pro Intelligence', base: 24900, includedUsers: null, extraUsers: false, storageIncludedGb: 250, pack: 13900, setup: true,
+   summary: 'Vehículos, chóferes y usuarios ilimitados. Todo Pro más inteligencia artificial (1.000 operaciones al mes) y automatización de pedidos y documentos. Soporte prioritario y revisión trimestral.'},
+ ],
 };
