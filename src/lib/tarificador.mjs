@@ -21,48 +21,86 @@ export {cents as parseEuros};
 // Formato español: 1.723,80 € (punto de miles también con cuatro cifras).
 export const euros = (amount) => {
  const [whole, dec] = (Math.abs(amount) / 100).toFixed(2).split('.');
- return `${amount < 0 ? '-' : ''}${whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dec}\u00a0€`;
+ return `${amount < 0 ? '-' : ''}${whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dec} €`;
 };
+
+/** Módulos que se pueden contratar con un plan, con su precio para ese plan. */
+export function modulesFor(catalog, plan) {
+ return catalog.modules
+  .filter((m) => m.plans.includes(plan.id) || (plan.id === 'autonomo' && m.autonomoMonthly))
+  .map((m) => ({...m, monthly: plan.id === 'autonomo' ? m.autonomoMonthly : m.monthly}));
+}
+
+/** Implantación de tarifa según el tamaño de la flota. */
+export function setupFor(catalog, plan, vehicles) {
+ if (!plan.setup) return 0;
+ return vehicles > catalog.setup.smallFleetMax ? catalog.setup.large : catalog.setup.small;
+}
+
+/** Almacenamiento orientativo: GB acumulados y bloques extra necesarios al final de cada año. */
+export function storageEstimate(catalog, plan, vehicles) {
+ const block = catalog.extras.storage.gb;
+ const year = (n) => {
+  const gb = Math.round(vehicles * catalog.gbPerVehicleYear * n);
+  return {gb, blocks: Math.max(0, Math.ceil((gb - plan.storageIncludedGb) / block))};
+ };
+ return {year1: year(1), year2: year(2)};
+}
 
 /**
  * @param catalog tarificadorCatalog
- * @param input {plan, billing:'monthly'|'annual', full:boolean (plan completo), blocks:[ids],
- *   integration:boolean, integrationAmount?:string, storageBlocks, discount (% sobre la suscripción),
- *   customLines:[{concept, amount, recurring:boolean}]}
+ * @param input {plan, billing:'monthly'|'annual', vehicles, full:boolean, modules:[ids], extraUsers,
+ *   storageBlocks, setup:boolean, setupAmount?:string, trainingDays, integration:boolean,
+ *   discount (% comercial sobre las cuotas), customLines:[{concept, amount, recurring:boolean}]}
  */
 export function quote(catalog, input = {}) {
  const plan = catalog.plans.find((item) => item.id === input.plan) || catalog.plans[0];
  const billing = input.billing === 'annual' ? 'annual' : 'monthly';
+ const annual = billing === 'annual';
  const discount = percent(input.discount);
+ const vehicles = int(input.vehicles, 0, 5000);
+
+ // Cuotas de tarifa (al mes).
+ const fees = [];
+ const pack = Boolean(plan.pack) && input.pack !== false;
+ const available = modulesFor(catalog, plan).filter((m) => !m.soon);
+ const wanted = new Set(Array.isArray(input.modules) ? input.modules : []);
+ const chosen = available.filter((m) => wanted.has(m.id));
+ const looseMonthly = plan.base + (pack ? plan.pack : 0) + chosen.reduce((sum, m) => sum + m.monthly, 0);
+ // El completo hace de tope: si se pide o si los módulos sueltos llegan a su precio, se cobra el completo.
+ const full = Boolean(plan.full) && (input.full === true || looseMonthly >= plan.full);
+ const modules = full ? available : chosen;
+ if (full) {
+  fees.push({concept: `${plan.name} completo (todos los módulos del plan)`, monthly: plan.full});
+ } else {
+  fees.push({concept: `${plan.name}, cuota base`, monthly: plan.base});
+  if (pack) fees.push({concept: 'Pack Flota: app del chófer (chóferes ilimitados), DeCA y eCMR', monthly: plan.pack});
+  for (const m of modules) fees.push({concept: `Módulo ${m.label}`, monthly: m.monthly});
+ }
+ const users = plan.extraUsers ? int(input.extraUsers, 0, 500) : 0;
+ if (users) fees.push({concept: `${catalog.extras.user.label} × ${users}`, monthly: users * catalog.extras.user.monthly});
+ const storageBlocks = int(input.storageBlocks, 0, 100);
+ if (storageBlocks) fees.push({concept: `${catalog.extras.storage.label} × ${storageBlocks}`, monthly: storageBlocks * catalog.extras.storage.monthly});
+
+ const listMonthly = fees.reduce((sum, line) => sum + line.monthly, 0);
+ // Autónomo sin módulos tiene un precio anual cerrado; el resto, −10 % sobre doce cuotas.
+ const fixedAnnual = plan.annualFixed && fees.length === 1;
+ const listAnnual = fixedAnnual ? plan.annualFixed : Math.round(listMonthly * 12 * (100 - catalog.annualDiscount) / 100);
  const keep = (amount) => Math.round(amount * (100 - discount) / 100);
+ const monthly = keep(listMonthly);
+ const annualFee = keep(listAnnual);
+ const feesYear = annual ? annualFee : monthly * 12;
 
- const wanted = new Set(Array.isArray(input.blocks) ? input.blocks : []);
- const full = Boolean(plan.full) && (input.full === true || (plan.blocks.length > 0 && plan.blocks.every((b) => wanted.has(b.id))));
- const blocks = full ? [] : plan.blocks.filter((b) => wanted.has(b.id));
- const blocksMonthly = blocks.reduce((sum, b) => sum + b.monthly, 0);
- const monthlyList = full ? plan.full : plan.base + blocksMonthly;
- // Con los bloques sueltos por encima del plan completo, conviene ofrecer el completo.
- const fullIsCheaper = !full && Boolean(plan.full) && blocks.length > 0 && monthlyList >= plan.full;
- const annualList = plan.annualFixed && !blocks.length ? plan.annualFixed : Math.round(monthlyList * 12 * (100 - catalog.annualDiscount) / 100);
- const subscriptionMonthly = keep(monthlyList);
- const subscriptionAnnual = keep(annualList);
-
+ // Conceptos propios mensuales (sin descuentos) y pagos únicos.
  const recurring = [];
- if (plan.includedUsers) {
-  const users = int(input.extraUsers, 0, 200);
-  if (users) recurring.push({concept: `${catalog.extras.user.label} × ${users}`, monthly: users * catalog.extras.user.monthly});
- }
- if (plan.storage) {
-  const storage = int(input.storageBlocks, 0, 50);
-  if (storage) recurring.push({concept: `${catalog.extras.storage.label} × ${storage}`, monthly: storage * catalog.extras.storage.monthly});
- }
  const oneOff = [];
- if (full && plan.integrationInFull) {
-  oneOff.push({concept: 'Integración estándar', amount: 0, included: true});
- } else if (plan.integration && input.integration !== false) {
-  const amount = input.integrationAmount === undefined || input.integrationAmount === '' ? plan.integration : cents(input.integrationAmount);
-  oneOff.push({concept: 'Integración estándar (pago único)', amount});
+ if (plan.setup && input.setup !== false) {
+  const amount = input.setupAmount === undefined || input.setupAmount === '' ? setupFor(catalog, plan, vehicles) : cents(input.setupAmount);
+  oneOff.push({concept: `Implantación: configuración, alta de datos desde plantilla y formación online`, amount});
  }
+ const days = int(input.trainingDays, 0, 30);
+ if (days) oneOff.push({concept: `${catalog.training.label} × ${days}`, amount: days * catalog.training.amount});
+ if (input.integration === true) oneOff.push({concept: catalog.integration.label, amount: catalog.integration.amount});
  for (const line of Array.isArray(input.customLines) ? input.customLines.slice(0, 10) : []) {
   const concept = String(line?.concept ?? '').trim().slice(0, 120);
   const amount = cents(line?.amount);
@@ -70,22 +108,31 @@ export function quote(catalog, input = {}) {
   if (line.recurring) recurring.push({concept, monthly: amount});
   else oneOff.push({concept, amount});
  }
-
- const extrasMonthly = recurring.reduce((sum, line) => sum + line.monthly, 0);
+ const customMonthly = recurring.reduce((sum, line) => sum + line.monthly, 0);
  const oneOffTotal = oneOff.reduce((sum, line) => sum + line.amount, 0);
- const subscriptionYear = billing === 'annual' ? subscriptionAnnual : subscriptionMonthly * 12;
- const firstPayment = (billing === 'annual' ? subscriptionAnnual : subscriptionMonthly) + extrasMonthly + oneOffTotal;
- const firstYear = subscriptionYear + extrasMonthly * 12 + oneOffTotal;
+
+ const renewal = feesYear + customMonthly * 12;
+ const firstYear = renewal + oneOffTotal;
+ const firstPayment = (annual ? annualFee : monthly) + customMonthly + oneOffTotal;
  const vat = (amount) => Math.round(amount * catalog.vatRate / 100);
- const annualSaving = subscriptionMonthly * 12 - subscriptionAnnual;
+ const withVat = (net) => ({net, vat: vat(net), total: net + vat(net)});
+
+ // Renovación si el año 2 necesita más almacenamiento del contratado (estimación por vehículos).
+ const storage = storageEstimate(catalog, plan, vehicles);
+ const growthBlocks = vehicles ? Math.max(0, storage.year2.blocks - storageBlocks) : 0;
+ const growthMonthly = keep(growthBlocks * catalog.extras.storage.monthly);
+ const renewalWithGrowth = renewal + (annual ? Math.round(growthMonthly * 12 * (100 - catalog.annualDiscount) / 100) : growthMonthly * 12);
 
  return {
-  plan, billing, discount, full, blocks, fullIsCheaper,
-  list: {monthly: monthlyList, annual: annualList},
-  subscription: {monthly: subscriptionMonthly, annual: subscriptionAnnual, monthlyEquivalent: Math.round(subscriptionAnnual / 12), year: subscriptionYear},
-  recurring, extrasMonthly, oneOff, oneOffTotal,
-  annualSaving,
-  firstPayment: {net: firstPayment, vat: vat(firstPayment), total: firstPayment + vat(firstPayment)},
-  firstYear: {net: firstYear, vat: vat(firstYear), total: firstYear + vat(firstYear)},
+  plan, billing, discount, vehicles, pack, modules, users, storageBlocks, full, looseMonthly,
+  fullSaving: full ? Math.max(0, looseMonthly - plan.full) : 0,
+  fees, list: {monthly: listMonthly, annual: listAnnual},
+  subscription: {monthly, annual: annualFee, monthlyEquivalent: Math.round(annualFee / 12), year: feesYear},
+  annualSaving: monthly * 12 - annualFee,
+  recurring, customMonthly, oneOff, oneOffTotal,
+  storage, growthBlocks, renewalWithGrowth,
+  firstPayment: withVat(firstPayment),
+  firstYear: withVat(firstYear),
+  renewal: withVat(renewal),
  };
 }

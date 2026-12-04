@@ -10,11 +10,13 @@ export const transgestPriceFrom = 9900;
 // 03/12/2026: la web enseña las cuatro tarifas con precio «desde» (base) y el del plan completo
 // (base con todos sus bloques). Céntimos, sin IVA. Autónomo es un precio fijo y se contrata en la web;
 // el resto se concreta en una propuesta tras la demo.
+// 04/12/2026: tarifa nueva. La web solo enseña el «desde»; el precio del plan completo no se publica
+// (está en el tarificador privado).
 export const salesTiers = [
  {id:'autonomo',name:'Autónomo',from:4900,annual:49900,fixed:true},
- {id:'go',name:'Go',from:9900,full:16900},
- {id:'pro',name:'Pro',from:27900,full:34900},
- {id:'intelligence',name:'Pro Intelligence',from:37900,full:47900,highlight:true},
+ {id:'go',name:'Go',from:9900},
+ {id:'pro',name:'Pro',from:17900},
+ {id:'intelligence',name:'Pro Intelligence',from:24900,highlight:true},
 ];
 // «Desde 169 €»: sin céntimos cuando el importe es redondo.
 export const moneyFrom = cents => money(cents).replace(/,00(?=\u00a0€)/,'');

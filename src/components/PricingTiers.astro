@@ -18,27 +18,27 @@ const details = {
   },
   go: {
     audience: 'Para pequeñas empresas que quieren ordenar su operativa.',
-    features: ['Pedidos, tráfico y planificador', 'App del chófer', 'DeCA y eCMR', 'Facturación con VeriFactu', 'Hojas de ruta y gastos por camión'],
-    adds: ['Portal de cliente', 'Colaboradores y subcontratas', 'Comercial y tarifas'],
-    note: 'Vehículos ilimitados y 3 usuarios de oficina (10 € al mes cada usuario extra).',
+    features: ['Pedidos, tráfico y planificador', 'App del chófer y eCMR, sin pagar por chófer', '150 DeCA al mes incluidos', 'Facturación con VeriFactu', 'Hojas de ruta y gastos por camión'],
+    adds: ['DeCA ilimitado', 'Portal de cliente', 'Colaboradores y subcontratas', 'Comercial y tarifas', 'Tacógrafo', 'IA básica'],
+    note: 'Vehículos y chóferes ilimitados y 5 usuarios de oficina (10 € al mes cada usuario extra).',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=go' },
     storage: 25,
   },
   pro: {
     audience: 'Para empresas que quieren controlar todo el negocio.',
-    features: ['Todo Go completo', 'Control de incidencias y excepciones', 'KPIs, informes y rentabilidad', 'Facturación avanzada y tesorería', 'Gastos de estructura'],
-    adds: ['Taller y mantenimiento', 'Almacén y grupajes', 'Nóminas y personal', 'Contabilidad'],
-    note: 'Usuarios y vehículos ilimitados.',
+    features: ['Todo Go, con portal de cliente, colaboradores y comercial', '180 DeCA al mes incluidos', 'Control de incidencias y excepciones', 'KPIs, informes y rentabilidad', 'Facturación avanzada y tesorería'],
+    adds: ['Taller y mantenimiento', 'Almacén y grupajes', 'Contabilidad', 'Nóminas y personal', 'Tacógrafo', 'IA básica', 'DeCA ilimitado'],
+    note: 'Vehículos y chóferes ilimitados y 15 usuarios de oficina (10 € al mes cada usuario extra).',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=pro' },
     storage: 100,
   },
   intelligence: {
     audience: 'Para ganar tiempo con automatización e inteligencia artificial.',
-    features: ['Todo Pro completo, con todos sus bloques', 'Asistente de inteligencia artificial', 'Funciones asistidas por IA'],
-    adds: ['IA sin límite para el uso normal de tu empresa', 'Pedidos y documentos automatizados', 'Integración estándar incluida'],
-    note: 'Usuarios y vehículos ilimitados.',
+    features: ['Todo Pro', '200 DeCA al mes incluidos', 'Inteligencia artificial: 1.000 operaciones al mes', 'Pedidos y documentos automatizados', 'Revisión trimestral con tu empresa'],
+    adds: ['IA sin límite para el uso normal de tu empresa', 'Taller, almacén, contabilidad y nóminas', 'Tacógrafo', 'DeCA ilimitado'],
+    note: 'Vehículos, chóferes y usuarios ilimitados.',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=intelligence' },
-    storage: 200,
+    storage: 250,
   },
 };
 const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
@@ -54,12 +54,12 @@ const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
         {tier.fixed ? <span class="tier-from" aria-hidden="true">&nbsp;</span> : <span class="tier-from">Desde</span>}
         <strong>{moneyFrom(tier.from)}</strong><span class="tier-period">/mes + IVA</span>
       </p>
-      <p class="tier-price-note">{tier.fixed ? `O ${moneyFrom(tier.annual)} al año + IVA.` : <>Completo: <strong>{moneyFrom(tier.full)}/mes</strong> + IVA</>}</p>
+      <p class="tier-price-note">{tier.fixed ? `O ${moneyFrom(tier.annual)} al año + IVA.` : 'Añade solo los módulos que uses.'}</p>
       <ul>
         {tier.features.map((feature) => <li>{feature}</li>)}
       </ul>
       {tier.adds.length > 0 && <>
-        <p class="tier-full-title">El plan completo añade</p>
+        <p class="tier-full-title">Módulos que puedes añadir</p>
         <ul class="tier-full">{tier.adds.map((feature) => <li>{feature}</li>)}</ul>
       </>}
       <p class="tier-note">{tier.note}{tier.storage ? ` ${tier.storage} GB de documentación.` : ''}</p>
@@ -67,4 +67,4 @@ const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
     </article>
   ))}
 </div>
-<p class="tiers-footnote">Precios sin IVA. El «desde» es la cuota de partida; puedes añadir solo los bloques que uses o contratar el plan completo. La integración estándar va incluida en Pro Intelligence completo. Con pago anual, la suscripción tiene un 15 % de descuento. No se cobra por vehículo, salvo en Autónomo; Pro y Pro Intelligence tienen además usuarios ilimitados. Más almacenamiento: 39 € al mes por cada 100 GB. El uso de la IA sin límite se rige por unas condiciones de uso razonable.</p>
+<p class="tiers-footnote">Precios sin IVA. El «desde» es la cuota de partida: añades solo los módulos que uses y, aunque los añadas todos, el precio tiene un tope por plan que te concretamos en la propuesta. La app del chófer va incluida en todos los planes, sin pagar por chófer. No se cobra por vehículo, salvo en Autónomo. Con pago anual, la suscripción tiene un 10 % de descuento. Si necesitas más espacio, se amplía por bloques de 100 GB. El uso de la IA sin límite se rige por unas condiciones de uso razonable.</p>

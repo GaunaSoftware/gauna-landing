@@ -1,7 +1,68 @@
-// Interfaz del tarificador privado. No hace peticiones de red ni guarda datos: todo queda en la pestaña.
-import {quote, euros as money} from './tarificador.mjs';
+// Interfaz del tarificador privado. No guarda datos: todo queda en la pestaña. Solo envía la oferta a HubSpot
+// cuando el comercial pulsa «Guardar en HubSpot» (a /tarificador/hubspot, con la misma clave de acceso).
+import {quote, euros as money, modulesFor, setupFor} from './tarificador.mjs';
 
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const gb = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} GB`;
+
+
+// PDF de la oferta con el estilo de las presentaciones de la casa (diapositivas de 960×540).
+const chunk = (list, size) => { const out = []; for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size)); return out.length ? out : [[]]; };
+function renderDeck(document, {q, input, plan, rows, totals, conditions, catalog}) {
+ const deck = document.getElementById('deck');
+ const meta = deck.dataset;
+ const annual = q.billing === 'annual';
+ const name = plan.name + (q.full ? ' completo' : '');
+ const foot = (n) => `<div class="d-foot"><span>TransGest × ${esc(input.client || 'Propuesta')} · ${esc(meta.today)}</span><b>${String(n).padStart(2, '0')}</b></div>`;
+ const logo = '<img class="d-logo" src="/media/transgest/transgest-logo-v4-tight.png" alt="TransGest" />';
+ const included = [
+  plan.vehicles ? `Hasta ${plan.vehicles} vehículos` : 'Vehículos y chóferes ilimitados',
+  plan.includedUsers ? `${plan.includedUsers} usuarios de oficina${q.users ? ` + ${q.users} extra` : ''}` : 'Usuarios de oficina ilimitados',
+  'App del chófer y eCMR',
+  q.modules.some((m) => m.id === 'deca') ? 'DeCA ilimitado' : `${plan.decaIncluded} DeCA al mes`,
+  `${plan.storageIncludedGb + q.storageBlocks * catalog.extras.storage.gb} GB de documentos`,
+ ];
+ const pages = [];
+ pages.push(`<section class="d-s d-cover"><div class="d-c1"></div><div class="d-c2"></div>
+  <img class="d-wm" src="/media/transgest/transgest-logo-v4-white.png" alt="TransGest" />
+  <div class="d-eyebrow">Propuesta económica</div>
+  <h1>${esc(name)}</h1>
+  <p class="d-sub">${esc(input.client ? 'Para ' + input.client : 'Propuesta para tu empresa')}</p>
+  <div class="d-bar"></div>
+  <div class="d-pills">${included.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+  <div class="d-meta"><div><small>FECHA</small>${esc(meta.today)}</div><div><small>VALIDEZ</small>${esc(meta.validity)} días</div><div><small>EMITIDA POR</small>Gauna Software</div><div class="d-gauna"><span>G</span>Gauna</div></div>
+ </section>`);
+ const kpi = (cls, label, value, note) => `<div class="d-card ${cls}"><div class="d-lbl">${esc(label)}</div><div class="d-price">${esc(value)}</div><p>${esc(note)}</p></div>`;
+ pages.push(`<section class="d-s">${logo}<div class="d-eyebrow">01 · Tu propuesta</div><h2>${esc(name)}</h2>
+  <p class="d-lead">${esc(plan.summary)}${q.full ? ' Incluye todos los módulos del plan.' : ''}</p>
+  <div class="d-grid d-g3">
+   ${kpi('dark', annual ? 'Cuota anual' : 'Cuota mensual', money(annual ? q.subscription.annual : q.subscription.monthly + q.customMonthly), annual ? 'Equivale a ' + money(q.subscription.monthlyEquivalent) + ' al mes + IVA' : '+ IVA')}
+   ${kpi('', 'Total primer año', money(q.firstYear.net), money(q.firstYear.total) + ' con IVA')}
+   ${kpi('', 'Renovación anual', money(q.renewal.net), money(q.renewal.total) + ' con IVA')}
+  </div>
+  <div class="d-callout"><span class="k">Incluido</span>${included.map(esc).join(' · ')}</div>
+  ${q.modules.length && !q.full ? `<div class="d-callout d-soft2"><span class="k">Módulos</span>${q.modules.map((m) => esc(m.label)).join(' · ')}</div>` : ''}
+  ${foot(2)}</section>`);
+ const table = (list) => list.map(([c, v, cls]) => `<tr class="${cls || ''}"><td>${esc(c)}</td><td class="r">${esc(v)}</td></tr>`).join('');
+ const lines = rows.map(([c, v]) => [c, v]);
+ const sums = totals.map(([c, v]) => [c, v, c === 'Primer pago con IVA' ? 'tot' : 'sum']);
+ const parts = chunk(lines, 12);
+ // Los totales van con la última parte si caben; si no, en una página propia.
+ const last = parts[parts.length - 1];
+ const totalsApart = last.length + sums.length > 15;
+ const desglose = (part, i, count, withTotals) => `<section class="d-s">${logo}<div class="d-eyebrow">02 · Desglose${count > 1 ? ` (${i + 1}/${count})` : ''}</div><h2>${!part.length ? 'Totales' : i ? 'Desglose (continuación)' : 'Qué incluye y cuánto cuesta'}</h2>
+   ${part.length ? `<table class="d-table"><thead><tr><th>Concepto</th><th class="r">Importe sin IVA</th></tr></thead><tbody>${table(part)}</tbody></table>` : ''}
+   ${withTotals ? `<table class="d-table d-totals${part.length ? '' : ' d-alone'}"><tbody>${table(sums)}</tbody></table>` : ''}${foot(pages.length + 1)}</section>`;
+ const count = parts.length + (totalsApart ? 1 : 0);
+ parts.forEach((part, i) => pages.push(desglose(part, i, count, !totalsApart && i === parts.length - 1)));
+ if (totalsApart) pages.push(desglose([], parts.length, count, true));
+ pages.push(`<section class="d-s">${logo}<div class="d-eyebrow">03 · Condiciones</div><h2>Condiciones de la propuesta</h2>
+  <ul class="d-ul">${conditions.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+  ${input.notes ? `<div class="d-callout d-amb"><span class="k">Notas</span>${esc(input.notes)}</div>` : ''}
+  <div class="d-callout d-dark"><span class="k">Contacto</span>hola@gauna.es · 624 067 213 · gauna.es</div>
+  ${foot(pages.length + 1)}</section>`);
+ deck.innerHTML = pages.join('');
+}
 
 export function installTarificador(document, window) {
  const catalog = JSON.parse(document.getElementById('tarificador-catalog').textContent);
@@ -26,13 +87,20 @@ export function installTarificador(document, window) {
   const data = new FormData(form);
   return {
    client: String(data.get('client') || '').trim(),
+   contactName: String(data.get('contactName') || '').trim(),
+   contactEmail: String(data.get('contactEmail') || '').trim(),
+   contactPhone: String(data.get('contactPhone') || '').trim(),
    plan: data.get('plan'), billing: data.get('billing'),
-   full: data.get('mode') === 'full',
-   blocks: data.getAll('block').map(String),
-   integration: data.get('integration') === 'on',
-   integrationAmount: String(data.get('integrationAmount') ?? ''),
-   storageBlocks: data.get('storageBlocks'),
+   vehicles: data.get('vehicles'),
+   pack: data.get('pack') === 'on',
+   full: data.get('full') === 'on',
+   modules: data.getAll('module').map(String),
    extraUsers: data.get('extraUsers'),
+   storageBlocks: data.get('storageBlocks'),
+   setup: data.get('setup') === 'on',
+   setupAmount: String(data.get('setupAmount') ?? ''),
+   trainingDays: data.get('trainingDays'),
+   integration: data.get('integration') === 'on',
    discount: data.get('discount'),
    notes: String(data.get('notes') || '').trim(),
    showInternal: data.get('showInternal') === 'on',
@@ -45,90 +113,110 @@ export function installTarificador(document, window) {
  };
 
  let lastPlan = null;
+ let lastSetupDefault = null;
  const render = () => {
   const input = read();
   const plan = catalog.plans.find((item) => item.id === input.plan);
-  // Al cambiar de tarifa se propone su importe de integración por defecto.
   if (plan.id !== lastPlan) {
-   form.integrationAmount.value = plan.integration ? String(plan.integration / 100) : '';
-   input.integrationAmount = form.integrationAmount.value;
-   $('block-list').innerHTML = plan.blocks.map((b) => `<label class="block-row"><span><input type="checkbox" name="block" value="${esc(b.id)}" /> ${esc(b.label)}</span><span>+${esc(money(b.monthly))}/mes</span></label>`).join('');
-   input.blocks = [];
+   const kept = new Set(input.modules);
+   $('module-list').innerHTML = modulesFor(catalog, plan).map((m) => `<label class="block-row${m.soon ? ' soon' : ''}"><span><input type="checkbox" name="module" value="${esc(m.id)}"${m.soon ? ' disabled' : kept.has(m.id) ? ' checked' : ''} /> ${esc(m.label)}${m.soon ? ' <em>(cuando esté listo)</em>' : ''}</span><span>+${esc(money(m.monthly))}/mes</span></label>`).join('');
+   input.modules = input.modules.filter((id) => modulesFor(catalog, plan).some((m) => m.id === id && !m.soon));
    lastPlan = plan.id;
   }
+  // La implantación propuesta sigue al tamaño de la flota mientras no se escriba otro importe.
+  const vehicles = Math.max(0, Math.floor(Number(input.vehicles) || 0));
+  const setupDefault = String(setupFor(catalog, plan, vehicles) / 100);
+  if (form.setupAmount.value === '' || form.setupAmount.value === lastSetupDefault) {
+   form.setupAmount.value = setupDefault;
+   input.setupAmount = setupDefault;
+  }
+  lastSetupDefault = setupDefault;
+
   const q = quote(catalog, input);
   const annual = q.billing === 'annual';
-  const included = q.full && plan.integrationInFull;
-  form.querySelector('[data-for=mode]').hidden = !plan.full;
-  $('mode-hint').textContent = plan.full ? 'Base ' + money(plan.base) + '/mes · completo ' + money(plan.full) + '/mes.' : '';
-  form.querySelector('[data-for=blocks]').hidden = !plan.blocks.length || input.full;
-  $('blocks-hint').textContent = q.fullIsCheaper ? 'Con estos bloques sale más barato el plan completo (' + money(plan.full) + '/mes).' : '';
-  $('blocks-hint').className = 'hint' + (q.fullIsCheaper ? ' warn' : '');
-  form.querySelector('[data-for=integration]').hidden = !plan.integration;
-  form.integration.disabled = form.integrationAmount.disabled = included;
-  $('integration-hint').textContent = included ? 'Incluida en el plan completo.' : 'Tarifa: ' + money(plan.integration) + '. Puedes ajustarla o quitarla.';
-  form.querySelector('[data-for=extras]').hidden = !plan.storage;
-  form.querySelector('[data-for=users]').hidden = !plan.includedUsers;
-  $('users-hint').textContent = plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina. Cada extra: ${money(catalog.extras.user.monthly)}/mes. Los chóferes no cuentan.` : '';
-  $('users-hint').hidden = !plan.includedUsers;
 
-  $('out-plan').textContent = plan.name;
+  form.querySelector('[data-for=pack]').hidden = !plan.pack;
+  form.querySelector('[data-for=full]').hidden = !plan.full;
+  $('full-hint').textContent = !plan.full ? '' : q.full
+   ? (input.full ? `Todos los módulos del plan por ${money(plan.full)}/mes.` : `Los módulos elegidos sumaban ${money(q.looseMonthly)}/mes: se aplica el completo, ${money(plan.full)}/mes, con todos los módulos.`)
+   : `Tope del plan: ${money(plan.full)}/mes con todos los módulos. Ahora: ${money(q.looseMonthly)}/mes.`;
+  for (const box of form.querySelectorAll('input[name=module]')) box.closest('label').classList.toggle('included', q.full && !box.disabled);
+  $('pack-hint').textContent = plan.pack ? `${money(plan.pack)}/mes en este plan. Sin pagar por chófer.` : '';
+  form.querySelector('[data-for=users]').hidden = !plan.extraUsers;
+  $('users-hint').textContent = plan.includedUsers
+   ? `Incluye ${plan.includedUsers} usuarios de oficina${plan.extraUsers ? `; cada extra, ${money(catalog.extras.user.monthly)}/mes` : ''}. Los chóferes no cuentan.`
+   : 'Usuarios ilimitados. Los chóferes no cuentan.';
+  form.querySelector('[data-for=setup]').hidden = !plan.setup;
+  form.setupAmount.disabled = !input.setup;
+  $('setup-hint').textContent = `Tarifa: ${money(catalog.setup.small)} hasta ${catalog.setup.smallFleetMax} vehículos; ${money(catalog.setup.large)} a partir de ${catalog.setup.smallFleetMax + 1}.`;
+  $('vehicles-hint').textContent = plan.vehicles ? `Este plan admite hasta ${plan.vehicles} vehículos.` : 'Vehículos ilimitados: el número solo sirve para la implantación y para estimar el almacenamiento.';
+  $('vehicles-hint').className = 'hint' + (plan.vehicles && vehicles > plan.vehicles ? ' warn' : '');
+  const s = q.storage;
+  $('storage-hint').textContent = vehicles
+   ? `Incluye ${gb(plan.storageIncludedGb)}. Estimación con ${vehicles} vehículos: ${gb(s.year1.gb)} al final del año 1 (${s.year1.blocks} bloque${s.year1.blocks === 1 ? '' : 's'} extra) y ${gb(s.year2.gb)} al final del año 2 (${s.year2.blocks}).`
+   : `Incluye ${gb(plan.storageIncludedGb)}.`;
+
   $('out-client').textContent = input.client ? 'Para ' + input.client : 'Cliente sin indicar';
   $('out-plan').textContent = plan.name + (q.full ? ' completo' : '');
-  $('out-summary').textContent = plan.summary + (q.full && plan.fullSummary ? ' ' + plan.fullSummary : '');
+  $('out-summary').textContent = plan.summary + (q.full ? ' Incluye todos los módulos del plan.' : '');
   $('out-origin').textContent = q.discount ? 'Descuento comercial ' + q.discount + ' % (no se imprime)' : '';
   $('out-origin').hidden = !q.discount;
 
-  const per = annual ? '/año' : '/mes';
   $('out-kpis').innerHTML = [
-   ['main', annual ? 'Suscripción anual' : 'Cuota mensual', money(annual ? q.subscription.annual : q.subscription.monthly), annual ? 'Equivale a ' + money(q.subscription.monthlyEquivalent) + '/mes + IVA' : '+ IVA'],
-   ['', 'Primer pago', money(q.firstPayment.net), money(q.firstPayment.total) + ' con IVA'],
+   ['main', annual ? 'Cuota anual' : 'Cuota mensual', money(annual ? q.subscription.annual : q.subscription.monthly + q.customMonthly), annual ? 'Equivale a ' + money(q.subscription.monthlyEquivalent) + '/mes + IVA' : '+ IVA'],
    ['', 'Total primer año', money(q.firstYear.net), money(q.firstYear.total) + ' con IVA'],
+   ['', 'Renovación anual', money(q.renewal.net), money(q.renewal.total) + ' con IVA'],
   ].map(([cls, label, value, note]) => `<div class="kpi ${cls}"><small>${esc(label)}</small><strong>${esc(value)}</strong><span>${esc(note)}</span></div>`).join('');
 
   const rows = [];
-  const list = annual ? q.list.annual : q.list.monthly;
-  const sub = annual ? q.subscription.annual : q.subscription.monthly;
+  for (const line of q.fees) rows.push([line.concept + ' /mes', money(line.monthly)]);
   if (input.showInternal && q.discount) {
-   rows.push([`Suscripción ${plan.name} (precio de tarifa) ${per}`, money(list)]);
-   rows.push([`Descuento comercial ${q.discount} %`, '−' + money(list - sub)]);
+   const list = annual ? q.list.annual : q.list.monthly;
+   rows.push([`Total de tarifa ${annual ? '/año (pago anual, −' + catalog.annualDiscount + ' %)' : '/mes'}`, money(list)]);
+   rows.push([`Descuento comercial ${q.discount} %`, '−' + money(list - (annual ? q.subscription.annual : q.subscription.monthly))]);
   }
-  const cycle = annual ? '(pago anual, −' + catalog.annualDiscount + ' %)' : '(pago mensual)';
-  if (q.blocks.length) {
-   rows.push([`${plan.name}, base /mes`, money(plan.base)]);
-   for (const b of q.blocks) rows.push([`Bloque ${b.label} /mes`, money(b.monthly)]);
-   rows.push([`Suscripción ${cycle} ${per}`, money(sub)]);
-  } else {
-   rows.push([`Suscripción ${plan.name}${q.full ? ' completo' : ''} ${cycle} ${per}`, money(sub)]);
-  }
+  rows.push([annual ? `Total cuotas con pago anual (−${catalog.annualDiscount} %) /año` : 'Total cuotas /mes', money(annual ? q.subscription.annual : q.subscription.monthly)]);
   for (const line of q.recurring) rows.push([line.concept + ' /mes', money(line.monthly)]);
-  for (const line of q.oneOff) rows.push([line.concept, line.included ? 'Incluida' : money(line.amount)]);
+  for (const line of q.oneOff) rows.push([line.concept + ' (pago único)', money(line.amount)]);
   $('out-lines').innerHTML = rows.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${esc(v)}</td></tr>`).join('');
 
   const totals = [];
-  if (q.extrasMonthly) totals.push(['Ampliaciones y conceptos mensuales', money(q.extrasMonthly) + '/mes']);
   if (q.oneOffTotal) totals.push(['Pagos únicos', money(q.oneOffTotal)]);
   totals.push(['Primer pago (sin IVA)', money(q.firstPayment.net)]);
   totals.push([`IVA (${catalog.vatRate} %)`, money(q.firstPayment.vat)]);
   totals.push(['Primer pago con IVA', money(q.firstPayment.total)]);
-  if (!annual && q.annualSaving > 0) totals.push(['Con pago anual ahorraría', money(q.annualSaving) + '/año + IVA']);
+  totals.push(['Total primer año (sin IVA)', money(q.firstYear.net)]);
+  totals.push(['Renovación anual (sin IVA)', money(q.renewal.net)]);
+  if (!annual && q.annualSaving > 0) totals.push([`Con pago anual ahorraría`, money(q.annualSaving) + '/año + IVA']);
   $('out-totals').innerHTML = totals.map(([c, v]) => `<tr${c === 'Primer pago con IVA' ? ' class="total"' : ''}><td>${esc(c)}</td><td class="n">${esc(v)}</td></tr>`).join('');
+
+  // Solo para el comercial: cuánto subiría la renovación si el almacenamiento crece como se estima.
+  $('out-growth').hidden = !q.growthBlocks;
+  $('out-growth').textContent = q.growthBlocks
+   ? `Uso interno: con el almacenamiento estimado del año 2 harían falta ${q.growthBlocks} bloque${q.growthBlocks === 1 ? '' : 's'} más; la renovación quedaría en ${money(q.renewalWithGrowth)} + IVA.`
+   : '';
 
   $('out-notes-wrap').hidden = !input.notes;
   $('out-notes').textContent = input.notes;
 
   const conditions = [
-   'Incluye ' + plan.storageIncludedGb + ' GB de almacenamiento documental.',
-   plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina; cada usuario extra, ${money(catalog.extras.user.monthly)}/mes. Los chóferes no cuentan como usuarios.` : '',
+   plan.vehicles ? `Hasta ${plan.vehicles} vehículos. App del chófer y eCMR incluidos.` : 'Vehículos y chóferes ilimitados: no se cobra por camión ni por chófer. App del chófer y eCMR incluidos.',
+   plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina${plan.extraUsers ? `; cada usuario extra, ${money(catalog.extras.user.monthly)}/mes` : ''}. Los chóferes no cuentan como usuarios.` : 'Usuarios de oficina ilimitados.',
+   `Incluye ${gb(plan.storageIncludedGb)} de almacenamiento documental.${plan.id === 'autonomo' ? '' : ` Ampliación: ${money(catalog.extras.storage.monthly)}/mes por cada ${catalog.extras.storage.gb} GB.`}`,
+   plan.decaIncluded && !q.modules.some((m) => m.id === 'deca') ? `Incluye ${plan.decaIncluded} DeCA al mes. Si se superan, se puede seguir emitiendo y se propone el DeCA ilimitado (${money(catalog.modules.find((m) => m.id === 'deca').monthly)}/mes).` : '',
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
-   annual ? 'Pago anual: un único pago al inicio de cada periodo, con un ' + catalog.annualDiscount + ' % de descuento sobre la suscripción. Las ampliaciones se facturan mensualmente.' : 'Pago mensual. Con pago anual, la suscripción tiene un ' + catalog.annualDiscount + ' % de descuento.',
-   plan.storage ? 'Ampliación documental: ' + money(catalog.extras.storage.monthly) + '/mes por cada 100 GB.' : '',
-   q.full && plan.id === 'intelligence' ? 'La IA sin límite cubre el uso normal de la empresa según las condiciones de uso razonable de TransGest.' : '',
-   !q.full && plan.full ? 'Puedes pasar al plan completo (' + money(plan.full) + '/mes) en cualquier momento.' : '',
-   'Las integraciones específicas, los nuevos conectores y los desarrollos a medida se presupuestan aparte.',
+   annual ? `Pago anual: un único pago al inicio de cada periodo, con un ${catalog.annualDiscount} % de descuento sobre las cuotas.` : `Pago mensual. Con pago anual, las cuotas tienen un ${catalog.annualDiscount} % de descuento.`,
+   plan.setup ? 'La implantación incluye configuración, alta de clientes, vehículos, chóferes y tarifas desde plantilla y formación online. La migración de históricos de otro programa se presupuesta aparte.' : 'Sin implantación ni permanencia: alta online.',
+   plan.setup ? 'Si se bonifica la implantación, la contratación tiene una permanencia de 12 meses.' : '',
+   q.modules.some((m) => m.id === 'ia_ilimitada') ? 'La IA sin límite cubre el uso normal de la empresa según las condiciones de uso razonable de TransGest.' : '',
+   plan.full && !q.full ? `Con todos los módulos del plan, la cuota nunca pasa de ${money(plan.full)}/mes (plan completo).` : '',
+   q.full ? 'El plan completo incluye todos los módulos del plan; los usuarios extra y el almacenamiento extra se facturan aparte.' : '',
+   'Las integraciones específicas y los desarrollos a medida se presupuestan aparte.',
+   'Los precios se revisan cada año según el IPC.',
    'Propuesta válida durante ' + catalog.validityDays + ' días desde su fecha.',
   ].filter(Boolean);
   $('out-conditions').innerHTML = conditions.map((c) => `<li>${esc(c)}</li>`).join('');
+  renderDeck(document, {q, input, plan, rows, totals, conditions, catalog});
   return {q, input, plan, rows, totals};
  };
 
@@ -137,9 +225,24 @@ export function installTarificador(document, window) {
  form.addEventListener('submit', (event) => event.preventDefault());
  $('add-line').addEventListener('click', () => { addLine(); render(); });
  $('print').addEventListener('click', () => window.print());
+ $('hubspot').addEventListener('click', async () => {
+  const {input} = render();
+  const status = $('hubspot-status');
+  if (!input.client) { status.textContent = 'Indica el nombre del cliente.'; return; }
+  const {notes, showInternal, ...offer} = input;
+  status.textContent = 'Guardando en HubSpot…';
+  $('hubspot').disabled = true;
+  try {
+   const response = await window.fetch('/tarificador/hubspot', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(offer)});
+   const data = await response.json().catch(() => ({}));
+   if (!response.ok) throw new Error(data.error || 'No se pudo guardar');
+   status.innerHTML = data.url ? `Guardado. <a href="${esc(data.url)}" target="_blank" rel="noopener noreferrer">Abrir el negocio en HubSpot</a>` : 'Guardado en HubSpot.';
+  } catch (error) { status.textContent = String(error.message || error); }
+  finally { $('hubspot').disabled = false; }
+ });
  $('copy').addEventListener('click', async () => {
   const {input, plan, rows, totals} = render();
-  const text = [`Propuesta ${plan.name}${input.full && plan.full ? ' completo' : ''}${input.client ? ' para ' + input.client : ''}`, ...rows.map(([c, v]) => `- ${c}: ${v}`), ...totals.map(([c, v]) => `${c}: ${v}`)].join('\n');
+  const text = [`Propuesta ${plan.name}${input.client ? ' para ' + input.client : ''}`, ...rows.map(([c, v]) => `- ${c}: ${v}`), ...totals.map(([c, v]) => `${c}: ${v}`)].join('\n');
   try { await window.navigator.clipboard.writeText(text); $('copied').textContent = 'Copiado'; }
   catch { $('copied').textContent = 'No se pudo copiar'; }
   window.setTimeout(() => { $('copied').textContent = ''; }, 2500);

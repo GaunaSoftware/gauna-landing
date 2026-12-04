@@ -53,7 +53,7 @@ Uno de los modelos habituales en software empresarial consiste en aumentar el pr
 
 Esto puede ser razonable en determinados productos, pero también puede hacer que el coste aumente simplemente porque la empresa crece.
 
-En TransGest hemos optado por otro planteamiento: las versiones se diferencian por el **nivel de gestión y funcionalidad**, no por el número de vehículos. Los usuarios son ilimitados en Pro y Pro Intelligence.
+En TransGest hemos optado por otro planteamiento: las versiones se diferencian por el **nivel de gestión y funcionalidad**, no por el número de vehículos. Vehículos y chóferes son ilimitados, y en Pro Intelligence también los usuarios de oficina.
 
 Puedes consultar los [precios de TransGest](/transgest/precios/) para ver cómo se organiza este enfoque.
 
