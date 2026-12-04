@@ -111,6 +111,17 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(euros(172380), '1.723,80\u00a0€');
 });
 
+test('tarificador: no deja emitir una propuesta que no cumple los límites del plan', async () => {
+ const {quoteProblems} = await import('../src/lib/tarificador.mjs');
+ assert.deepEqual(quoteProblems(catalog, {plan: 'autonomo', vehicles: 5, officeUsers: 3}), []);
+ assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 6})[0], /hasta 5 vehículos/);
+ assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 2, officeUsers: 4})[0], /hasta 3 usuarios/);
+ assert.deepEqual(quoteProblems(catalog, {plan: 'go', vehicles: 500, officeUsers: 40}), [], 'Go: vehículos ilimitados y usuarios extra de pago');
+ const client = read('src/lib/tarificador-client.mjs');
+ assert.match(client, /\$\('print'\)\.disabled = problems\.length > 0/);
+ assert.match(read('src/pages/tarificador/hubspot.ts'), /quoteProblems\(catalog, input\)/);
+});
+
 test('tarificador 04/12/2026: el plan completo hace de tope', () => {
  assert.deepEqual(catalog.plans.map((p) => p.decaIncluded), [30, 150, 180, 200]);
  assert.deepEqual(catalog.plans.map((p) => p.full ?? null), [null, 22900, 39900, 49900]);

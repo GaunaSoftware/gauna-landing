@@ -1,6 +1,6 @@
 // Interfaz del tarificador privado. No guarda datos: todo queda en la pestaña. Solo envía la oferta a HubSpot
 // cuando el comercial pulsa «Guardar en HubSpot» (a /tarificador/hubspot, con la misma clave de acceso).
-import {quote, euros as money, modulesFor, setupFor} from './tarificador.mjs';
+import {quote, quoteProblems, euros as money, modulesFor, setupFor} from './tarificador.mjs';
 
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const gb = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} GB`;
@@ -96,6 +96,7 @@ export function installTarificador(document, window) {
    full: data.get('full') === 'on',
    modules: data.getAll('module').map(String),
    extraUsers: data.get('extraUsers'),
+   officeUsers: data.get('officeUsers'),
    storageBlocks: data.get('storageBlocks'),
    setup: data.get('setup') === 'on',
    setupAmount: String(data.get('setupAmount') ?? ''),
@@ -143,6 +144,7 @@ export function installTarificador(document, window) {
   for (const box of form.querySelectorAll('input[name=module]')) box.closest('label').classList.toggle('included', q.full && !box.disabled);
   $('pack-hint').textContent = plan.pack ? `${money(plan.pack)}/mes en este plan. Sin pagar por chófer.` : '';
   form.querySelector('[data-for=users]').hidden = !plan.extraUsers;
+  form.querySelector('[data-for=office-users]').hidden = plan.extraUsers || !plan.includedUsers;
   $('users-hint').textContent = plan.includedUsers
    ? `Incluye ${plan.includedUsers} usuarios de oficina${plan.extraUsers ? `; cada extra, ${money(catalog.extras.user.monthly)}/mes` : ''}. Los chóferes no cuentan.`
    : 'Usuarios ilimitados. Los chóferes no cuentan.';
@@ -216,18 +218,26 @@ export function installTarificador(document, window) {
    'Propuesta válida durante ' + catalog.validityDays + ' días desde su fecha.',
   ].filter(Boolean);
   $('out-conditions').innerHTML = conditions.map((c) => `<li>${esc(c)}</li>`).join('');
-  renderDeck(document, {q, input, plan, rows, totals, conditions, catalog});
-  return {q, input, plan, rows, totals};
+  // Si la propuesta no cumple los límites del plan, no se puede sacar el PDF ni guardar en HubSpot.
+  const problems = quoteProblems(catalog, input);
+  $('problems').hidden = !problems.length;
+  $('problems').innerHTML = problems.map((p) => `<li>${esc(p)}</li>`).join('');
+  $('print').disabled = problems.length > 0;
+  $('hubspot').disabled = problems.length > 0;
+  if (problems.length) document.getElementById('deck').innerHTML = '<section class="d-s"><div class="d-eyebrow">Propuesta incorrecta</div><h2>Corrige la propuesta antes de imprimirla</h2><ul class="d-ul">' + problems.map((p) => `<li>${esc(p)}</li>`).join('') + '</ul></section>';
+  else renderDeck(document, {q, input, plan, rows, totals, conditions, catalog});
+  return {q, input, plan, rows, totals, problems};
  };
 
  form.addEventListener('input', render);
  form.addEventListener('change', render);
  form.addEventListener('submit', (event) => event.preventDefault());
  $('add-line').addEventListener('click', () => { addLine(); render(); });
- $('print').addEventListener('click', () => window.print());
+ $('print').addEventListener('click', () => { if (!render().problems.length) window.print(); });
  $('hubspot').addEventListener('click', async () => {
-  const {input} = render();
+  const {input, problems} = render();
   const status = $('hubspot-status');
+  if (problems.length) { status.textContent = 'Corrige la propuesta antes de guardarla.'; return; }
   if (!input.client) { status.textContent = 'Indica el nombre del cliente.'; return; }
   const {notes, showInternal, ...offer} = input;
   status.textContent = 'Guardando en HubSpot…';

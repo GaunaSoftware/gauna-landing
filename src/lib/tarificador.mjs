@@ -58,6 +58,20 @@ export function storageEstimate(catalog, plan, vehicles) {
  *   storageBlocks, setup:boolean, setupAmount?:string, trainingDays, integration:boolean,
  *   discount (% comercial sobre las cuotas), customLines:[{concept, amount, recurring:boolean}]}
  */
+/**
+ * Lo que impide emitir la propuesta: límites del plan que no se cumplen (por ejemplo, Autónomo con más vehículos
+ * o usuarios de los que admite). Con algún problema no se puede sacar el PDF ni guardar en HubSpot.
+ */
+export function quoteProblems(catalog, input = {}) {
+ const plan = catalog.plans.find((item) => item.id === input.plan) || catalog.plans[0];
+ const problems = [];
+ const vehicles = int(input.vehicles, 0, 5000);
+ if (plan.vehicles && vehicles > plan.vehicles) problems.push(`${plan.name} admite hasta ${plan.vehicles} vehículos y la propuesta tiene ${vehicles}. Elige Go o un plan superior.`);
+ const users = int(input.officeUsers, 0, 5000);
+ if (plan.includedUsers && !plan.extraUsers && users > plan.includedUsers) problems.push(`${plan.name} admite hasta ${plan.includedUsers} usuarios de oficina y la propuesta tiene ${users}. Elige Go o un plan superior.`);
+ return problems;
+}
+
 export function quote(catalog, input = {}) {
  const plan = catalog.plans.find((item) => item.id === input.plan) || catalog.plans[0];
  const billing = input.billing === 'annual' ? 'annual' : 'monthly';

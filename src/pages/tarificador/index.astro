@@ -54,6 +54,8 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
   .block-row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
   .block-row span:last-child{color:var(--muted);white-space:nowrap}
   .block-row.soon{color:var(--muted)}
+  .problems{margin:0 0 10px;padding:10px 14px 10px 28px;border:1px solid #e8cf9f;background:#fbf4e6;color:#5b4210;border-radius:10px;font-size:13px}
+  button:disabled{opacity:.45;cursor:not-allowed}
   .block-row.included span:last-child{text-decoration:line-through}
   .block-row em{font-style:normal;font-size:12px}
   p.internal{display:block;border-radius:10px;margin:10px 0 0}
@@ -178,6 +180,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
     <div class="seg"><label><input type="radio" name="billing" value="monthly" checked /><span>Mensual</span></label><label><input type="radio" name="billing" value="annual" /><span>Anual (−{catalog.annualDiscount} %)</span></label></div>
    </fieldset>
    <fieldset><legend>Usuarios y almacenamiento</legend>
+    <label data-for="office-users"><span class="l">Usuarios de oficina que necesita</span><input type="number" name="officeUsers" min="0" max="500" step="1" value="1" /></label>
     <label data-for="users"><span class="l">Usuarios de oficina extra</span><input type="number" name="extraUsers" min="0" max="500" step="1" value="0" /></label>
     <p class="hint" id="users-hint"></p>
     <label><span class="l">Bloques extra de 100 GB</span><input type="number" name="storageBlocks" min="0" max="100" step="1" value="0" /></label>
@@ -198,6 +201,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    </fieldset>
    <label><span class="l">Notas para el cliente</span><textarea name="notes" maxlength="800"></textarea></label>
    <label class="check"><input type="checkbox" name="showInternal" /> Mostrar precio de tarifa y descuento en la propuesta</label>
+   <ul class="problems" id="problems" role="alert" hidden></ul>
    <div class="buttons"><button type="button" id="print">Descargar PDF de la oferta</button><button type="button" class="secondary" id="copy">Copiar resumen</button><button type="button" class="secondary" id="hubspot">Guardar en HubSpot</button><span id="copied" role="status"></span></div>
    <p class="hint" id="hubspot-status" role="status"></p>
   </form>

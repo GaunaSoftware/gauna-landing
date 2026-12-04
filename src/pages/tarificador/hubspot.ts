@@ -3,7 +3,7 @@
 import type {APIRoute} from 'astro';
 import {tarificadorCatalog as catalog} from '../../config/tarificador-catalog.mjs';
 import {tarificadorAccess, privateHeaders} from '../../lib/tarificador-auth.mjs';
-import {quote, euros} from '../../lib/tarificador.mjs';
+import {quote, quoteProblems, euros} from '../../lib/tarificador.mjs';
 import {sendOfferToHubspot, HubspotError} from '../../lib/hubspot.mjs';
 
 export const prerender = false;
@@ -21,6 +21,8 @@ export const POST: APIRoute = async ({request}) => {
  try { input = await request.json(); } catch { return json({error: 'Datos no válidos'}, 400); }
  if (!input || typeof input !== 'object') return json({error: 'Datos no válidos'}, 400);
 
+ const problems = quoteProblems(catalog, input);
+ if (problems.length) return json({error: problems.join(' ')}, 400);
  const q = quote(catalog, input);
  const lines: [string, string][] = [
   ...q.fees.map((f) => [`${f.concept} /mes`, euros(f.monthly)] as [string, string]),
