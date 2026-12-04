@@ -1,4 +1,5 @@
-// Interfaz del tarificador privado. No hace peticiones de red ni guarda datos: todo queda en la pestaña.
+// Interfaz del tarificador privado. No guarda datos: todo queda en la pestaña. Solo envía la oferta a HubSpot
+// cuando el comercial pulsa «Guardar en HubSpot» (a /tarificador/hubspot, con la misma clave de acceso).
 import {quote, euros as money, modulesFor, setupFor} from './tarificador.mjs';
 
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -86,6 +87,9 @@ export function installTarificador(document, window) {
   const data = new FormData(form);
   return {
    client: String(data.get('client') || '').trim(),
+   contactName: String(data.get('contactName') || '').trim(),
+   contactEmail: String(data.get('contactEmail') || '').trim(),
+   contactPhone: String(data.get('contactPhone') || '').trim(),
    plan: data.get('plan'), billing: data.get('billing'),
    vehicles: data.get('vehicles'),
    pack: data.get('pack') === 'on',
@@ -221,6 +225,21 @@ export function installTarificador(document, window) {
  form.addEventListener('submit', (event) => event.preventDefault());
  $('add-line').addEventListener('click', () => { addLine(); render(); });
  $('print').addEventListener('click', () => window.print());
+ $('hubspot').addEventListener('click', async () => {
+  const {input} = render();
+  const status = $('hubspot-status');
+  if (!input.client) { status.textContent = 'Indica el nombre del cliente.'; return; }
+  const {notes, showInternal, ...offer} = input;
+  status.textContent = 'Guardando en HubSpot…';
+  $('hubspot').disabled = true;
+  try {
+   const response = await window.fetch('/tarificador/hubspot', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(offer)});
+   const data = await response.json().catch(() => ({}));
+   if (!response.ok) throw new Error(data.error || 'No se pudo guardar');
+   status.innerHTML = data.url ? `Guardado. <a href="${esc(data.url)}" target="_blank" rel="noopener noreferrer">Abrir el negocio en HubSpot</a>` : 'Guardado en HubSpot.';
+  } catch (error) { status.textContent = String(error.message || error); }
+  finally { $('hubspot').disabled = false; }
+ });
  $('copy').addEventListener('click', async () => {
   const {input, plan, rows, totals} = render();
   const text = [`Propuesta ${plan.name}${input.client ? ' para ' + input.client : ''}`, ...rows.map(([c, v]) => `- ${c}: ${v}`), ...totals.map(([c, v]) => `${c}: ${v}`)].join('\n');

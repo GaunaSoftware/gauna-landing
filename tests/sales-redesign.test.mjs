@@ -132,6 +132,35 @@ test('tarificador 04/12/2026: usuarios, almacenamiento y estimación de crecimie
  assert.equal(quote(catalog, {plan: 'intelligence', extraUsers: 9}).users, 0, 'Unlimited users: nothing to add');
 });
 
+test('HubSpot: empresa, contacto, negocio y nota con el desglose', async () => {
+ const {sendOfferToHubspot} = await import('../src/lib/hubspot.mjs');
+ const calls = [];
+ let id = 100;
+ const fakeFetch = async (url, init) => {
+  const path = url.replace('https://api.hubapi.com', '');
+  const body = init.body ? JSON.parse(init.body) : undefined;
+  calls.push([init.method, path, body, init.headers.Authorization]);
+  let data = {id: String(++id)};
+  if (path.endsWith('/search')) data = {results: path.includes('companies') ? [{id: '7'}] : []};
+  if (path === '/account-info/v3/details') data = {portalId: 555};
+  return {ok: true, status: 200, json: async () => data};
+ };
+ const q = quote(catalog, {plan: 'intelligence', vehicles: 110, modules: ['deca'], trainingDays: 1});
+ const result = await sendOfferToHubspot({fetch: fakeFetch, token: 'tok', offer: {client: 'Transportes Ejemplo', contactName: 'Ana Pérez Gil', contactEmail: 'Ana@Ejemplo.es', contactPhone: '600000000', q, lines: [['Cuota', '1,00 €']], validityDays: 30, today: new Date('2026-12-04T10:00:00Z')}});
+ assert.ok(calls.every((c) => c[3] === 'Bearer tok'));
+ assert.equal(result.companyId, '7', 'Existing company reused');
+ const contact = calls.find((c) => c[0] === 'POST' && c[1] === '/crm/v3/objects/contacts');
+ assert.deepEqual(contact[2].properties, {company: 'Transportes Ejemplo', email: 'ana@ejemplo.es', firstname: 'Ana', lastname: 'Pérez Gil', phone: '600000000'});
+ const deal = calls.find((c) => c[1] === '/crm/v3/objects/deals')[2].properties;
+ assert.equal(deal.dealname, 'TransGest Pro Intelligence · Transportes Ejemplo');
+ assert.equal(deal.amount, (q.firstYear.net / 100).toFixed(2));
+ assert.equal(deal.closedate, '2027-01-03T10:00:00.000Z');
+ assert.ok(calls.some((c) => c[1].includes('/associations/default/companies/7')));
+ assert.match(calls.find((c) => c[1] === '/crm/v3/objects/notes')[2].properties.hs_note_body, /Primer año/);
+ assert.match(result.url, /app\.hubspot\.com\/contacts\/555\/record\/0-3\//);
+ await assert.rejects(sendOfferToHubspot({fetch: fakeFetch, token: '', offer: {}}), /no está configurado/);
+});
+
 test('tarificador access: hidden without credentials, Basic auth otherwise', () => {
  const req = (auth) => new Request('https://gauna.es/tarificador/', {headers: auth ? {authorization: auth} : {}});
  const basic = (u, k) => 'Basic ' + Buffer.from(`${u}:${k}`).toString('base64');
@@ -152,11 +181,13 @@ test('tarificador stays private: server-rendered, noindex, unlinked, catalog onl
  assert.match(page, /status: 404/);
  assert.match(page, /status: 401/);
  const importers = srcFiles.filter((file) => /from ['"][^'"]*tarificador-catalog/.test(readFileSync(file, 'utf8')));
- assert.deepEqual(importers.map((f) => f.split('/src/')[1]), ['pages/tarificador/index.astro']);
+ assert.deepEqual(importers.map((f) => f.split('/src/')[1]).sort(), ['pages/tarificador/hubspot.ts', 'pages/tarificador/index.astro']);
+ assert.match(read('src/pages/tarificador/hubspot.ts'), /tarificadorAccess\(request, env\)/, 'HubSpot endpoint behind the same password');
  for (const file of ['src/lib/tarificador.mjs', 'src/lib/tarificador-client.mjs']) {
   const source = read(file);
   assert.doesNotMatch(source, /\b(16900|25900|34900|53900|47900|95900|150000)\b/, file + ' must not embed internal prices');
-  assert.doesNotMatch(source, /fetch\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/, file + ' must not send or store data');
+  assert.doesNotMatch(source, /localStorage|sessionStorage|XMLHttpRequest|sendBeacon/, file + ' must not store data');
+  assert.deepEqual([...source.matchAll(/fetch\(([^,)]*)/g)].map((m) => m[1]), file.endsWith('client.mjs') ? ["'/tarificador/hubspot'"] : [], file + ' only sends the offer to HubSpot on request');
   assert.doesNotMatch(source, /config\/commerce/, file);
  }
  for (const file of srcFiles.filter((f) => !f.includes('/tarificador'))) assert.doesNotMatch(readFileSync(file, 'utf8'), /href="\/tarificador/, file);

@@ -156,6 +156,8 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    <h1>Nueva propuesta</h1>
    <p class="hint">Tarifa en revisión (04/12/2026). Todavía no es la de la web.</p>
    <label><span class="l">Cliente</span><input type="text" name="client" maxlength="120" placeholder="Nombre de la empresa" /></label>
+   <div class="row"><label><span class="l">Persona de contacto</span><input type="text" name="contactName" maxlength="120" /></label><label><span class="l">Teléfono</span><input type="text" name="contactPhone" maxlength="40" inputmode="tel" /></label></div>
+   <label><span class="l">Correo del contacto</span><input type="text" name="contactEmail" maxlength="160" inputmode="email" /></label>
    <fieldset><legend>Tarifa</legend>
     <select name="plan" aria-label="Tarifa">{catalog.plans.map((plan) => <option value={plan.id} selected={plan.id === 'pro'}>{plan.name}</option>)}</select>
    </fieldset>
@@ -196,7 +198,8 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    </fieldset>
    <label><span class="l">Notas para el cliente</span><textarea name="notes" maxlength="800"></textarea></label>
    <label class="check"><input type="checkbox" name="showInternal" /> Mostrar precio de tarifa y descuento en la propuesta</label>
-   <div class="buttons"><button type="button" id="print">Descargar PDF de la oferta</button><button type="button" class="secondary" id="copy">Copiar resumen</button><span id="copied" role="status"></span></div>
+   <div class="buttons"><button type="button" id="print">Descargar PDF de la oferta</button><button type="button" class="secondary" id="copy">Copiar resumen</button><button type="button" class="secondary" id="hubspot">Guardar en HubSpot</button><span id="copied" role="status"></span></div>
+   <p class="hint" id="hubspot-status" role="status"></p>
   </form>
 
   <article class="sheet" id="sheet" aria-live="polite">
