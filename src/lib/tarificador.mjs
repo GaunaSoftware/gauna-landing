@@ -119,7 +119,12 @@ export function quote(catalog, input = {}) {
  }
  // Autónomo no tiene implantación ni formación presencial (se da de alta en la web).
  const days = plan.setup ? int(input.trainingDays, 0, 30) : 0;
- if (days) oneOff.push({concept: `Formación presencial en vuestras instalaciones (${days === 1 ? '1 jornada' : days + ' jornadas'})`, amount: days * catalog.training.amount});
+ if (days) {
+  const t = catalog.training;
+  const extra = Math.max(0, days - t.includedDays);
+  oneOff.push({concept: `Formación presencial en vuestras instalaciones (${days === 1 ? '1 jornada' : Math.min(days, t.includedDays) + ' jornadas'})`, amount: t.amount});
+  if (extra) oneOff.push({concept: `Jornadas de formación presencial adicionales (${extra})`, amount: extra * t.extraDay});
+ }
  if (input.integration === true) oneOff.push({concept: catalog.integration.label, amount: catalog.integration.amount});
  for (const line of Array.isArray(input.customLines) ? input.customLines.slice(0, 10) : []) {
   const concept = String(line?.concept ?? '').trim().slice(0, 120);

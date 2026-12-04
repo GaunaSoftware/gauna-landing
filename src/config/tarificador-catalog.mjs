@@ -14,7 +14,9 @@ export const tarificadorCatalog = {
  // y la propuesta la lleva incluida por defecto, como hace Kaleido en su presupuesto: Go 1.250 € y Pro 2.000 € en total.
  setup: {go: 75000, pro: 150000, intelligence: 150000},
  defaultTrainingDays: 1,
- training: {label: 'Formación presencial (jornada, precio cerrado)', amount: 50000},
+ // Formación presencial: 500 € cubren hasta 3 jornadas; a partir de la cuarta, 500 € por jornada.
+ // Las visitas posteriores, una vez hecha la formación, se presupuestan aparte.
+ training: {label: 'Formación presencial', amount: 50000, includedDays: 3, extraDay: 50000},
  integration: {label: 'Integración estándar (pago único)', amount: 150000},
  extras: {
   user: {label: 'Usuario de oficina extra', monthly: 1000},

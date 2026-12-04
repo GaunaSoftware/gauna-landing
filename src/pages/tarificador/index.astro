@@ -190,7 +190,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
     <label class="check"><input type="checkbox" name="setup" checked /> Incluir implantación</label>
     <label><span class="l">Importe de la implantación (€, pago único)</span><input type="number" name="setupAmount" min="0" step="1" inputmode="decimal" /></label>
     <p class="hint" id="setup-hint"></p>
-    <label><span class="l">Jornadas de formación presencial ({euros(catalog.training.amount)} cada una)</span><input type="number" name="trainingDays" min="0" max="30" step="1" value={String(catalog.defaultTrainingDays)} /></label>
+    <label><span class="l">Jornadas de formación presencial ({euros(catalog.training.amount)} hasta {catalog.training.includedDays}; 0 = sin formación presencial)</span><input type="number" name="trainingDays" min="0" max="30" step="1" value={String(catalog.defaultTrainingDays)} /></label>
     <label class="check"><input type="checkbox" name="integration" /> Integración estándar ({euros(catalog.integration.amount)}, pago único)</label>
    </fieldset>
    <label><span class="l">Descuento comercial sobre las cuotas (%)</span><input type="number" name="discount" min="0" max="100" step="0.5" value="0" /></label>
