@@ -49,7 +49,7 @@ export function storageEstimate(catalog, plan, vehicles) {
 
 /**
  * @param catalog tarificadorCatalog
- * @param input {plan, billing:'monthly'|'annual', vehicles, pack:boolean, modules:[ids], extraUsers,
+ * @param input {plan, billing:'monthly'|'annual', vehicles, full:boolean, modules:[ids], extraUsers,
  *   storageBlocks, setup:boolean, setupAmount?:string, trainingDays, integration:boolean,
  *   discount (% comercial sobre las cuotas), customLines:[{concept, amount, recurring:boolean}]}
  */
@@ -61,12 +61,22 @@ export function quote(catalog, input = {}) {
  const vehicles = int(input.vehicles, 0, 5000);
 
  // Cuotas de tarifa (al mes).
- const fees = [{concept: `${plan.name}, cuota base`, monthly: plan.base}];
+ const fees = [];
  const pack = Boolean(plan.pack) && input.pack !== false;
- if (pack) fees.push({concept: 'Pack Flota: app del chófer (chóferes ilimitados), DeCA y eCMR', monthly: plan.pack});
+ const available = modulesFor(catalog, plan).filter((m) => !m.soon);
  const wanted = new Set(Array.isArray(input.modules) ? input.modules : []);
- const modules = modulesFor(catalog, plan).filter((m) => wanted.has(m.id) && !m.soon);
- for (const m of modules) fees.push({concept: `Módulo ${m.label}`, monthly: m.monthly});
+ const chosen = available.filter((m) => wanted.has(m.id));
+ const looseMonthly = plan.base + (pack ? plan.pack : 0) + chosen.reduce((sum, m) => sum + m.monthly, 0);
+ // El completo hace de tope: si se pide o si los módulos sueltos llegan a su precio, se cobra el completo.
+ const full = Boolean(plan.full) && (input.full === true || looseMonthly >= plan.full);
+ const modules = full ? available : chosen;
+ if (full) {
+  fees.push({concept: `${plan.name} completo (todos los módulos del plan)`, monthly: plan.full});
+ } else {
+  fees.push({concept: `${plan.name}, cuota base`, monthly: plan.base});
+  if (pack) fees.push({concept: 'Pack Flota: app del chófer (chóferes ilimitados), DeCA y eCMR', monthly: plan.pack});
+  for (const m of modules) fees.push({concept: `Módulo ${m.label}`, monthly: m.monthly});
+ }
  const users = plan.extraUsers ? int(input.extraUsers, 0, 500) : 0;
  if (users) fees.push({concept: `${catalog.extras.user.label} × ${users}`, monthly: users * catalog.extras.user.monthly});
  const storageBlocks = int(input.storageBlocks, 0, 100);
@@ -114,7 +124,8 @@ export function quote(catalog, input = {}) {
  const renewalWithGrowth = renewal + (annual ? Math.round(growthMonthly * 12 * (100 - catalog.annualDiscount) / 100) : growthMonthly * 12);
 
  return {
-  plan, billing, discount, vehicles, pack, modules, users, storageBlocks,
+  plan, billing, discount, vehicles, pack, modules, users, storageBlocks, full, looseMonthly,
+  fullSaving: full ? Math.max(0, looseMonthly - plan.full) : 0,
   fees, list: {monthly: listMonthly, annual: listAnnual},
   subscription: {monthly, annual: annualFee, monthlyEquivalent: Math.round(annualFee / 12), year: feesYear},
   annualSaving: monthly * 12 - annualFee,

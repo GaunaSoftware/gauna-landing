@@ -30,6 +30,7 @@ export function installTarificador(document, window) {
    plan: data.get('plan'), billing: data.get('billing'),
    vehicles: data.get('vehicles'),
    pack: data.get('pack') === 'on',
+   full: data.get('full') === 'on',
    modules: data.getAll('module').map(String),
    extraUsers: data.get('extraUsers'),
    storageBlocks: data.get('storageBlocks'),
@@ -72,6 +73,11 @@ export function installTarificador(document, window) {
   const annual = q.billing === 'annual';
 
   form.querySelector('[data-for=pack]').hidden = !plan.pack;
+  form.querySelector('[data-for=full]').hidden = !plan.full;
+  $('full-hint').textContent = !plan.full ? '' : q.full
+   ? (input.full ? `Todos los módulos del plan por ${money(plan.full)}/mes.` : `Los módulos elegidos sumaban ${money(q.looseMonthly)}/mes: se aplica el completo, ${money(plan.full)}/mes, con todos los módulos.`)
+   : `Tope del plan: ${money(plan.full)}/mes con todos los módulos. Ahora: ${money(q.looseMonthly)}/mes.`;
+  for (const box of form.querySelectorAll('input[name=module]')) box.closest('label').classList.toggle('included', q.full && !box.disabled);
   $('pack-hint').textContent = plan.pack ? `${money(plan.pack)}/mes en este plan. Sin pagar por chófer.` : '';
   form.querySelector('[data-for=users]').hidden = !plan.extraUsers;
   $('users-hint').textContent = plan.includedUsers
@@ -88,8 +94,8 @@ export function installTarificador(document, window) {
    : `Incluye ${gb(plan.storageIncludedGb)}.`;
 
   $('out-client').textContent = input.client ? 'Para ' + input.client : 'Cliente sin indicar';
-  $('out-plan').textContent = plan.name;
-  $('out-summary').textContent = plan.summary;
+  $('out-plan').textContent = plan.name + (q.full ? ' completo' : '');
+  $('out-summary').textContent = plan.summary + (q.full ? ' Incluye todos los módulos del plan.' : '');
   $('out-origin').textContent = q.discount ? 'Descuento comercial ' + q.discount + ' % (no se imprime)' : '';
   $('out-origin').hidden = !q.discount;
 
@@ -139,6 +145,8 @@ export function installTarificador(document, window) {
    plan.setup ? 'La implantación incluye configuración, alta de clientes, vehículos, chóferes y tarifas desde plantilla y formación online. La migración de históricos de otro programa se presupuesta aparte.' : 'Sin implantación ni permanencia: alta online.',
    plan.setup ? 'Si se bonifica la implantación, la contratación tiene una permanencia de 12 meses.' : '',
    q.modules.some((m) => m.id === 'ia_ilimitada') ? 'La IA sin límite cubre el uso normal de la empresa según las condiciones de uso razonable de TransGest.' : '',
+   plan.full && !q.full ? `Con todos los módulos del plan, la cuota nunca pasa de ${money(plan.full)}/mes (plan completo).` : '',
+   q.full ? 'El plan completo incluye todos los módulos del plan; los usuarios extra y el almacenamiento extra se facturan aparte.' : '',
    'Las integraciones específicas y los desarrollos a medida se presupuestan aparte.',
    'Los precios se revisan cada año según el IPC.',
    'Propuesta válida durante ' + catalog.validityDays + ' días desde su fecha.',

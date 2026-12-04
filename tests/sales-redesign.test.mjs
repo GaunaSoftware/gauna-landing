@@ -102,6 +102,24 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(euros(172380), '1.723,80\u00a0€');
 });
 
+test('tarificador 04/12/2026: el plan completo hace de tope', () => {
+ assert.deepEqual(catalog.plans.map((p) => p.full ?? null), [null, 22900, 39900, 49900]);
+ const all = (id) => catalog.modules.filter((m) => m.plans.includes(id) && !m.soon).map((m) => m.id);
+ for (const id of ['go', 'pro', 'intelligence']) {
+  const q = quote(catalog, {plan: id, modules: all(id), extraUsers: 1, storageBlocks: 1});
+  const plan = catalog.plans.find((p) => p.id === id);
+  assert.equal(q.full, true, id);
+  assert.ok(q.looseMonthly > plan.full, id);
+  assert.equal(q.subscription.monthly, plan.full + (plan.extraUsers ? 1000 : 0) + 4900, id);
+ }
+ const asked = quote(catalog, {plan: 'pro', full: true});
+ assert.equal(asked.subscription.monthly, 39900);
+ assert.ok(asked.modules.some((m) => m.id === 'nominas'));
+ const few = quote(catalog, {plan: 'pro', modules: ['deca', 'taller']});
+ assert.equal(few.full, false);
+ assert.equal(few.subscription.monthly, 17900 + 4900 + 3900);
+});
+
 test('tarificador 04/12/2026: usuarios, almacenamiento y estimación de crecimiento', () => {
  assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 10], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
  assert.equal(catalog.extras.storage.monthly, 4900);

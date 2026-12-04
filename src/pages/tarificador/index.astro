@@ -54,6 +54,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
   .block-row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
   .block-row span:last-child{color:var(--muted);white-space:nowrap}
   .block-row.soon{color:var(--muted)}
+  .block-row.included span:last-child{text-decoration:line-through}
   .block-row em{font-style:normal;font-size:12px}
   p.internal{display:block;border-radius:10px;margin:10px 0 0}
   .custom{display:grid;gap:8px}
@@ -117,6 +118,10 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    <fieldset data-for="pack"><legend>Pack Flota</legend>
     <label class="check"><input type="checkbox" name="pack" checked /> App del chófer, DeCA y eCMR</label>
     <p class="hint" id="pack-hint"></p>
+   </fieldset>
+   <fieldset data-for="full"><legend>Plan completo</legend>
+    <label class="check"><input type="checkbox" name="full" /> Todos los módulos del plan</label>
+    <p class="hint" id="full-hint"></p>
    </fieldset>
    <fieldset><legend>Módulos</legend>
     <div id="module-list" class="custom"></div>
