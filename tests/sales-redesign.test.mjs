@@ -69,12 +69,14 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(intel.growthBlocks, 0, '250 GB cover two years of 110 trucks');
 
  // Implantación según la flota y que se pueda ajustar o quitar.
- // 04/12/2026: implantación por plan con la formación incluida: Go 750 €, Pro y Pro Intelligence 1.500 € (con una jornada presencial).
+ // 04/12/2026: implantación por plan (Go 750 €, Pro y Pro Intelligence 1.500 €); la formación presencial, 500 € por jornada, aparte.
  assert.equal(quote(catalog, {plan: 'go', vehicles: 5}).oneOffTotal, 75000);
  assert.equal(quote(catalog, {plan: 'go', vehicles: 110}).oneOffTotal, 75000);
  assert.equal(quote(catalog, {plan: 'pro', vehicles: 5}).oneOffTotal, 150000);
- assert.match(quote(catalog, {plan: 'pro'}).oneOff[0].concept, /una jornada de formación presencial/);
- assert.doesNotMatch(quote(catalog, {plan: 'go'}).oneOff[0].concept, /presencial/);
+ assert.equal(quote(catalog, {plan: 'go', trainingDays: 1}).oneOffTotal, 75000 + 50000);
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 1}).oneOffTotal, 150000 + 50000);
+ assert.equal(catalog.defaultTrainingDays, 1, 'La propuesta lleva una jornada presencial por defecto');
+ assert.equal(quote(catalog, {plan: 'autonomo', trainingDays: 1}).oneOffTotal, 0, 'Autónomo: sin implantación ni formación');
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setupAmount: '900'}).oneOffTotal, 90000);
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setup: false}).oneOffTotal, 0);
 

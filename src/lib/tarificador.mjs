@@ -31,16 +31,15 @@ export function modulesFor(catalog, plan) {
   .map((m) => ({...m, monthly: plan.id === 'autonomo' ? m.autonomoMonthly : m.monthly}));
 }
 
-/** Implantación de tarifa según el plan (lleva la formación incluida). */
+/** Implantación de tarifa según el plan. */
 export function setupFor(catalog, plan) {
  if (!plan.setup) return 0;
  return catalog.setup[plan.id] ?? 0;
 }
 
 /** Texto de lo que incluye la implantación del plan. */
-export function setupConcept(catalog, plan) {
- const days = catalog.setupTrainingDays?.[plan.id] || 0;
- return `Implantación: configuración, alta de datos desde plantilla y formación online${days ? ` y ${days === 1 ? 'una jornada' : days + ' jornadas'} de formación presencial` : ''}`;
+export function setupConcept() {
+ return 'Implantación: configuración, alta de datos desde plantilla y formación online';
 }
 
 /** Almacenamiento orientativo: GB acumulados y bloques extra necesarios al final de cada año. */
@@ -102,9 +101,10 @@ export function quote(catalog, input = {}) {
  const oneOff = [];
  if (plan.setup && input.setup !== false) {
   const amount = input.setupAmount === undefined || input.setupAmount === '' ? setupFor(catalog, plan) : cents(input.setupAmount);
-  oneOff.push({concept: setupConcept(catalog, plan), amount});
+  oneOff.push({concept: setupConcept(), amount});
  }
- const days = int(input.trainingDays, 0, 30);
+ // Autónomo no tiene implantación ni formación presencial (se da de alta en la web).
+ const days = plan.setup ? int(input.trainingDays, 0, 30) : 0;
  if (days) oneOff.push({concept: `${catalog.training.label} × ${days}`, amount: days * catalog.training.amount});
  if (input.integration === true) oneOff.push({concept: catalog.integration.label, amount: catalog.integration.amount});
  for (const line of Array.isArray(input.customLines) ? input.customLines.slice(0, 10) : []) {

@@ -148,7 +148,7 @@ export function installTarificador(document, window) {
    : 'Usuarios ilimitados. Los chóferes no cuentan.';
   form.querySelector('[data-for=setup]').hidden = !plan.setup;
   form.setupAmount.disabled = !input.setup;
-  $('setup-hint').textContent = `Tarifa: ${money(catalog.setup.go)} en Go (con formación online) y ${money(catalog.setup.pro)} en Pro y Pro Intelligence (con formación online y una jornada presencial).`;
+  $('setup-hint').textContent = `Tarifa: ${money(catalog.setup.go)} en Go y ${money(catalog.setup.pro)} en Pro y Pro Intelligence, con formación online. La formación presencial se suma aparte (${money(catalog.training.amount)} por jornada; la propuesta lleva una).`;
   $('vehicles-hint').textContent = plan.vehicles ? `Este plan admite hasta ${plan.vehicles} vehículos.` : 'Vehículos ilimitados: el número solo sirve para la implantación y para estimar el almacenamiento.';
   $('vehicles-hint').className = 'hint' + (plan.vehicles && vehicles > plan.vehicles ? ' warn' : '');
   const s = q.storage;
@@ -206,7 +206,7 @@ export function installTarificador(document, window) {
    plan.decaIncluded && !q.modules.some((m) => m.id === 'deca') ? `Incluye ${plan.decaIncluded} DeCA al mes. Si se superan, se puede seguir emitiendo y se propone el DeCA ilimitado (${money(catalog.modules.find((m) => m.id === 'deca').monthly)}/mes).` : '',
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
    annual ? `Pago anual: un único pago al inicio de cada periodo, con un ${catalog.annualDiscount} % de descuento sobre las cuotas.` : `Pago mensual. Con pago anual, las cuotas tienen un ${catalog.annualDiscount} % de descuento.`,
-   plan.setup ? `La implantación incluye configuración, alta de clientes, vehículos, chóferes y tarifas desde plantilla y formación online${catalog.setupTrainingDays?.[plan.id] ? ', más una jornada de formación presencial' : ''}. La migración de históricos de otro programa se presupuesta aparte.` : 'Sin implantación ni permanencia: alta online.',
+   plan.setup ? `La implantación incluye configuración, alta de clientes, vehículos, chóferes y tarifas desde plantilla y formación online. La formación presencial se factura por jornada. La migración de históricos de otro programa se presupuesta aparte.` : 'Sin implantación ni permanencia: alta online.',
    plan.setup ? 'Si se bonifica la implantación, la contratación tiene una permanencia de 12 meses.' : '',
    q.modules.some((m) => m.id === 'ia_ilimitada') ? 'La IA sin límite cubre el uso normal de la empresa según las condiciones de uso razonable de TransGest.' : '',
    plan.full && !q.full ? `Con todos los módulos del plan, la cuota nunca pasa de ${money(plan.full)}/mes (plan completo).` : '',

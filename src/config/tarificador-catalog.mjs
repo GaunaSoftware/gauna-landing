@@ -10,11 +10,11 @@ export const tarificadorCatalog = {
  validityDays: 30,
  // Estimación orientativa de documentos: unos 0,8 GB por vehículo y año (fotos de albaranes, eCMR, DeCA y facturas).
  gbPerVehicleYear: 0.8,
- // Implantación por plan, con la formación incluida (como Kaleido, que la mete en el presupuesto):
- // Go, formación online; Pro y Pro Intelligence, formación online y una jornada presencial.
+ // Implantación por plan: Go 750 €, Pro y Pro Intelligence 1.500 €. La formación presencial va aparte (500 € la jornada)
+ // y la propuesta la lleva incluida por defecto, como hace Kaleido en su presupuesto: Go 1.250 € y Pro 2.000 € en total.
  setup: {go: 75000, pro: 150000, intelligence: 150000},
- setupTrainingDays: {go: 0, pro: 1, intelligence: 1},
- training: {label: 'Jornada de formación presencial adicional (precio cerrado)', amount: 50000},
+ defaultTrainingDays: 1,
+ training: {label: 'Formación presencial (jornada, precio cerrado)', amount: 50000},
  integration: {label: 'Integración estándar (pago único)', amount: 150000},
  extras: {
   user: {label: 'Usuario de oficina extra', monthly: 1000},
