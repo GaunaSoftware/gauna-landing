@@ -204,7 +204,7 @@ export function installTarificador(document, window) {
   const conditions = [
    plan.vehicles ? `Hasta ${plan.vehicles} vehículos. App del chófer y eCMR incluidos.` : 'Vehículos y chóferes ilimitados: no se cobra por camión ni por chófer. App del chófer y eCMR incluidos.',
    plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina${plan.extraUsers ? `; cada usuario extra, ${money(catalog.extras.user.monthly)}/mes` : ''}. Los chóferes no cuentan como usuarios.` : 'Usuarios de oficina ilimitados.',
-   `Incluye ${gb(plan.storageIncludedGb)} de almacenamiento documental.${plan.id === 'autonomo' ? '' : ` Ampliación: ${money(catalog.extras.storage.monthly)}/mes por cada ${catalog.extras.storage.gb} GB.`}`,
+   `Incluye ${gb(plan.storageIncludedGb)} de almacenamiento documental.${plan.id === 'autonomo' ? '' : ` Ampliación: ${money(catalog.extras.storage.monthly)}/mes por cada ${catalog.extras.storage.gb} GB.`} Avisamos al llegar al 90 % del espacio y se puede seguir hasta el 105 % mientras se amplía.`,
    plan.decaIncluded && !q.modules.some((m) => m.id === 'deca') ? `Incluye ${plan.decaIncluded} DeCA al mes. Si se superan, se puede seguir emitiendo y se propone el DeCA ilimitado (${money(catalog.modules.find((m) => m.id === 'deca').monthly)}/mes).` : '',
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
    annual ? `Pago anual: un único pago al inicio de cada periodo, con un ${catalog.annualDiscount} % de descuento sobre las cuotas.` : `Pago mensual. Con pago anual, las cuotas tienen un ${catalog.annualDiscount} % de descuento.`,

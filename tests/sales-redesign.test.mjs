@@ -130,7 +130,7 @@ test('tarificador: no deja emitir una propuesta que no cumple los límites del p
 });
 
 test('tarificador 04/12/2026: el plan completo hace de tope', () => {
- assert.deepEqual(catalog.plans.map((p) => p.decaIncluded), [30, 150, 180, 200]);
+ assert.deepEqual(catalog.plans.map((p) => p.decaIncluded), [60, 150, 180, 200]);
  assert.deepEqual(catalog.plans.map((p) => p.full ?? null), [null, 22900, 39900, 49900]);
  const all = (id) => catalog.modules.filter((m) => m.plans.includes(id) && !m.soon).map((m) => m.id);
  for (const id of ['go', 'pro', 'intelligence']) {
