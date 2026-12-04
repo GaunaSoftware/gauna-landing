@@ -142,7 +142,7 @@ test('HubSpot: empresa, contacto, negocio y nota con el desglose', async () => {
   calls.push([init.method, path, body, init.headers.Authorization]);
   let data = {id: String(++id)};
   if (path.endsWith('/search')) data = {results: path.includes('companies') ? [{id: '7'}] : []};
-  if (path === '/account-info/v3/details') data = {portalId: 555};
+  if (path === '/account-info/v3/details') data = {portalId: 555, uiDomain: 'app-eu1.hubspot.com'};
   return {ok: true, status: 200, json: async () => data};
  };
  const q = quote(catalog, {plan: 'intelligence', vehicles: 110, modules: ['deca'], trainingDays: 1});
@@ -157,7 +157,7 @@ test('HubSpot: empresa, contacto, negocio y nota con el desglose', async () => {
  assert.equal(deal.closedate, '2027-01-03T10:00:00.000Z');
  assert.ok(calls.some((c) => c[1].includes('/associations/default/companies/7')));
  assert.match(calls.find((c) => c[1] === '/crm/v3/objects/notes')[2].properties.hs_note_body, /Primer año/);
- assert.match(result.url, /app\.hubspot\.com\/contacts\/555\/record\/0-3\//);
+ assert.match(result.url, /^https:\/\/app-eu1\.hubspot\.com\/contacts\/555\/record\/0-3\//);
  await assert.rejects(sendOfferToHubspot({fetch: fakeFetch, token: '', offer: {}}), /no está configurado/);
 });
 

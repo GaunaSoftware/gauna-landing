@@ -88,7 +88,9 @@ export async function sendOfferToHubspot({fetch: fetchImpl, token, stage = 'cont
  let url = null;
  try {
   const account = await call('GET', '/account-info/v3/details');
-  if (account.portalId) url = `https://app.hubspot.com/contacts/${account.portalId}/record/0-3/${dealId}`;
+  // Las cuentas alojadas en Europa usan app-eu1.hubspot.com.
+  const domain = /^app(-[a-z0-9]+)?\.hubspot\.com$/.test(account.uiDomain || '') ? account.uiDomain : 'app.hubspot.com';
+  if (account.portalId) url = `https://${domain}/contacts/${account.portalId}/record/0-3/${dealId}`;
  } catch { /* sin enlace directo: el negocio se ha creado igual */ }
  return {dealId, companyId, contactId, url};
 }
