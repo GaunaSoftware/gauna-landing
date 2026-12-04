@@ -31,10 +31,16 @@ export function modulesFor(catalog, plan) {
   .map((m) => ({...m, monthly: plan.id === 'autonomo' ? m.autonomoMonthly : m.monthly}));
 }
 
-/** Implantación de tarifa según el tamaño de la flota. */
-export function setupFor(catalog, plan, vehicles) {
+/** Implantación de tarifa según el plan (lleva la formación incluida). */
+export function setupFor(catalog, plan) {
  if (!plan.setup) return 0;
- return vehicles > catalog.setup.smallFleetMax ? catalog.setup.large : catalog.setup.small;
+ return catalog.setup[plan.id] ?? 0;
+}
+
+/** Texto de lo que incluye la implantación del plan. */
+export function setupConcept(catalog, plan) {
+ const days = catalog.setupTrainingDays?.[plan.id] || 0;
+ return `Implantación: configuración, alta de datos desde plantilla y formación online${days ? ` y ${days === 1 ? 'una jornada' : days + ' jornadas'} de formación presencial` : ''}`;
 }
 
 /** Almacenamiento orientativo: GB acumulados y bloques extra necesarios al final de cada año. */
@@ -95,8 +101,8 @@ export function quote(catalog, input = {}) {
  const recurring = [];
  const oneOff = [];
  if (plan.setup && input.setup !== false) {
-  const amount = input.setupAmount === undefined || input.setupAmount === '' ? setupFor(catalog, plan, vehicles) : cents(input.setupAmount);
-  oneOff.push({concept: `Implantación: configuración, alta de datos desde plantilla y formación online`, amount});
+  const amount = input.setupAmount === undefined || input.setupAmount === '' ? setupFor(catalog, plan) : cents(input.setupAmount);
+  oneOff.push({concept: setupConcept(catalog, plan), amount});
  }
  const days = int(input.trainingDays, 0, 30);
  if (days) oneOff.push({concept: `${catalog.training.label} × ${days}`, amount: days * catalog.training.amount});

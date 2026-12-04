@@ -1,5 +1,8 @@
 ---
+// Comparativa de tarifas: lo que incluye cada una y lo que se añade como módulo.
+// Solo el precio «desde» (salesTiers); el precio del plan completo no se publica.
 import { planAnchor } from '../config/public-site.mjs';
+import { salesTiers, moneyFrom } from '../config/commerce.mjs';
 interface Plan {
   name: string;
   description: string;
@@ -9,6 +12,28 @@ interface Plan {
 }
 interface Props { plans: Plan[]; }
 const { plans } = Astro.props;
+const columns = plans.map((plan) => ({ name: plan.name, highlight: plan.highlight }));
+const tier = (name) => salesTiers.find((t) => t.name === name);
+const price = (name) => { const t = tier(name); return t ? (t.fixed ? moneyFrom(t.from) : `desde ${moneyFrom(t.from)}`) : ''; };
+// Una fila por característica, en el orden de las columnas: Autónomo, Go, Pro, Pro Intelligence.
+// true = incluido, false = no disponible, texto = detalle.
+const rows: [string, (string | boolean)[]][] = [
+  ['Cuota mensual', columns.map((c) => price(c.name))],
+  ['Vehículos y chóferes', ['hasta 3', 'ilimitados', 'ilimitados', 'ilimitados']],
+  ['Usuarios de oficina', ['2', '5 (+10 € cada extra)', '15 (+10 € cada extra)', 'ilimitados']],
+  ['Almacenamiento de documentos', ['5 GB', '25 GB', '100 GB', '250 GB']],
+  ['App del chófer y eCMR', [true, true, true, true]],
+  ['Pedidos, tráfico y facturación con VeriFactu', [true, true, true, true]],
+  ['DeCA incluidos al mes', [false, '150', '180', '200']],
+  ['Portal de cliente', [true, 'módulo', true, true]],
+  ['Colaboradores, comercial y tarifas', [false, 'módulos', true, true]],
+  ['KPIs, rentabilidad, incidencias y tesorería', [false, 'básicos', true, true]],
+  ['Taller, almacén, contabilidad y nóminas', [false, false, 'módulos', 'módulos']],
+  ['Tacógrafo', [false, 'módulo', 'módulo', 'módulo']],
+  ['Inteligencia artificial', [false, 'IA básica: módulo', 'IA básica: módulo', '1.000 operaciones al mes']],
+  ['Pedidos y documentos automatizados', [false, false, false, true]],
+  ['Soporte', ['email', 'email y teléfono', 'prioritario', 'prioritario y revisión trimestral']],
+];
 ---
 
 <section id="comparativa" aria-labelledby="comparativa-title" class="scroll-mt-24 border-y border-slate-200 bg-white py-16 md:py-20">
@@ -16,33 +41,41 @@ const { plans } = Astro.props;
     <div class="max-w-5xl mx-auto">
       <span class="eyebrow">Comparación de tarifas</span>
       <h2 id="comparativa-title" class="mt-3 text-display-sm font-medium leading-tight text-slate-900">Qué cambia al elegir cada tarifa.</h2>
-      <p id="comparativa-help" class="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Compara el enfoque y las características destacadas de cada tarifa. El alcance completo, la configuración y las integraciones se concretan en la propuesta para tu empresa.</p>
+      <p id="comparativa-help" class="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Lo que incluye cada tarifa y lo que puedes añadir como módulo. Precios sin IVA.</p>
       <p class="mt-3 text-sm text-slate-500 md:hidden">Desliza la tabla horizontalmente para ver todas las columnas.</p>
-      <div role="region" aria-labelledby="comparativa-title" aria-describedby="comparativa-help" tabindex="0" class="mt-8 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">
-        <table class="w-full min-w-[700px] border-collapse text-left text-sm">
-          <caption class="sr-only">Enfoque, características destacadas y objetivo de las tarifas TransGest</caption>
-          <thead class="bg-slate-900 text-white">
-            <tr><th scope="col" class="p-4 font-medium">Tarifa</th><th scope="col" class="p-4 font-medium">Características destacadas</th><th scope="col" class="p-4 font-medium">Qué persigue</th></tr>
+      <div role="region" aria-labelledby="comparativa-title" aria-describedby="comparativa-help" tabindex="0" class="compare-scroll mt-8 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">
+        <table class="compare-table w-full min-w-[760px] border-collapse text-left text-sm">
+          <caption class="sr-only">Qué incluye cada tarifa de TransGest</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="compare-corner p-4 font-medium"><span class="sr-only">Característica</span></th>
+              {columns.map((plan) => (
+                <th scope="col" class:list={['p-4 text-center font-semibold', plan.highlight && 'compare-highlight']}>
+                  <a href={`#${planAnchor(plan.name)}`} class="hover:underline underline-offset-4">{plan.name}</a>
+                </th>
+              ))}
+            </tr>
           </thead>
           <tbody>
-            {plans.map((plan) => (
-              <tr class="border-t border-slate-200 align-top even:bg-slate-50">
-                <th scope="row" class="p-4 font-semibold text-slate-900">
-                  <a href={`#${planAnchor(plan.name)}`} class="underline decoration-slate-300 underline-offset-4 hover:text-teal-700">TransGest {plan.name}</a>
-                </th>
-                <td class="p-4 leading-relaxed text-slate-600">{plan.features.join(' · ')}</td>
-                <td class="p-4 leading-relaxed text-slate-600">{plan.outcome}</td>
+            {rows.map(([label, values]) => (
+              <tr class="border-t border-slate-200 align-top">
+                <th scope="row" class="compare-label p-3 pl-4 font-medium text-slate-700">{label}</th>
+                {values.map((value, i) => (
+                  <td class:list={['p-3 text-center', columns[i].highlight && 'compare-highlight-cell', value === true ? 'compare-yes' : value === false ? 'compare-no' : 'text-slate-600']}>
+                    {value === true ? <span aria-label="Incluido">✓</span> : value === false ? <span aria-label="No disponible">—</span> : value}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Autónomo → Go</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Cuando necesitas más de 3 vehículos o 2 usuarios, o funciones de empresa como colaboradores o taller. Conservas todos tus datos.</p></div>
+        <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Autónomo → Go</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Cuando necesitas más de 3 vehículos o 2 usuarios, o funciones de empresa como el DeCA, colaboradores o taller. Conservas todos tus datos.</p></div>
         <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Go → Pro</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">De la coordinación diaria entre tráfico y administración a un enfoque de gestión integral, facturación avanzada y análisis de rentabilidad.</p></div>
         <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Pro → Pro Intelligence</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">La base de Pro con automatización y funciones asistidas por inteligencia artificial. Revisa qué procesos necesitas agilizar y el alcance disponible.</p></div>
       </div>
-      <p class="mt-7 text-sm leading-relaxed text-slate-600">Antes de contratar, concreta la versión, la configuración, la implantación y los posibles consumos o integraciones de tu propuesta.</p>
+      <p class="mt-7 text-sm leading-relaxed text-slate-600">Los módulos se añaden a la cuota de partida y, aunque los añadas todos, cada tarifa tiene un precio tope. Más allá de los DeCA incluidos puedes añadir el DeCA ilimitado, y la IA sin límite en Pro Intelligence. Te lo concretamos todo en la propuesta, junto con la implantación.</p>
     </div>
   </div>
 </section>

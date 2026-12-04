@@ -69,8 +69,12 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(intel.growthBlocks, 0, '250 GB cover two years of 110 trucks');
 
  // Implantación según la flota y que se pueda ajustar o quitar.
- assert.equal(quote(catalog, {plan: 'go', vehicles: 20}).oneOffTotal, 65000);
- assert.equal(quote(catalog, {plan: 'go', vehicles: 21}).oneOffTotal, 150000);
+ // 04/12/2026: implantación por plan con la formación incluida: Go 750 €, Pro y Pro Intelligence 1.500 € (con una jornada presencial).
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 5}).oneOffTotal, 75000);
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 110}).oneOffTotal, 75000);
+ assert.equal(quote(catalog, {plan: 'pro', vehicles: 5}).oneOffTotal, 150000);
+ assert.match(quote(catalog, {plan: 'pro'}).oneOff[0].concept, /una jornada de formación presencial/);
+ assert.doesNotMatch(quote(catalog, {plan: 'go'}).oneOff[0].concept, /presencial/);
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setupAmount: '900'}).oneOffTotal, 90000);
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setup: false}).oneOffTotal, 0);
 
@@ -95,7 +99,7 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  // Descuento comercial sobre las cuotas y conceptos propios.
  const discounted = quote(catalog, {plan: 'pro', vehicles: 10, discount: '10', customLines: [{concept: 'Migración', amount: '300', recurring: false}, {concept: 'Soporte', amount: '20', recurring: true}, {concept: '', amount: '99'}]});
  assert.equal(discounted.subscription.monthly, Math.round(17900 * 0.9));
- assert.equal(discounted.oneOffTotal, 65000 + 30000);
+ assert.equal(discounted.oneOffTotal, 150000 + 30000);
  assert.equal(discounted.customMonthly, 2000);
 
  assert.equal(parseEuros('1500.5'), 150050);
