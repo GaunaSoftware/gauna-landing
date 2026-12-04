@@ -131,7 +131,7 @@ export function installTarificador(document, window) {
   $('out-notes').textContent = input.notes;
 
   const conditions = [
-   plan.vehicles ? `Hasta ${plan.vehicles} vehículos.` : 'Vehículos y chóferes ilimitados: no se cobra por camión ni por chófer.',
+   plan.vehicles ? `Hasta ${plan.vehicles} vehículos. App del chófer y eCMR incluidos.` : 'Vehículos y chóferes ilimitados: no se cobra por camión ni por chófer. App del chófer y eCMR incluidos.',
    plan.includedUsers ? `Incluye ${plan.includedUsers} usuarios de oficina${plan.extraUsers ? `; cada usuario extra, ${money(catalog.extras.user.monthly)}/mes` : ''}. Los chóferes no cuentan como usuarios.` : 'Usuarios de oficina ilimitados.',
    `Incluye ${gb(plan.storageIncludedGb)} de almacenamiento documental.${plan.id === 'autonomo' ? '' : ` Ampliación: ${money(catalog.extras.storage.monthly)}/mes por cada ${catalog.extras.storage.gb} GB.`}`,
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
