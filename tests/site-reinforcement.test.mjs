@@ -76,8 +76,10 @@ test('comparison reuses the existing plan fields and recommends only Pro Intelli
   assert.match(page, /Precios \+ IVA/);
   assert.doesNotMatch(page, /name: 'Control'/);
   const component = read('src/components/PlanComparison.astro');
-  assert.match(component, /plan\.features\.join/);
-  assert.match(component, /plan\.outcome/);
+  // 04/12/2026: tabla de características por tarifa, con el precio «desde» de salesTiers y sin el precio del completo.
+  assert.match(component, /salesTiers/);
+  assert.match(component, /DeCA incluidos al mes/);
+  assert.doesNotMatch(component, /\.full\b|229|399|499/);
   assert.match(component, /overflow-x-auto/);
   assert.match(component, /scope="row"/);
   assert.match(component, /tabindex="0"/);

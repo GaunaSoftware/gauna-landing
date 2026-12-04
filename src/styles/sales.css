@@ -144,3 +144,17 @@
 .storefront .text-link{color:var(--forest);font-weight:600;text-decoration:underline}
 @media (max-width:1100px){.storefront .extras-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){.storefront .extras-grid,.storefront .demo-section,.storefront .field-grid{grid-template-columns:1fr}.storefront .demo-section{gap:28px;border-radius:24px;margin-left:12px;margin-right:12px}.storefront .choice-grid{grid-template-columns:repeat(2,1fr)}.storefront .choice-grid.three{grid-template-columns:1fr}.storefront .home-demo-form{padding:20px}}
+
+/* Comparativa de tarifas (/transgest/precios/#comparativa) */
+.compare-table thead th{background:var(--forest,#0b4b3c);color:#fff}
+.compare-table thead th a{color:inherit}
+.compare-table thead th.compare-highlight{background:#08392d}
+.compare-table .compare-corner,.compare-table .compare-label{position:sticky;left:0;z-index:1;min-width:200px;max-width:240px}
+.compare-table .compare-corner{background:var(--forest,#0b4b3c)}
+.compare-table .compare-label{background:#fff;font-weight:500}
+.compare-table tbody tr:nth-child(even) td,.compare-table tbody tr:nth-child(even) .compare-label{background:#f7faf9}
+.compare-table tbody tr:first-child td{font-weight:600;color:var(--forest,#0b4b3c)}
+.compare-table td.compare-highlight-cell{background:#eef6f3}
+.compare-table tbody tr:nth-child(even) td.compare-highlight-cell{background:#e6f1ed}
+.compare-table td.compare-yes{color:#0f766e;font-weight:700}
+.compare-table td.compare-no{color:#b5bfbc}

@@ -69,8 +69,22 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(intel.growthBlocks, 0, '250 GB cover two years of 110 trucks');
 
  // Implantación según la flota y que se pueda ajustar o quitar.
- assert.equal(quote(catalog, {plan: 'go', vehicles: 20}).oneOffTotal, 65000);
- assert.equal(quote(catalog, {plan: 'go', vehicles: 21}).oneOffTotal, 150000);
+ // 04/12/2026: implantación por plan (Go 750 €, Pro y Pro Intelligence 1.500 €); la formación presencial, 500 € por jornada, aparte.
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 5}).oneOffTotal, 75000);
+ assert.equal(quote(catalog, {plan: 'go', vehicles: 110}).oneOffTotal, 75000);
+ assert.equal(quote(catalog, {plan: 'pro', vehicles: 5}).oneOffTotal, 150000);
+ assert.equal(quote(catalog, {plan: 'go', trainingDays: 1}).oneOffTotal, 75000 + 50000);
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 1}).oneOffTotal, 150000 + 50000);
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 1}).oneOff[1].concept, 'Formación presencial en vuestras instalaciones (1 jornada)');
+ // 500 € cubren hasta 3 jornadas; desde la cuarta, 120 € por jornada.
+ for (const days of [1, 2, 3]) assert.equal(quote(catalog, {plan: 'pro', trainingDays: days}).oneOffTotal, 150000 + 50000, `${days} jornadas`);
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 4}).oneOffTotal, 150000 + 50000 + 12000);
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 5}).oneOffTotal, 150000 + 50000 + 24000);
+ // La app del chófer no se cobra y los chóferes no cuentan como usuarios.
+ assert.ok(catalog.plans.every((p) => !p.pack));
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 0}).oneOffTotal, 150000);
+ assert.equal(catalog.defaultTrainingDays, 1, 'La propuesta lleva una jornada presencial por defecto');
+ assert.equal(quote(catalog, {plan: 'autonomo', trainingDays: 1}).oneOffTotal, 0, 'Autónomo: sin implantación ni formación');
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setupAmount: '900'}).oneOffTotal, 90000);
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setup: false}).oneOffTotal, 0);
 
@@ -95,13 +109,24 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  // Descuento comercial sobre las cuotas y conceptos propios.
  const discounted = quote(catalog, {plan: 'pro', vehicles: 10, discount: '10', customLines: [{concept: 'Migración', amount: '300', recurring: false}, {concept: 'Soporte', amount: '20', recurring: true}, {concept: '', amount: '99'}]});
  assert.equal(discounted.subscription.monthly, Math.round(17900 * 0.9));
- assert.equal(discounted.oneOffTotal, 65000 + 30000);
+ assert.equal(discounted.oneOffTotal, 150000 + 30000);
  assert.equal(discounted.customMonthly, 2000);
 
  assert.equal(parseEuros('1500.5'), 150050);
  assert.equal(parseEuros('1.500,50 €'), 150050);
  assert.equal(parseEuros('-3'), 0);
  assert.equal(euros(172380), '1.723,80\u00a0€');
+});
+
+test('tarificador: no deja emitir una propuesta que no cumple los límites del plan', async () => {
+ const {quoteProblems} = await import('../src/lib/tarificador.mjs');
+ assert.deepEqual(quoteProblems(catalog, {plan: 'autonomo', vehicles: 5, officeUsers: 3}), []);
+ assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 6})[0], /hasta 5 vehículos/);
+ assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 2, officeUsers: 4})[0], /hasta 3 usuarios/);
+ assert.deepEqual(quoteProblems(catalog, {plan: 'go', vehicles: 500, officeUsers: 40}), [], 'Go: vehículos ilimitados y usuarios extra de pago');
+ const client = read('src/lib/tarificador-client.mjs');
+ assert.match(client, /\$\('print'\)\.disabled = problems\.length > 0/);
+ assert.match(read('src/pages/tarificador/hubspot.ts'), /quoteProblems\(catalog, input\)/);
 });
 
 test('tarificador 04/12/2026: el plan completo hace de tope', () => {

@@ -31,10 +31,15 @@ export function modulesFor(catalog, plan) {
   .map((m) => ({...m, monthly: plan.id === 'autonomo' ? m.autonomoMonthly : m.monthly}));
 }
 
-/** Implantación de tarifa según el tamaño de la flota. */
-export function setupFor(catalog, plan, vehicles) {
+/** Implantación de tarifa según el plan. */
+export function setupFor(catalog, plan) {
  if (!plan.setup) return 0;
- return vehicles > catalog.setup.smallFleetMax ? catalog.setup.large : catalog.setup.small;
+ return catalog.setup[plan.id] ?? 0;
+}
+
+/** Texto de lo que incluye la implantación del plan. */
+export function setupConcept() {
+ return 'Implantación: configuración, alta de datos desde plantilla y formación online';
 }
 
 /** Almacenamiento orientativo: GB acumulados y bloques extra necesarios al final de cada año. */
@@ -53,6 +58,20 @@ export function storageEstimate(catalog, plan, vehicles) {
  *   storageBlocks, setup:boolean, setupAmount?:string, trainingDays, integration:boolean,
  *   discount (% comercial sobre las cuotas), customLines:[{concept, amount, recurring:boolean}]}
  */
+/**
+ * Lo que impide emitir la propuesta: límites del plan que no se cumplen (por ejemplo, Autónomo con más vehículos
+ * o usuarios de los que admite). Con algún problema no se puede sacar el PDF ni guardar en HubSpot.
+ */
+export function quoteProblems(catalog, input = {}) {
+ const plan = catalog.plans.find((item) => item.id === input.plan) || catalog.plans[0];
+ const problems = [];
+ const vehicles = int(input.vehicles, 0, 5000);
+ if (plan.vehicles && vehicles > plan.vehicles) problems.push(`${plan.name} admite hasta ${plan.vehicles} vehículos y la propuesta tiene ${vehicles}. Elige Go o un plan superior.`);
+ const users = int(input.officeUsers, 0, 5000);
+ if (plan.includedUsers && !plan.extraUsers && users > plan.includedUsers) problems.push(`${plan.name} admite hasta ${plan.includedUsers} usuarios de oficina y la propuesta tiene ${users}. Elige Go o un plan superior.`);
+ return problems;
+}
+
 export function quote(catalog, input = {}) {
  const plan = catalog.plans.find((item) => item.id === input.plan) || catalog.plans[0];
  const billing = input.billing === 'annual' ? 'annual' : 'monthly';
@@ -95,11 +114,17 @@ export function quote(catalog, input = {}) {
  const recurring = [];
  const oneOff = [];
  if (plan.setup && input.setup !== false) {
-  const amount = input.setupAmount === undefined || input.setupAmount === '' ? setupFor(catalog, plan, vehicles) : cents(input.setupAmount);
-  oneOff.push({concept: `Implantación: configuración, alta de datos desde plantilla y formación online`, amount});
+  const amount = input.setupAmount === undefined || input.setupAmount === '' ? setupFor(catalog, plan) : cents(input.setupAmount);
+  oneOff.push({concept: setupConcept(), amount});
  }
- const days = int(input.trainingDays, 0, 30);
- if (days) oneOff.push({concept: `${catalog.training.label} × ${days}`, amount: days * catalog.training.amount});
+ // Autónomo no tiene implantación ni formación presencial (se da de alta en la web).
+ const days = plan.setup ? int(input.trainingDays, 0, 30) : 0;
+ if (days) {
+  const t = catalog.training;
+  const extra = Math.max(0, days - t.includedDays);
+  oneOff.push({concept: `Formación presencial en vuestras instalaciones (${days === 1 ? '1 jornada' : Math.min(days, t.includedDays) + ' jornadas'})`, amount: t.amount});
+  if (extra) oneOff.push({concept: `Jornadas de formación presencial adicionales (${extra})`, amount: extra * t.extraDay});
+ }
  if (input.integration === true) oneOff.push({concept: catalog.integration.label, amount: catalog.integration.amount});
  for (const line of Array.isArray(input.customLines) ? input.customLines.slice(0, 10) : []) {
   const concept = String(line?.concept ?? '').trim().slice(0, 120);
