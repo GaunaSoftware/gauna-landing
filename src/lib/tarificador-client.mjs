@@ -206,7 +206,7 @@ export function installTarificador(document, window) {
    plan.decaIncluded && !q.modules.some((m) => m.id === 'deca') ? `Incluye ${plan.decaIncluded} DeCA al mes. Si se superan, se puede seguir emitiendo y se propone el DeCA ilimitado (${money(catalog.modules.find((m) => m.id === 'deca').monthly)}/mes).` : '',
    'Precios sin IVA salvo donde se indica. IVA aplicable: ' + catalog.vatRate + ' %.',
    annual ? `Pago anual: un único pago al inicio de cada periodo, con un ${catalog.annualDiscount} % de descuento sobre las cuotas.` : `Pago mensual. Con pago anual, las cuotas tienen un ${catalog.annualDiscount} % de descuento.`,
-   plan.setup ? `La implantación incluye configuración, alta de clientes, vehículos, chóferes y tarifas desde plantilla y formación online. La formación presencial se factura por jornada. La migración de históricos de otro programa se presupuesta aparte.` : 'Sin implantación ni permanencia: alta online.',
+   plan.setup ? `La implantación incluye configuración, alta de clientes, vehículos, chóferes y tarifas desde plantilla y formación online. Cada jornada de formación presencial es de hasta 8 horas, con el desplazamiento incluido en la península. La migración de históricos de otro programa se presupuesta aparte.` : 'Sin implantación ni permanencia: alta online.',
    plan.setup ? 'Si se bonifica la implantación, la contratación tiene una permanencia de 12 meses.' : '',
    q.modules.some((m) => m.id === 'ia_ilimitada') ? 'La IA sin límite cubre el uso normal de la empresa según las condiciones de uso razonable de TransGest.' : '',
    plan.full && !q.full ? `Con todos los módulos del plan, la cuota nunca pasa de ${money(plan.full)}/mes (plan completo).` : '',

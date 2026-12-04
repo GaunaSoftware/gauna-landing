@@ -75,6 +75,7 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(quote(catalog, {plan: 'pro', vehicles: 5}).oneOffTotal, 150000);
  assert.equal(quote(catalog, {plan: 'go', trainingDays: 1}).oneOffTotal, 75000 + 50000);
  assert.equal(quote(catalog, {plan: 'pro', trainingDays: 1}).oneOffTotal, 150000 + 50000);
+ assert.equal(quote(catalog, {plan: 'pro', trainingDays: 1}).oneOff[1].concept, 'Formación presencial en vuestras instalaciones (1 jornada)');
  assert.equal(catalog.defaultTrainingDays, 1, 'La propuesta lleva una jornada presencial por defecto');
  assert.equal(quote(catalog, {plan: 'autonomo', trainingDays: 1}).oneOffTotal, 0, 'Autónomo: sin implantación ni formación');
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setupAmount: '900'}).oneOffTotal, 90000);
