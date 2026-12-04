@@ -88,23 +88,69 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
   .conditions li{margin:4px 0}
   .notes{white-space:pre-wrap;font-size:14px;margin-top:8px}
   .internal{display:inline-block;font-size:11px;background:#fdf1e3;color:#8a5a1e;border-radius:999px;padding:3px 9px;margin-top:10px}
+
+  /* PDF de la oferta: diapositivas 960×540 con el estilo de las presentaciones (solo al imprimir). */
+  #deck{display:none}
+  .d-s{width:960px;height:540px;position:relative;overflow:hidden;padding:44px 60px 60px;background:#fff;color:#1c2422;font-size:11px;line-height:1.5;break-after:page;page-break-after:always}
+  .d-s:last-child{break-after:auto;page-break-after:auto}
+  .d-logo{position:absolute;top:34px;right:60px;height:30px;width:auto}
+  .d-eyebrow{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#0f766e}
+  .d-s h2{font-size:26px;font-weight:600;color:#0b4b3c;letter-spacing:-.01em;margin:6px 0 14px;max-width:680px;line-height:1.2;text-transform:none}
+  .d-lead{font-size:12px;color:#5f6b68;margin:0 0 18px;max-width:760px}
+  .d-foot{position:absolute;left:60px;right:60px;bottom:24px;border-top:.8px solid #dfe5e3;padding-top:8px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#5f6b68}
+  .d-foot b{color:#0b4b3c;font-size:9.5px;letter-spacing:.05em}
+  .d-grid{display:grid;gap:12px}.d-g3{grid-template-columns:repeat(3,1fr)}
+  .d-card{background:#f6f8f7;border:.8px solid #dfe5e3;border-top:3px solid #0f766e;border-radius:8px;padding:13px 14px}
+  .d-card.dark{background:#0b4b3c;border-color:#0b4b3c;color:#fff}
+  .d-lbl{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#0f766e;margin-bottom:5px}
+  .d-card.dark .d-lbl{color:#9fd3c3}
+  .d-price{font-size:28px;font-weight:700;color:#0b4b3c;letter-spacing:-.02em;line-height:1.15}
+  .d-card.dark .d-price{color:#fff}
+  .d-card p{font-size:10.5px;color:#5f6b68;margin:4px 0 0}.d-card.dark p{color:#d6e8e2}
+  .d-callout{display:flex;align-items:center;gap:14px;background:#e8f1ee;border-radius:8px;padding:11px 16px;font-size:11px;color:#0b4b3c;font-weight:500;margin-top:14px}
+  .d-callout .k{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#0f766e;padding-right:14px;border-right:1px solid #b9d5cc;white-space:nowrap}
+  .d-callout.d-dark{background:#0b4b3c;color:#fff}.d-callout.d-dark .k{color:#9fd3c3;border-right-color:rgba(255,255,255,.25)}
+  .d-callout.d-amb{background:#fbf4e6;color:#5b4210}.d-callout.d-amb .k{color:#c8891f;border-right-color:#e8cf9f}
+  .d-callout.d-soft2{background:#f6f8f7}
+  .d-table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0}
+  .d-table th{background:#0b4b3c;color:#fff;font-weight:600;text-align:left;padding:6px 9px;font-size:9.5px;letter-spacing:0;text-transform:none;border:0}
+  .d-table td{padding:5px 9px;border-bottom:.8px solid #dfe5e3}
+  .d-table .r{text-align:right;white-space:nowrap}
+  .d-table tr.sum td{color:#5f6b68}
+  .d-totals{margin-top:12px;width:56%;margin-left:auto}
+  .d-totals.d-alone{width:100%;margin-top:0}
+  .d-table tr.tot td{background:#e8f1ee;font-weight:700;color:#0b4b3c}
+  .d-ul{list-style:none;columns:2;column-gap:28px;padding:0;margin:0}
+  .d-ul li{font-size:10.5px;padding:5px 0 5px 16px;position:relative;border-bottom:.8px solid #dfe5e3;break-inside:avoid}
+  .d-ul li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:#0f766e}
+  .d-cover{background:#0b4b3c;color:#fff;padding:56px 64px}
+  .d-cover .d-c1{position:absolute;width:460px;height:460px;border-radius:50%;background:#105d4b;opacity:.65;right:-140px;top:-170px}
+  .d-cover .d-c2{position:absolute;width:360px;height:360px;border-radius:50%;background:#105d4b;opacity:.45;right:120px;bottom:-250px}
+  .d-cover>*{position:relative}
+  .d-wm{height:50px;width:auto}
+  .d-cover .d-eyebrow{color:#9fd3c3;margin-top:46px}
+  .d-cover h1{font-size:44px;font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:10px 0 0}
+  .d-sub{font-size:16px;color:#d6e8e2;margin:12px 0 0}
+  .d-bar{width:56px;height:3px;background:#c8891f;margin-top:20px}
+  .d-pills{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .d-pills span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:10.5px}
+  .d-cover .d-meta{position:absolute;left:64px;right:64px;bottom:38px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;display:flex;gap:46px;align-items:flex-end}
+  .d-meta div{font-size:11.5px}.d-meta small{display:block;font-size:8px;font-weight:700;letter-spacing:.2em;color:#9fd3c3;margin-bottom:3px}
+  .d-gauna{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500}
+  .d-gauna span{width:30px;height:30px;border-radius:6px;background:#fff;color:#0b4b3c;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px}
   [hidden]{display:none!important}
   #copied{font-size:12px;color:var(--forest)}
   @media screen and (max-width:900px){main{grid-template-columns:1fr;padding:14px}form{position:static}.sheet{padding:26px 20px}.kpis{grid-template-columns:1fr}}
   @media print{
-   @page{size:A4;margin:10mm 12mm}
-   body{background:#fff}
-   header.bar,form,.no-print{display:none!important}
-   main{display:block;padding:0;max-width:none}
-   .sheet{border:0;padding:0;min-height:0}
-   .kpi.main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-   .kpi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-   td{padding:6px 0;font-size:13px}th{padding:6px 0}h3{margin-top:16px}.sheet h2{margin-top:16px}.kpis{margin:16px 0}.conditions{margin-top:16px;break-inside:avoid}.kpi{padding:10px 14px}.kpi strong{font-size:20px}.sheet-head{padding-bottom:12px}.sheet .summary{margin-top:8px;font-size:13px}td,th{line-height:1.35}
+   @page{size:960px 540px;margin:0}
+   html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   header.bar,main{display:none!important}
+   #deck{display:block}
   }
  </style>
 </head>
 <body>
- <header class="bar"><img src="/media/transgest/transgest-logo-v4.png" width="2172" height="300" alt="TransGest" style="aspect-ratio:2172/300;object-fit:cover;object-position:center 48.8%" /><span>Tarificador · uso interno, no compartir el enlace</span></header>
+ <header class="bar"><img src="/media/transgest/transgest-logo-v4-tight.png" width="900" height="252" alt="TransGest" /><span>Tarificador · uso interno, no compartir el enlace</span></header>
  <main>
   <form id="quote-form" autocomplete="off" novalidate>
    <h1>Nueva propuesta</h1>
@@ -150,11 +196,11 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    </fieldset>
    <label><span class="l">Notas para el cliente</span><textarea name="notes" maxlength="800"></textarea></label>
    <label class="check"><input type="checkbox" name="showInternal" /> Mostrar precio de tarifa y descuento en la propuesta</label>
-   <div class="buttons"><button type="button" id="print">Imprimir / guardar PDF</button><button type="button" class="secondary" id="copy">Copiar resumen</button><span id="copied" role="status"></span></div>
+   <div class="buttons"><button type="button" id="print">Descargar PDF de la oferta</button><button type="button" class="secondary" id="copy">Copiar resumen</button><span id="copied" role="status"></span></div>
   </form>
 
   <article class="sheet" id="sheet" aria-live="polite">
-   <div class="sheet-head"><img class="tg" src="/media/transgest/transgest-logo-v4.png" width="2172" height="300" alt="TransGest" style="aspect-ratio:2172/300;object-fit:cover;object-position:center 48.8%" /><div class="meta"><b>Propuesta económica</b><br />Gauna Software<br />Fecha: {today}<br />Validez: {catalog.validityDays} días</div></div>
+   <div class="sheet-head"><img class="tg" src="/media/transgest/transgest-logo-v4-tight.png" width="900" height="252" alt="TransGest" /><div class="meta"><b>Propuesta económica</b><br />Gauna Software<br />Fecha: {today}<br />Validez: {catalog.validityDays} días</div></div>
    <h2 id="out-plan"></h2>
    <p class="client" id="out-client"></p>
    <p class="summary" id="out-summary"></p>
@@ -169,6 +215,7 @@ const today = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 
    <ul class="conditions" id="out-conditions"></ul>
   </article>
  </main>
+ <div id="deck" data-today={today} data-validity={String(catalog.validityDays)} aria-hidden="true"></div>
  <script type="application/json" id="tarificador-catalog" set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')}></script>
  <script>
   import {installTarificador} from '../../lib/tarificador-client.mjs';

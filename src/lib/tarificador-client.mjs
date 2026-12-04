@@ -4,6 +4,65 @@ import {quote, euros as money, modulesFor, setupFor} from './tarificador.mjs';
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const gb = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} GB`;
 
+
+// PDF de la oferta con el estilo de las presentaciones de la casa (diapositivas de 960×540).
+const chunk = (list, size) => { const out = []; for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size)); return out.length ? out : [[]]; };
+function renderDeck(document, {q, input, plan, rows, totals, conditions, catalog}) {
+ const deck = document.getElementById('deck');
+ const meta = deck.dataset;
+ const annual = q.billing === 'annual';
+ const name = plan.name + (q.full ? ' completo' : '');
+ const foot = (n) => `<div class="d-foot"><span>TransGest × ${esc(input.client || 'Propuesta')} · ${esc(meta.today)}</span><b>${String(n).padStart(2, '0')}</b></div>`;
+ const logo = '<img class="d-logo" src="/media/transgest/transgest-logo-v4-tight.png" alt="TransGest" />';
+ const included = [
+  plan.vehicles ? `Hasta ${plan.vehicles} vehículos` : 'Vehículos y chóferes ilimitados',
+  plan.includedUsers ? `${plan.includedUsers} usuarios de oficina${q.users ? ` + ${q.users} extra` : ''}` : 'Usuarios de oficina ilimitados',
+  'App del chófer y eCMR',
+  q.modules.some((m) => m.id === 'deca') ? 'DeCA ilimitado' : `${plan.decaIncluded} DeCA al mes`,
+  `${plan.storageIncludedGb + q.storageBlocks * catalog.extras.storage.gb} GB de documentos`,
+ ];
+ const pages = [];
+ pages.push(`<section class="d-s d-cover"><div class="d-c1"></div><div class="d-c2"></div>
+  <img class="d-wm" src="/media/transgest/transgest-logo-v4-white.png" alt="TransGest" />
+  <div class="d-eyebrow">Propuesta económica</div>
+  <h1>${esc(name)}</h1>
+  <p class="d-sub">${esc(input.client ? 'Para ' + input.client : 'Propuesta para tu empresa')}</p>
+  <div class="d-bar"></div>
+  <div class="d-pills">${included.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+  <div class="d-meta"><div><small>FECHA</small>${esc(meta.today)}</div><div><small>VALIDEZ</small>${esc(meta.validity)} días</div><div><small>EMITIDA POR</small>Gauna Software</div><div class="d-gauna"><span>G</span>Gauna</div></div>
+ </section>`);
+ const kpi = (cls, label, value, note) => `<div class="d-card ${cls}"><div class="d-lbl">${esc(label)}</div><div class="d-price">${esc(value)}</div><p>${esc(note)}</p></div>`;
+ pages.push(`<section class="d-s">${logo}<div class="d-eyebrow">01 · Tu propuesta</div><h2>${esc(name)}</h2>
+  <p class="d-lead">${esc(plan.summary)}${q.full ? ' Incluye todos los módulos del plan.' : ''}</p>
+  <div class="d-grid d-g3">
+   ${kpi('dark', annual ? 'Cuota anual' : 'Cuota mensual', money(annual ? q.subscription.annual : q.subscription.monthly + q.customMonthly), annual ? 'Equivale a ' + money(q.subscription.monthlyEquivalent) + ' al mes + IVA' : '+ IVA')}
+   ${kpi('', 'Total primer año', money(q.firstYear.net), money(q.firstYear.total) + ' con IVA')}
+   ${kpi('', 'Renovación anual', money(q.renewal.net), money(q.renewal.total) + ' con IVA')}
+  </div>
+  <div class="d-callout"><span class="k">Incluido</span>${included.map(esc).join(' · ')}</div>
+  ${q.modules.length && !q.full ? `<div class="d-callout d-soft2"><span class="k">Módulos</span>${q.modules.map((m) => esc(m.label)).join(' · ')}</div>` : ''}
+  ${foot(2)}</section>`);
+ const table = (list) => list.map(([c, v, cls]) => `<tr class="${cls || ''}"><td>${esc(c)}</td><td class="r">${esc(v)}</td></tr>`).join('');
+ const lines = rows.map(([c, v]) => [c, v]);
+ const sums = totals.map(([c, v]) => [c, v, c === 'Primer pago con IVA' ? 'tot' : 'sum']);
+ const parts = chunk(lines, 12);
+ // Los totales van con la última parte si caben; si no, en una página propia.
+ const last = parts[parts.length - 1];
+ const totalsApart = last.length + sums.length > 15;
+ const desglose = (part, i, count, withTotals) => `<section class="d-s">${logo}<div class="d-eyebrow">02 · Desglose${count > 1 ? ` (${i + 1}/${count})` : ''}</div><h2>${!part.length ? 'Totales' : i ? 'Desglose (continuación)' : 'Qué incluye y cuánto cuesta'}</h2>
+   ${part.length ? `<table class="d-table"><thead><tr><th>Concepto</th><th class="r">Importe sin IVA</th></tr></thead><tbody>${table(part)}</tbody></table>` : ''}
+   ${withTotals ? `<table class="d-table d-totals${part.length ? '' : ' d-alone'}"><tbody>${table(sums)}</tbody></table>` : ''}${foot(pages.length + 1)}</section>`;
+ const count = parts.length + (totalsApart ? 1 : 0);
+ parts.forEach((part, i) => pages.push(desglose(part, i, count, !totalsApart && i === parts.length - 1)));
+ if (totalsApart) pages.push(desglose([], parts.length, count, true));
+ pages.push(`<section class="d-s">${logo}<div class="d-eyebrow">03 · Condiciones</div><h2>Condiciones de la propuesta</h2>
+  <ul class="d-ul">${conditions.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+  ${input.notes ? `<div class="d-callout d-amb"><span class="k">Notas</span>${esc(input.notes)}</div>` : ''}
+  <div class="d-callout d-dark"><span class="k">Contacto</span>hola@gauna.es · 624 067 213 · gauna.es</div>
+  ${foot(pages.length + 1)}</section>`);
+ deck.innerHTML = pages.join('');
+}
+
 export function installTarificador(document, window) {
  const catalog = JSON.parse(document.getElementById('tarificador-catalog').textContent);
  const form = document.getElementById('quote-form');
@@ -153,6 +212,7 @@ export function installTarificador(document, window) {
    'Propuesta válida durante ' + catalog.validityDays + ' días desde su fecha.',
   ].filter(Boolean);
   $('out-conditions').innerHTML = conditions.map((c) => `<li>${esc(c)}</li>`).join('');
+  renderDeck(document, {q, input, plan, rows, totals, conditions, catalog});
   return {q, input, plan, rows, totals};
  };
 
