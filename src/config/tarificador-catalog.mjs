@@ -43,7 +43,7 @@ export const tarificadorCatalog = {
  plans: [
   {id: 'autonomo', name: 'TransGest Autónomo', base: 4900, annualFixed: 49900, vehicles: 3, includedUsers: 3, extraUsers: false,
    storageIncludedGb: 5, decaIncluded: 60, pack: null, setup: false,
-   summary: 'Hasta 3 vehículos y 3 usuarios. Pedidos, viajes, app del chófer y eCMR, DeCA (hasta 60 al mes), facturación con VeriFactu sin límite de facturas y portal de cliente.'},
+   summary: 'Hasta 3 vehículos y 3 usuarios. Pedidos, viajes, app del chófer y eCMR, DeCA (hasta 60 al mes), facturación con VeriFactu sin límite de facturas, portal de cliente y ADR. IA básica opcional (19 € al mes).'},
   {id: 'go', name: 'TransGest Go', base: 9900, includedUsers: 5, extraUsers: true, storageIncludedGb: 25, decaIncluded: 100, pack: null, full: 22900, setup: true,
    summary: 'Vehículos y chóferes ilimitados y 5 usuarios de oficina. App del chófer y eCMR incluidos, y 100 DeCA al mes. Pedidos, tráfico y planificador, portal de cliente, ADR y EDI, facturación con VeriFactu, hojas de ruta, gastos por camión y KPIs básicos.'},
   {id: 'pro', name: 'TransGest Pro', base: 17900, includedUsers: 15, extraUsers: true, storageIncludedGb: 100, decaIncluded: 150, pack: null, full: 39900, setup: true,
