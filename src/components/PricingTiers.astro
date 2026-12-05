@@ -54,7 +54,7 @@ const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
         {tier.fixed ? <span class="tier-from" aria-hidden="true">&nbsp;</span> : <span class="tier-from">Desde</span>}
         <strong>{moneyFrom(tier.from)}</strong><span class="tier-period">/mes + IVA</span>
       </p>
-      <p class="tier-price-note">{tier.fixed ? `O ${moneyFrom(tier.annual)} al año + IVA.` : 'Añade solo los módulos que uses.'}</p>
+      <p class="tier-price-note">{tier.fixed ? 'Precio cerrado, sin módulos que añadir.' : 'Añade solo los módulos que uses.'}</p>
       <ul>
         {tier.features.map((feature) => <li>{feature}</li>)}
       </ul>

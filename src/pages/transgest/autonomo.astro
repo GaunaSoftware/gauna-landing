@@ -31,7 +31,7 @@ const limits = [
 const faqs = [
   {
     question: '¿Cuánto cuesta TransGest Autónomo?',
-    answer: `${monthly} al mes + IVA, o ${annual} al año + IVA (un ${annualSaving} % menos). Sin coste de puesta en marcha y sin permanencia: puedes darte de baja cuando quieras.`,
+    answer: `${monthly} al mes + IVA. Sin coste de puesta en marcha y sin permanencia: puedes darte de baja cuando quieras.`,
   },
   {
     question: '¿Cómo lo contrato?',
@@ -114,7 +114,6 @@ const schema = [
         <h2 class="text-2xl font-semibold text-slate-900">TransGest Autónomo</h2>
         <div class="tariff-details">
           <p class="tariff-monthly">{monthly} <span>/mes + IVA</span></p>
-          <p>o {annual} /año + IVA · un {annualSaving} % menos</p>
           <p>Total con IVA: {money(vatBreakdown(plan.monthly).total)} /mes</p>
         </div>
         <ul class="mt-6 space-y-3 text-sm text-slate-600">
