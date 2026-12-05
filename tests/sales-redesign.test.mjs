@@ -89,10 +89,12 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setup: false}).oneOffTotal, 0);
 
  // Los módulos solo cuentan en los planes donde existen; los que están «por llegar» no se cobran.
- const go = quote(catalog, {plan: 'go', vehicles: 8, modules: ['portal', 'taller', 'ia_basica', 'rutas', 'ia_ilimitada', 'tacografo']});
- assert.deepEqual(go.modules.map((m) => m.id), ['ia_basica', 'portal', 'tacografo']);
- assert.equal(go.subscription.monthly, 9900 + 2900 + 2900 + 4900);
- assert.equal(quote(catalog, {plan: 'pro', modules: ['portal']}).modules.length, 0, 'Portal is already in Pro');
+ const go = quote(catalog, {plan: 'go', vehicles: 8, modules: ['grupajes', 'taller', 'ia_basica', 'rutas', 'ia_ilimitada', 'tacografo']});
+ assert.deepEqual(go.modules.map((m) => m.id), ['tacografo', 'ia_basica', 'grupajes']);
+ assert.equal(go.subscription.monthly, 9900 + 4900 + 2900 + 2900);
+ // 05/12/2026: portal de cliente en la base; ADR y EDI incluidos: ya no son módulos.
+ assert.ok(!catalog.modules.some((m) => ['portal', 'adr', 'edi'].includes(m.id)));
+ assert.equal(quote(catalog, {plan: 'pro', modules: ['grupajes']}).modules.length, 0, 'Grupajes avanzados already in Pro');
  assert.equal(quote(catalog, {plan: 'intelligence', modules: ['ia_basica', 'ia_ilimitada']}).modules.map((m) => m.id).join(), 'ia_ilimitada');
 
  // La app del chófer va incluida: sin módulos, solo la cuota base.
@@ -120,8 +122,8 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
 
 test('tarificador: no deja emitir una propuesta que no cumple los límites del plan', async () => {
  const {quoteProblems} = await import('../src/lib/tarificador.mjs');
- assert.deepEqual(quoteProblems(catalog, {plan: 'autonomo', vehicles: 5, officeUsers: 3}), []);
- assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 6})[0], /hasta 5 vehículos/);
+ assert.deepEqual(quoteProblems(catalog, {plan: 'autonomo', vehicles: 3, officeUsers: 3}), []);
+ assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 4})[0], /hasta 3 vehículos/);
  assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 2, officeUsers: 4})[0], /hasta 3 usuarios/);
  assert.deepEqual(quoteProblems(catalog, {plan: 'go', vehicles: 500, officeUsers: 40}), [], 'Go: vehículos ilimitados y usuarios extra de pago');
  const client = read('src/lib/tarificador-client.mjs');
@@ -130,7 +132,7 @@ test('tarificador: no deja emitir una propuesta que no cumple los límites del p
 });
 
 test('tarificador 04/12/2026: el plan completo hace de tope', () => {
- assert.deepEqual(catalog.plans.map((p) => p.decaIncluded), [30, 150, 180, 200]);
+ assert.deepEqual(catalog.plans.map((p) => p.decaIncluded), [60, 100, 150, 200]);
  assert.deepEqual(catalog.plans.map((p) => p.full ?? null), [null, 22900, 39900, 49900]);
  const all = (id) => catalog.modules.filter((m) => m.plans.includes(id) && !m.soon).map((m) => m.id);
  for (const id of ['go', 'pro', 'intelligence']) {
@@ -149,7 +151,7 @@ test('tarificador 04/12/2026: el plan completo hace de tope', () => {
 });
 
 test('tarificador 04/12/2026: usuarios, almacenamiento y estimación de crecimiento', () => {
- assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 10], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
+ assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 5], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
  assert.equal(catalog.extras.storage.monthly, 4900);
  const go = quote(catalog, {plan: 'go', vehicles: 110, extraUsers: 2, storageBlocks: 1, setup: false});
  assert.equal(go.subscription.monthly, 9900 + 2000 + 4900);
