@@ -41,13 +41,13 @@ const modules = [
 // 03/12/2026: funciones que no suelen venir en un programa de transporte (sin nombrar competidores).
 const extras = [
   ['App del chófer incluida', 'Todos tus chóferes con la app, sin pagar por cada uno. En Pro Intelligence, además, usuarios de oficina ilimitados.'],
-  ['Nóminas de los chóferes', 'Borrador de nómina con dietas por viaje, pagas extra, bajas e IRPF, y acceso para tu gestoría.'],
-  ['Contabilidad completa', 'Libros, bancos e impuestos en el mismo programa, sin exportar a otro.'],
-  ['Mercancías peligrosas (ADR)', 'Línea del documento de transporte, regla de los 1.000 puntos y requisitos del vehículo y del conductor.'],
-  ['Taller con app del mecánico', 'Mantenimientos, averías y neumáticos, con una app propia para el taller.'],
-  ['EDI con clientes y cargadores', 'Los pedidos de tus clientes grandes entran solos, sin teclearlos.'],
-  ['WhatsApp desde el pedido', 'Envía el viaje al chófer o el estado al cliente con un toque.'],
-  ['Grupajes y red de cargas', 'Agrupa envíos en un mismo viaje e intercambia cargas con tus colaboradores.'],
+  ['Nóminas de los chóferes', 'Borrador de nómina con dietas por viaje, pagas extra, bajas e IRPF, y acceso para tu gestoría. Módulo de Pro y Pro Intelligence.'],
+  ['Contabilidad completa', 'Libros, bancos e impuestos en el mismo programa, sin exportar a otro. Módulo de Pro y Pro Intelligence.'],
+  ['Mercancías peligrosas (ADR)', 'Línea del documento de transporte, regla de los 1.000 puntos y requisitos del vehículo y del conductor. Incluido en todas las tarifas.'],
+  ['Taller con app del mecánico', 'Mantenimientos, averías y neumáticos, con una app propia para el taller. Módulo de Pro y Pro Intelligence.'],
+  ['EDI con clientes y cargadores', 'Los pedidos de tus clientes grandes entran solos, sin teclearlos. Incluido desde Go.'],
+  ['WhatsApp desde el pedido', 'Envía el viaje al chófer o el estado al cliente con un toque. Módulo desde Go.'],
+  ['Grupajes avanzados', 'Agrupa envíos en un mismo viaje e intercambia cargas con tus colaboradores. Módulo de Go, incluido en Pro y Pro Intelligence.'],
 ];
 
 const flow = [
@@ -74,11 +74,11 @@ const onboarding = [
 const faqs = [
   { question: '¿Qué es TransGest?', answer: 'TransGest es un software de gestión para empresas de transporte (un TMS) creado por Gauna Software. Reúne pedidos, tráfico, app del chófer, documentación (DeCA, eCMR, albaranes), facturación con VeriFactu, portal de cliente y análisis de rentabilidad en un solo programa en la nube.' },
   { question: '¿Cuánto cuesta TransGest?', answer: `Autónomo cuesta ${lowest} al mes + IVA. Go parte de ${moneyFrom(salesTiers[1].from)}, Pro de ${moneyFrom(salesTiers[2].from)} y Pro Intelligence de ${moneyFrom(salesTiers[3].from)}, al mes + IVA. Empiezas por la base y añades solo los módulos que uses; aunque los añadas todos, cada plan tiene un precio tope. Con pago anual, la suscripción tiene un 10 % de descuento.` },
-  { question: '¿Se paga por usuario o por vehículo?', answer: 'Por vehículo, no: en Go, Pro y Pro Intelligence los vehículos y los chóferes son ilimitados. Go incluye 5 usuarios de oficina y Pro 15; cada usuario extra cuesta 10 € al mes. Pro Intelligence tiene usuarios ilimitados. Los chóferes no cuentan como usuarios. Autónomo llega hasta 3 vehículos y 2 usuarios.' },
+  { question: '¿Se paga por usuario o por vehículo?', answer: 'Por vehículo, no: en Go, Pro y Pro Intelligence los vehículos y los chóferes son ilimitados. Go incluye 5 usuarios de oficina y Pro 15; cada usuario extra cuesta 10 € al mes. Pro Intelligence tiene usuarios ilimitados. Los chóferes no cuentan como usuarios. Autónomo llega hasta 3 vehículos y 3 usuarios.' },
   { question: '¿Sirve para autónomos?', answer: `Sí. TransGest Autónomo cuesta ${lowest} al mes + IVA, se contrata en la web sin demo y sin coste de puesta en marcha, y no tiene permanencia.` },
   { question: '¿Incluye app para los chóferes?', answer: 'Sí. Los chóferes reciben los servicios en el móvil, adjuntan documentos y fotos, registran gastos y firman la entrega. La oficina lo ve al momento.' },
   { question: '¿TransGest hace el DeCA y el eCMR?', answer: 'Sí. El DeCA y la carta de porte electrónica (eCMR) se generan a partir de los datos del servicio y quedan guardados en su expediente.' },
-  { question: '¿Cómo es la puesta en marcha?', answer: 'Revisamos tu operativa, configuramos el programa, cargamos tus datos de partida y formamos al equipo. Las condiciones se concretan en la propuesta; en Pro Intelligence completo la integración estándar va incluida.' },
+  { question: '¿Cómo es la puesta en marcha?', answer: 'Revisamos tu operativa, configuramos el programa, cargamos tus datos de partida y formamos al equipo. Las condiciones se concretan en la propuesta; la implantación se paga una sola vez, al empezar.' },
   { question: '¿Se conecta con mi programa de contabilidad o ERP?', answer: 'Sí, mediante integraciones. La integración estándar y las conexiones específicas se presupuestan según el programa que uses.' },
 ];
 
@@ -173,9 +173,9 @@ const seoSchema = [
   </section>
 
   <section class="section extras-section" id="incluido">
-   <div class="section-heading"><p class="eyebrow">Incluido en TransGest</p><h2>Lo que no suele venir <span class="muted-heading">en un programa de transporte.</span></h2></div>
+   <div class="section-heading"><p class="eyebrow">Incluido o como módulo</p><h2>Lo que no suele venir <span class="muted-heading">en un programa de transporte.</span></h2></div>
    <div class="extras-grid">{extras.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
-   <p class="extras-note">Algunas funciones dependen de la tarifa o se añaden como bloque. <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
+   <p class="extras-note">La app del chófer, el portal de cliente y el ADR van en todas las tarifas, y el EDI desde Go; el resto son módulos que añades cuando los necesitas. <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
   </section>
 
   <section class="section flow-section" id="como-funciona">

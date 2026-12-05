@@ -20,19 +20,23 @@ const price = (name) => { const t = tier(name); return t ? (t.fixed ? moneyFrom(
 const rows: [string, (string | boolean)[]][] = [
   ['Cuota mensual', columns.map((c) => price(c.name))],
   ['Vehículos y chóferes', ['hasta 3', 'ilimitados', 'ilimitados', 'ilimitados']],
-  ['Usuarios de oficina', ['2', '5 (+10 € cada extra)', '15 (+10 € cada extra)', 'ilimitados']],
+  ['Usuarios de oficina', ['3', '5 (+10 € cada extra)', '15 (+10 € cada extra)', 'ilimitados']],
   ['Almacenamiento de documentos', ['5 GB', '25 GB', '100 GB', '250 GB']],
   ['App del chófer y eCMR', [true, true, true, true]],
   ['Pedidos, tráfico y facturación con VeriFactu', [true, true, true, true]],
-  ['DeCA incluidos al mes', [false, '150', '180', '200']],
-  ['Portal de cliente', [true, 'módulo', true, true]],
+  ['DeCA incluidos al mes', ['60', '100 (o ilimitados)', '150 (o ilimitados)', '200 (o ilimitados)']],
+  ['Portal de cliente', [true, true, true, true]],
+  ['ADR (mercancías peligrosas)', [true, true, true, true]],
+  ['EDI con clientes', [false, true, true, true]],
   ['Colaboradores, comercial y tarifas', [false, 'módulos', true, true]],
+  ['Grupajes avanzados', [false, 'módulo', true, true]],
   ['KPIs, rentabilidad, incidencias y tesorería', [false, 'básicos', true, true]],
   ['Taller, almacén, contabilidad y nóminas', [false, false, 'módulos', 'módulos']],
   ['Tacógrafo', [false, 'módulo', 'módulo', 'módulo']],
-  ['Inteligencia artificial', [false, 'IA básica: módulo', 'IA básica: módulo', '1.000 operaciones al mes']],
+  ['Avisos por WhatsApp', [false, 'módulo', 'módulo', 'módulo']],
+  ['Inteligencia artificial', ['IA básica opcional', 'IA básica: módulo', 'IA básica: módulo', '1.000 operaciones al mes']],
   ['Pedidos y documentos automatizados', [false, false, false, true]],
-  ['Soporte', ['email', 'email y teléfono', 'prioritario', 'prioritario y revisión trimestral']],
+  ['Soporte', ['asistente de IA y manual', 'email y teléfono', 'prioritario', 'prioritario y revisión trimestral']],
 ];
 ---
 
@@ -71,7 +75,7 @@ const rows: [string, (string | boolean)[]][] = [
         </table>
       </div>
       <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Autónomo → Go</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Cuando necesitas más de 3 vehículos o 2 usuarios, o funciones de empresa como el DeCA, colaboradores o taller. Conservas todos tus datos.</p></div>
+        <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Autónomo → Go</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Cuando necesitas más de 3 vehículos o 3 usuarios, más de 60 DeCA al mes, o funciones de empresa como colaboradores o taller. Conservas todos tus datos.</p></div>
         <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Go → Pro</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">De la coordinación diaria entre tráfico y administración a un enfoque de gestión integral, facturación avanzada y análisis de rentabilidad.</p></div>
         <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Pro → Pro Intelligence</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">La base de Pro con automatización y funciones asistidas por inteligencia artificial. Revisa qué procesos necesitas agilizar y el alcance disponible.</p></div>
       </div>
