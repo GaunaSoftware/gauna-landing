@@ -23,7 +23,8 @@ const includes = [
   'Documentación de vehículos y chóferes',
 ];
 const limits = [
-  'Hasta 3 vehículos y 2 usuarios de oficina.',
+  'Hasta 3 vehículos y 3 usuarios de oficina.',
+  '60 DeCA al mes y 5 GB de documentación.',
   'Sin colaboradores, taller, nóminas, contabilidad completa ni integraciones.',
   'Soporte con el asistente de inteligencia artificial y el manual, a cualquier hora.',
 ];
@@ -31,7 +32,7 @@ const limits = [
 const faqs = [
   {
     question: '¿Cuánto cuesta TransGest Autónomo?',
-    answer: `${monthly} al mes + IVA. Sin coste de puesta en marcha y sin permanencia: puedes darte de baja cuando quieras.`,
+    answer: `${monthly} al mes + IVA, o ${annual} al año + IVA (un ${annualSaving} % menos). Sin coste de puesta en marcha y sin permanencia: puedes darte de baja cuando quieras.`,
   },
   {
     question: '¿Cómo lo contrato?',
@@ -39,7 +40,7 @@ const faqs = [
   },
   {
     question: '¿Qué pasa si crezco?',
-    answer: 'Si necesitas más de 3 vehículos o 2 usuarios, o funciones como colaboradores, taller o nóminas, pasas a TransGest Go o Pro y conservas todos tus datos.',
+    answer: 'Si necesitas más de 3 vehículos o 3 usuarios, más de 60 DeCA al mes, o funciones como colaboradores, taller o nóminas, pasas a TransGest Go o Pro y conservas todos tus datos.',
   },
   {
     question: '¿Cómo funciona el soporte?',
@@ -114,6 +115,7 @@ const schema = [
         <h2 class="text-2xl font-semibold text-slate-900">TransGest Autónomo</h2>
         <div class="tariff-details">
           <p class="tariff-monthly">{monthly} <span>/mes + IVA</span></p>
+          <p>o {annual} /año + IVA · un {annualSaving} % menos</p>
           <p>Total con IVA: {money(vatBreakdown(plan.monthly).total)} /mes</p>
         </div>
         <ul class="mt-6 space-y-3 text-sm text-slate-600">

@@ -15,7 +15,7 @@ test('Plan Autónomo (26/11/2026): 49 €/mes o 499 €/año, alta y pago solo p
 test('Página del plan Autónomo: precio visible, límites, soporte con IA y botón de contratar', () => {
   const page = readFileSync(new URL('../src/pages/transgest/autonomo.astro', import.meta.url), 'utf8');
   assert.match(page, /\/transgest\/contratar\/\?plan=autonomo/);
-  assert.match(page, /Hasta 3 vehículos y 2 usuarios/);
+  assert.match(page, /Hasta 3 vehículos y 3 usuarios/);
   assert.match(page, /inteligencia artificial/);
   const checkout = readFileSync(new URL('../src/pages/transgest/contratar/index.astro', import.meta.url), 'utf8');
   assert.match(checkout, /!onlinePayments&&!onlineFor\(commercePlan\(requested\)\)/);

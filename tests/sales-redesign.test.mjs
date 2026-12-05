@@ -120,8 +120,8 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
 
 test('tarificador: no deja emitir una propuesta que no cumple los límites del plan', async () => {
  const {quoteProblems} = await import('../src/lib/tarificador.mjs');
- assert.deepEqual(quoteProblems(catalog, {plan: 'autonomo', vehicles: 5, officeUsers: 3}), []);
- assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 6})[0], /hasta 5 vehículos/);
+ assert.deepEqual(quoteProblems(catalog, {plan: 'autonomo', vehicles: 3, officeUsers: 3}), []);
+ assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 4})[0], /hasta 3 vehículos/);
  assert.match(quoteProblems(catalog, {plan: 'autonomo', vehicles: 2, officeUsers: 4})[0], /hasta 3 usuarios/);
  assert.deepEqual(quoteProblems(catalog, {plan: 'go', vehicles: 500, officeUsers: 40}), [], 'Go: vehículos ilimitados y usuarios extra de pago');
  const client = read('src/lib/tarificador-client.mjs');
@@ -149,7 +149,7 @@ test('tarificador 04/12/2026: el plan completo hace de tope', () => {
 });
 
 test('tarificador 04/12/2026: usuarios, almacenamiento y estimación de crecimiento', () => {
- assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 10], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
+ assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 5], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
  assert.equal(catalog.extras.storage.monthly, 4900);
  const go = quote(catalog, {plan: 'go', vehicles: 110, extraUsers: 2, storageBlocks: 1, setup: false});
  assert.equal(go.subscription.monthly, 9900 + 2000 + 4900);
