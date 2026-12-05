@@ -43,11 +43,11 @@ const extras = [
   ['App del chófer incluida', 'Todos tus chóferes con la app, sin pagar por cada uno. En Pro Intelligence, además, usuarios de oficina ilimitados.'],
   ['Nóminas de los chóferes', 'Borrador de nómina con dietas por viaje, pagas extra, bajas e IRPF, y acceso para tu gestoría. Módulo de Pro y Pro Intelligence.'],
   ['Contabilidad completa', 'Libros, bancos e impuestos en el mismo programa, sin exportar a otro. Módulo de Pro y Pro Intelligence.'],
-  ['Mercancías peligrosas (ADR)', 'Línea del documento de transporte, regla de los 1.000 puntos y requisitos del vehículo y del conductor. Módulo desde Go.'],
+  ['Mercancías peligrosas (ADR)', 'Línea del documento de transporte, regla de los 1.000 puntos y requisitos del vehículo y del conductor. Incluido desde Go.'],
   ['Taller con app del mecánico', 'Mantenimientos, averías y neumáticos, con una app propia para el taller. Módulo de Pro y Pro Intelligence.'],
-  ['EDI con clientes y cargadores', 'Los pedidos de tus clientes grandes entran solos, sin teclearlos. Módulo de Pro y Pro Intelligence.'],
+  ['EDI con clientes y cargadores', 'Los pedidos de tus clientes grandes entran solos, sin teclearlos. Incluido desde Go.'],
   ['WhatsApp desde el pedido', 'Envía el viaje al chófer o el estado al cliente con un toque. Módulo desde Go.'],
-  ['Grupajes y red de cargas', 'Agrupa envíos en un mismo viaje e intercambia cargas con tus colaboradores. Módulo de Pro y Pro Intelligence.'],
+  ['Grupajes avanzados', 'Agrupa envíos en un mismo viaje e intercambia cargas con tus colaboradores. Módulo de Go, incluido en Pro y Pro Intelligence.'],
 ];
 
 const flow = [
@@ -175,7 +175,7 @@ const seoSchema = [
   <section class="section extras-section" id="incluido">
    <div class="section-heading"><p class="eyebrow">Incluido o como módulo</p><h2>Lo que no suele venir <span class="muted-heading">en un programa de transporte.</span></h2></div>
    <div class="extras-grid">{extras.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
-   <p class="extras-note">La app del chófer va incluida en todas las tarifas; el resto son módulos que añades a tu tarifa cuando los necesitas. <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
+   <p class="extras-note">La app del chófer y el portal de cliente van en todas las tarifas, y ADR y EDI desde Go; el resto son módulos que añades cuando los necesitas. <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
   </section>
 
   <section class="section flow-section" id="como-funciona">

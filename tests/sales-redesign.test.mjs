@@ -89,10 +89,12 @@ test('tarificador 04/12/2026: base con app incluida + módulos, implantación po
  assert.equal(quote(catalog, {plan: 'go', vehicles: 21, setup: false}).oneOffTotal, 0);
 
  // Los módulos solo cuentan en los planes donde existen; los que están «por llegar» no se cobran.
- const go = quote(catalog, {plan: 'go', vehicles: 8, modules: ['portal', 'taller', 'ia_basica', 'rutas', 'ia_ilimitada', 'tacografo']});
- assert.deepEqual(go.modules.map((m) => m.id), ['ia_basica', 'portal', 'tacografo']);
- assert.equal(go.subscription.monthly, 9900 + 2900 + 2900 + 4900);
- assert.equal(quote(catalog, {plan: 'pro', modules: ['portal']}).modules.length, 0, 'Portal is already in Pro');
+ const go = quote(catalog, {plan: 'go', vehicles: 8, modules: ['grupajes', 'taller', 'ia_basica', 'rutas', 'ia_ilimitada', 'tacografo']});
+ assert.deepEqual(go.modules.map((m) => m.id), ['tacografo', 'ia_basica', 'grupajes']);
+ assert.equal(go.subscription.monthly, 9900 + 4900 + 2900 + 2900);
+ // 05/12/2026: portal de cliente en la base; ADR y EDI incluidos: ya no son módulos.
+ assert.ok(!catalog.modules.some((m) => ['portal', 'adr', 'edi'].includes(m.id)));
+ assert.equal(quote(catalog, {plan: 'pro', modules: ['grupajes']}).modules.length, 0, 'Grupajes avanzados already in Pro');
  assert.equal(quote(catalog, {plan: 'intelligence', modules: ['ia_basica', 'ia_ilimitada']}).modules.map((m) => m.id).join(), 'ia_ilimitada');
 
  // La app del chófer va incluida: sin módulos, solo la cuota base.
