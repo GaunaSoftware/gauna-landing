@@ -7,6 +7,13 @@ const gb = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} GB`;
 
 
 // PDF de la oferta con el estilo de las presentaciones de la casa (diapositivas de 960×540).
+// Texto del plan completo: nombra los módulos que incluye para que el cliente vea qué lleva.
+function fullText(catalog, plan) {
+ const mods = modulesFor(catalog, plan).filter((m) => !m.soon);
+ const names = mods.map((m) => m.label.replace(/ \(.*\)$/, '')).map((n) => /[A-Z]/.test(n.split(' ')[0].slice(1)) ? n : n.charAt(0).toLowerCase() + n.slice(1));
+ const list = names.join(', '); // sin «y» final: varias etiquetas ya llevan «y» (nóminas y personal)
+ return ` Incluye todos los módulos del plan: ${list}.` + (mods.some((m) => m.id === 'whatsapp') ? ' El consumo de WhatsApp se factura aparte.' : '');
+}
 const chunk = (list, size) => { const out = []; for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size)); return out.length ? out : [[]]; };
 function renderDeck(document, {q, input, plan, rows, totals, conditions, catalog}) {
  const deck = document.getElementById('deck');
@@ -34,7 +41,7 @@ function renderDeck(document, {q, input, plan, rows, totals, conditions, catalog
  </section>`);
  const kpi = (cls, label, value, note) => `<div class="d-card ${cls}"><div class="d-lbl">${esc(label)}</div><div class="d-price">${esc(value)}</div><p>${esc(note)}</p></div>`;
  pages.push(`<section class="d-s">${logo}<div class="d-eyebrow">01 · Tu propuesta</div><h2>${esc(name)}</h2>
-  <p class="d-lead">${esc(plan.summary)}${q.full ? ' Incluye todos los módulos del plan.' : ''}</p>
+  <p class="d-lead">${esc(plan.summary)}${q.full ? fullText(catalog, plan) : ''}</p>
   <div class="d-grid d-g3">
    ${kpi('dark', annual ? 'Cuota anual' : 'Cuota mensual', money(annual ? q.subscription.annual : q.subscription.monthly + q.customMonthly), annual ? 'Equivale a ' + money(q.subscription.monthlyEquivalent) + ' al mes + IVA' : '+ IVA')}
    ${kpi('', 'Total primer año', money(q.firstYear.net), money(q.firstYear.total) + ' con IVA')}
@@ -160,7 +167,7 @@ export function installTarificador(document, window) {
 
   $('out-client').textContent = input.client ? 'Para ' + input.client : 'Cliente sin indicar';
   $('out-plan').textContent = plan.name + (q.full ? ' completo' : '');
-  $('out-summary').textContent = plan.summary + (q.full ? ' Incluye todos los módulos del plan.' : '');
+  $('out-summary').textContent = plan.summary + (q.full ? fullText(catalog, plan) : '');
   $('out-origin').textContent = q.discount ? 'Descuento comercial ' + q.discount + ' % (no se imprime)' : '';
   $('out-origin').hidden = !q.discount;
 
