@@ -1,0 +1,45 @@
+---
+// 06/12/2026: página para «software de gestión de flotas» de empresas de transporte por carretera.
+// Search Console: «normativa de cumplimiento para gestión de flotas» ≈ 8–11 impr./semana sin página propia.
+// Solo funciones publicadas en la web: vehículos y remolques, jornada y km de la app, gastos por camión (Go),
+// rentabilidad por vehículo, taller (módulo Pro), tacógrafo (módulo), avisos de vencimientos.
+// Confirmado por la dueña (06/12/2026): avisos de caducidad de todos los documentos de la flota y del chófer;
+// integración con los GPS Movildata, 4GFlota y Geotab.
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/software-gestion-flotas/"
+ title="Software de gestión de flotas de camiones | TransGest"
+ description="Gestiona la flota de tu empresa de transporte: vehículos, remolques, chóferes, vencimientos, kilómetros, gastos, taller y rentabilidad por camión. Sin pagar por vehículo."
+ eyebrow="Gestión de flotas"
+ h1="Software de gestión de flotas para empresas de transporte"
+ lead="Cada camión, remolque y chófer en una ficha conectada con los viajes que hace. Sabes qué vence, cuántos kilómetros lleva, cuánto gasta y cuánto deja, sin cruzar hojas de cálculo."
+ points={['Vehículos ilimitados', 'Conectado con Movildata, 4GFlota y Geotab', 'Rentabilidad por vehículo']}
+ screen="informes"
+ sectionsTitle="La flota, unida al trabajo que hace."
+ sections={[
+  { title: 'Vehículos, remolques y chóferes', text: 'Fichas de tractoras, remolques y conductores con su documentación, sobre la misma base que tráfico y administración.' },
+  { title: 'Vencimientos de flota y chóferes', text: 'Todos los documentos de vehículos, remolques y conductores con su fecha de caducidad (ITV, seguros, tarjetas, carnés, certificados) y aviso antes de que venzan.' },
+  { title: 'Localización con tu GPS', text: 'TransGest se conecta con Movildata, 4GFlota y Geotab para ver dónde está cada camión sin salir del programa.' },
+  { title: 'Kilómetros y gastos por camión', text: 'El chófer registra jornada, cuentakilómetros, gasóleo, peajes y dietas en la app, y se suman al viaje y al vehículo. Incluido desde Go.' },
+  { title: 'Taller y mantenimiento', text: 'Mantenimientos, averías y neumáticos, con una app propia para el mecánico. Módulo de Pro y Pro Intelligence.' },
+  { title: 'Rentabilidad por vehículo', text: 'Lo que factura y lo que cuesta cada camión, para decidir qué rutas, clientes o vehículos te compensan.' },
+ ]}
+ planNote="En Go, Pro y Pro Intelligence los vehículos y chóferes son ilimitados: la cuota no sube por tener más camiones. El taller es un módulo de Pro y Pro Intelligence y el tacógrafo un módulo desde Go."
+ faqs={[
+  { question: '¿Se paga por cada vehículo de la flota?', answer: 'No. En Go, Pro y Pro Intelligence los vehículos y los chóferes son ilimitados. Solo TransGest Autónomo tiene un límite de 3 vehículos.' },
+  { question: '¿Incluye el mantenimiento del camión?', answer: 'Sí, con el módulo de taller (Pro y Pro Intelligence): mantenimientos, averías y neumáticos, con una app para el mecánico.' },
+  { question: '¿Lee el tacógrafo?', answer: 'El tacógrafo (descarga y análisis) es un módulo que se añade desde Go. Para planificar el día tienes también nuestra calculadora gratuita de tiempos de conducción y descanso.' },
+  { question: '¿Tiene localización GPS de los camiones?', answer: 'Sí, a través de tu proveedor de GPS. Hoy TransGest se conecta con Movildata, 4GFlota y Geotab. Si usas otro, pregúntanos en la demo.' },
+  { question: '¿Avisa de la caducidad de la ITV, los seguros o el carné del chófer?', answer: 'Sí. Todos los documentos de la flota y de los conductores se guardan con su fecha de caducidad y avisan antes de que venzan.' },
+  { question: '¿Sirve para una flota pequeña?', answer: 'Sí. Si eres autónomo con hasta 3 vehículos, TransGest Autónomo cuesta 49 € al mes + IVA. Para empresas, Go desde 99 € al mes + IVA.' },
+ ]}
+ related={[
+  { href: '/app-conductores-transporte/', label: 'App para conductores' },
+  { href: '/herramientas/coste-por-kilometro-camion/', label: 'Coste por kilómetro de un camión' },
+  { href: '/herramientas/tiempos-de-conduccion-y-descanso/', label: 'Tiempos de conducción y descanso' },
+  { href: '/programa-gestion-transporte-pymes/', label: 'Programa para pymes de transporte' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>

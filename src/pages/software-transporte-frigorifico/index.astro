@@ -1,0 +1,40 @@
+---
+// 06/12/2026: página por tipo de transporte, frigorífico (mercancía a temperatura controlada).
+// Confirmado por la dueña (06/12/2026): temperatura de consigna en el pedido y visible en la app; certificado ATP
+// con caducidad y aviso; la temperatura del equipo se puede leer a través del proveedor de GPS si este lo permite
+// (Movildata, 4GFlota, Geotab).
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/software-transporte-frigorifico/"
+ title="Software para transporte frigorífico | TransGest"
+ description="Programa para transporte frigorífico: temperatura en cada pedido y en la app del chófer, certificado ATP con aviso de caducidad y lectura de temperatura vía GPS."
+ eyebrow="Transporte frigorífico"
+ h1="Software para empresas de transporte frigorífico"
+ lead="En el frío no basta con llegar: hay que poder demostrar cómo se ha hecho el viaje. TransGest guarda en cada servicio las instrucciones, las fotos, las incidencias y los documentos de la carga y de la entrega."
+ points={['Temperatura en cada pedido', 'Certificado ATP con aviso', 'Temperatura vía tu GPS, si lo permite']}
+ screen="app-chofer"
+ sectionsTitle="Cada viaje refrigerado, con su prueba."
+ sections={[
+  { title: 'Temperatura en el pedido', text: 'La temperatura que pide el cliente se apunta en el pedido, junto a horarios y muelle, y el chófer la ve en la app con el viaje.' },
+  { title: 'Temperatura desde tu GPS', text: 'Si tu proveedor de GPS lo permite (Movildata, 4GFlota o Geotab), la temperatura del equipo de frío llega a TransGest. Y el chófer puede adjuntar fotos y tickets en cada parada.' },
+  { title: 'Incidencias al momento', text: 'Si algo falla en ruta, el chófer lo registra en la app y la oficina lo ve en el pedido sin esperar a que llame.' },
+  { title: 'Certificado ATP y documentos', text: 'El certificado ATP y el resto de documentos de tractoras, remolques y chóferes, con su fecha de caducidad y aviso antes de que venzan.' },
+  { title: 'Firma, albarán y DeCA', text: 'Firma de la entrega en el móvil, albarán escaneado y documento de control del viaje, todo junto al servicio.' },
+  { title: 'Lo que deja cada viaje', text: 'Gasóleo, peajes y otros gastos sumados al servicio para ver el margen de cada cliente y cada ruta.' },
+ ]}
+ planNote="Todo lo de esta página está en Go, Pro y Pro Intelligence, con vehículos y chóferes ilimitados. Pro añade incidencias, rentabilidad completa y colaboradores para cubrir picos de temporada."
+ faqs={[
+  { question: '¿TransGest recoge la temperatura del equipo de frío?', answer: 'Sí, a través de tu proveedor de GPS si este lo permite. TransGest se conecta con Movildata, 4GFlota y Geotab. Además, el chófer puede adjuntar al servicio el ticket o la foto de la lectura.' },
+  { question: '¿Puedo indicar la temperatura que pide el cliente?', answer: 'Sí. Se indica en el pedido y el chófer la ve en la app junto al resto de datos del viaje.' },
+  { question: '¿Avisa de la caducidad del certificado ATP?', answer: 'Sí. El certificado ATP se guarda con su fecha de caducidad y avisa antes de que venza, igual que el resto de documentos de la flota y de los chóferes.' },
+  { question: '¿Sirve para un autónomo con un frigorífico?', answer: 'Sí. TransGest Autónomo cuesta 49 € al mes + IVA, para hasta 3 vehículos, con app del chófer, eCMR, DeCA y facturación con VeriFactu.' },
+ ]}
+ related={[
+  { href: '/app-conductores-transporte/', label: 'App para conductores' },
+  { href: '/software-gestion-flotas/', label: 'Gestión de flotas' },
+  { href: '/software-adr/', label: 'Mercancías peligrosas (ADR)' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>

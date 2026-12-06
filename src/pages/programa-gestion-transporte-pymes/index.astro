@@ -1,0 +1,40 @@
+---
+// 06/12/2026: página para «programa de gestión de transporte para pymes» (intención de compra).
+// No repite /blog/que-es-un-tms-transporte/ (qué es un TMS, informativo): aquí se vende a la pyme.
+// Todo lo que se afirma sale de la home, /transgest/, PricingTiers y PlanComparison.
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/programa-gestion-transporte-pymes/"
+ title="Programa de gestión de transporte para pymes | TransGest"
+ description="Programa de gestión para pymes de transporte: pedidos, tráfico, app del chófer, DeCA, eCMR y facturación con VeriFactu. Sin pagar por camión. Desde 99 €/mes."
+ eyebrow="Para pymes de transporte"
+ h1="Programa de gestión de transporte para pymes"
+ lead="Para empresas de transporte que ya no caben en el Excel, el WhatsApp y la carpeta compartida. Cada servicio se apunta una vez y pasa de tráfico al chófer, a la documentación y a la factura sin volver a teclearlo."
+ points={['Sin pagar por camión ni por chófer', 'App del chófer incluida', 'Puesta en marcha con tus datos']}
+ screen="mesa-nueva"
+ sectionsTitle="Lo que una pyme de transporte necesita cada día, en un solo programa."
+ sections={[
+  { title: 'Pedidos y tráfico', text: 'Das de alta el servicio y lo asignas a un vehículo y un chófer en la mesa de tráfico. Ves de un vistazo lo pendiente, lo que está en ruta y lo terminado.' },
+  { title: 'App del chófer', text: 'El chófer recibe el viaje en el móvil, marca cada paso, escanea el albarán y firma la entrega. La oficina lo ve sin llamar.' },
+  { title: 'DeCA, eCMR y albaranes', text: 'La documentación se guarda dentro del servicio mientras se hace, lista para facturar o para enseñarla en una inspección.' },
+  { title: 'Facturación con VeriFactu', text: 'Lo que se cierra en tráfico pasa a factura. Una lista te dice qué portes faltan por facturar y qué facturas por cobrar.' },
+  { title: 'Rentabilidad', text: 'Margen por cliente, viaje y vehículo, para saber qué servicios te compensan. KPIs básicos en Go y completos en Pro.' },
+  { title: 'Crece sin cambiar de programa', text: 'Empiezas con la tarifa que necesitas hoy y añades módulos (grupajes, taller, tacógrafo, nóminas) cuando tu empresa lo pida, sin perder datos.' },
+ ]}
+ planNote="Para pymes, Go desde 99 € al mes y Pro desde 179 € al mes, más IVA. En las dos, vehículos y chóferes ilimitados; Go incluye 5 usuarios de oficina y Pro 15. Si eres autónomo con hasta 3 vehículos, tienes TransGest Autónomo por 49 € al mes."
+ faqs={[
+  { question: '¿Cuánto cuesta un programa de gestión de transporte para una pyme?', answer: 'En TransGest, Go cuesta desde 99 € al mes y Pro desde 179 € al mes, más IVA. El precio final depende de los módulos que añadas y te lo concretamos en una propuesta después de la demo, junto con la puesta en marcha. No se cobra por vehículo ni por chófer.' },
+  { question: '¿A partir de cuántos camiones compensa?', answer: 'No hay una cifra mágica. Compensa cuando los mismos datos se teclean en varios sitios, los albaranes se pierden o tardan en llegar, hay portes sin facturar o solo una persona sabe cómo está el tráfico. Eso pasa igual con 5 camiones que con 50.' },
+  { question: '¿Qué diferencia hay entre Go y Pro?', answer: 'Go ordena la operativa: pedidos, tráfico, app del chófer, DeCA, eCMR, facturación con VeriFactu, portal de cliente, EDI y KPIs básicos. Pro añade colaboradores y subcontratas, comercial y tarifas, grupajes avanzados, incidencias, rentabilidad completa y tesorería.' },
+  { question: '¿Puedo traer mis datos del Excel o de otro programa?', answer: 'Sí. En la puesta en marcha pasamos nosotros tus clientes, vehículos y conductores desde tu Excel o tu programa actual, configuramos TransGest a tu forma de trabajar y formamos al equipo sobre casos reales.' },
+  { question: '¿Tengo que instalar algo?', answer: 'No. TransGest funciona en el navegador y la app del chófer en Android.' },
+ ]}
+ related={[
+  { href: '/blog/tms-frente-a-excel-transporte/', label: 'TMS frente a Excel' },
+  { href: '/blog/cuanto-cuesta-software-transporte/', label: 'Cuánto cuesta un software de transporte' },
+  { href: '/software-gestion-flotas/', label: 'Gestión de flotas' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>
