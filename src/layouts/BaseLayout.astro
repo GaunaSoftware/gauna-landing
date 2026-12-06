@@ -200,6 +200,12 @@ const structuredData = [...baseSchema, ...enrichedCustomSchema];
 </html>
 
 <script>
+  import { inject, track } from '@vercel/analytics';
   import { installIntentTracking } from '../lib/navigation-intent.mjs';
+  import { beforeSend, connectIntentBridge, watchConversions } from '../lib/analytics.mjs';
+  // Analítica sin cookies (06/12/2026): visitas, clics en llamadas a la acción y envíos de formularios.
+  inject({ beforeSend });
   installIntentTracking(window, document);
+  connectIntentBridge(window, track);
+  watchConversions(window, document, track);
 </script>
