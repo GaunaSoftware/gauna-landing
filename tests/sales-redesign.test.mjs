@@ -195,6 +195,44 @@ test('HubSpot: empresa, contacto, negocio y nota con el desglose', async () => {
  await assert.rejects(sendOfferToHubspot({fetch: fakeFetch, token: '', offer: {}}), /no está configurado/);
 });
 
+test('HubSpot: lead de la web con contacto nuevo, empresa existente y nota con la página de origen', async () => {
+ const {sendLeadToHubspot} = await import('../src/lib/hubspot.mjs');
+ const calls = [];
+ let id = 200;
+ const fakeFetch = async (url, init) => {
+  const path = url.replace('https://api.hubapi.com', '');
+  const body = init.body ? JSON.parse(init.body) : undefined;
+  calls.push([init.method, path, body]);
+  let data = {id: String(++id)};
+  if (path.endsWith('/search')) data = {results: path.includes('companies') ? [{id: '9'}] : []};
+  return {ok: true, status: 200, json: async () => data};
+ };
+ const result = await sendLeadToHubspot({fetch: fakeFetch, token: 'tok', lead: {type: 'demo', name: 'Luis Gómez', company: 'Frutas <Sur>', email: 'Luis@Sur.es', phone: '', vehicles: '6-20', message: 'Hola', sourcePage: '/blog/deca/', today: new Date('2026-12-06T10:00:00Z')}});
+ const contact = calls.find((c) => c[0] === 'POST' && c[1] === '/crm/v3/objects/contacts')[2].properties;
+ assert.deepEqual(contact, {company: 'Frutas <Sur>', email: 'luis@sur.es', firstname: 'Luis', lastname: 'Gómez', lifecyclestage: 'lead', hs_lead_status: 'NEW'});
+ assert.equal(result.companyId, '9');
+ assert.ok(!calls.some((c) => c[1] === '/crm/v3/objects/companies'), 'Existing company reused');
+ const note = calls.find((c) => c[1] === '/crm/v3/objects/notes')[2].properties.hs_note_body;
+ assert.match(note, /Solicitud de demo/);
+ assert.match(note, /\/blog\/deca\//);
+ assert.match(note, /6-20/);
+ assert.ok(calls.some((c) => c[1] === `/crm/v4/objects/notes/${result.noteId}/associations/default/contacts/${result.contactId}`));
+ assert.ok(!calls.some((c) => c[1].includes('/deals')), 'No deal for web leads');
+ // Contacto existente: se actualiza sin tocar la fase del ciclo de vida.
+ const existing = async (url, init) => {
+  const path = url.replace('https://api.hubapi.com', '');
+  calls.push([init.method, path, init.body ? JSON.parse(init.body) : undefined]);
+  return {ok: true, status: 200, json: async () => path.endsWith('/search') ? {results: [{id: '42'}]} : {id: '300'}};
+ };
+ calls.length = 0;
+ await sendLeadToHubspot({fetch: existing, token: 'tok', lead: {type: 'contact', name: 'Luis', company: 'Sur', email: 'luis@sur.es', topic: 'Precios', message: 'x', sourcePage: '', today: new Date()}});
+ const patch = calls.find((c) => c[0] === 'PATCH');
+ assert.equal(patch[1], '/crm/v3/objects/contacts/42');
+ assert.equal(Object.hasOwn(patch[2].properties, 'lifecyclestage'), false);
+ assert.match(calls.find((c) => c[1] === '/crm/v3/objects/notes')[2].properties.hs_note_body, /desconocida/);
+ await assert.rejects(sendLeadToHubspot({fetch: existing, token: '', lead: {}}), /no está configurado/);
+});
+
 test('tarificador access: hidden without credentials, Basic auth otherwise', () => {
  const req = (auth) => new Request('https://gauna.es/tarificador/', {headers: auth ? {authorization: auth} : {}});
  const basic = (u, k) => 'Basic ' + Buffer.from(`${u}:${k}`).toString('base64');

@@ -7,12 +7,15 @@ import {
   isTooFast,
   getClientIp,
 } from '@/lib/security';
+import { sendLeadToHubspot } from '@/lib/hubspot.mjs';
 
 export const prerender = false;
 
 const RESEND_API_KEY = import.meta.env.RESEND_API_KEY;
 const CONTACT_TO_EMAIL = import.meta.env.CONTACT_TO_EMAIL || 'hola@gauna.es';
 const CONTACT_FROM_EMAIL = import.meta.env.CONTACT_FROM_EMAIL || 'TransGest <formularios@gauna.es>';
+// Mismo token que el tarificador (app privada de HubSpot). Sin token, el lead solo llega por correo.
+const HUBSPOT_TOKEN = import.meta.env.HUBSPOT_TOKEN || (typeof process !== 'undefined' ? process.env.HUBSPOT_TOKEN : undefined);
 
 function json(body: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -138,7 +141,7 @@ export const POST: APIRoute = async ({ request }) => {
           ...(profile ? [['Tipo de empresa', profile]] : []),
           ['Página de origen', sourcePage || 'Desconocida'],
         ]
-        : [['Motivo', topic]]),
+        : [['Motivo', topic], ['Página de origen', sourcePage || 'Desconocida']]),
     ];
     const html = `
       <h2>${escapeHtml(subject)}</h2>
@@ -167,6 +170,18 @@ export const POST: APIRoute = async ({ request }) => {
     if (!result || typeof result.id !== 'string' || !result.id) {
       console.error('[API contact] Resend response did not include an email id');
       return json({ error: 'No hemos podido confirmar el envío. Contacta con hola@gauna.es.' }, 502);
+    }
+    // El correo ya ha salido: un fallo de HubSpot no debe impedir la respuesta correcta al usuario.
+    if (HUBSPOT_TOKEN) {
+      try {
+        await sendLeadToHubspot({
+          fetch: (url: string, init: RequestInit) => fetch(url, { ...init, signal: AbortSignal.timeout(8000) }),
+          token: HUBSPOT_TOKEN,
+          lead: { type, name, company, email, phone, vehicles, profile, topic, message, sourcePage, today: new Date() },
+        });
+      } catch (error) {
+        console.error('[API contact] HubSpot no ha guardado el lead:', error instanceof Error ? error.message : 'UnknownError');
+      }
     }
     return json({ success: true, message: 'Mensaje enviado correctamente.' });
   } catch (error) {
