@@ -14,10 +14,10 @@
 
 /** @type {{ key: string, label: string, url: string }[]} */
 export const SOCIAL_PROFILES = [
-  { key: 'linkedin', label: 'LinkedIn', url: '' },
+  { key: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/gauna-software-32a386441/' },
   { key: 'google', label: 'Google', url: '' }, // Ficha de Perfil de Empresa en Google (enlace de Maps o g.page)
   { key: 'youtube', label: 'YouTube', url: '' },
-  { key: 'instagram', label: 'Instagram', url: '' },
+  { key: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/gaunasoftwarestudio/' },
   { key: 'facebook', label: 'Facebook', url: '' },
   { key: 'x', label: 'X', url: '' },
 ];
