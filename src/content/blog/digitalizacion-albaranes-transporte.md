@@ -1,7 +1,7 @@
 ---
 title: "Digitalización de albaranes en transporte: cómo pasar del papel a un flujo digital"
-seoTitle: "Digitalización de albaranes en transporte: guía práctica 2026"
-description: "Cómo digitalizar los albaranes de una empresa de transporte: captura en el móvil, vínculo con el servicio, revisión, archivo y facturación. Pasos, checklist y ejemplo."
+seoTitle: "Digitalización de albaranes en transporte: guía 2026"
+description: "Cómo digitalizar los albaranes de una empresa de transporte: captura en el móvil, vínculo con el servicio, revisión, archivo y facturación. Con checklist."
 pubDate: 2026-10-18
 updatedDate: 2026-11-23
 author: "Gauna"

@@ -1,5 +1,6 @@
 ---
 title: "DeCA para transportistas y flotas: checklist de cumplimiento actual"
+seoTitle: "DeCA para transportistas y flotas: checklist actual"
 description: "Checklist DeCA para transportistas y flotas desde octubre de 2026: revisa datos, PDF, QR, acceso del conductor, archivo y cambios durante el viaje."
 pubDate: 2026-09-14
 updatedDate: 2026-10-18
