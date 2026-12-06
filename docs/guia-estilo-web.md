@@ -1,7 +1,7 @@
 # Guía de estilo de gauna.es (rediseño 12/2026)
 
-Lenguaje visual aprobado por Manuel el 06/12/2026 para la web pública (home y precios; se extenderá al resto).
-El código vive en `src/styles/redesign.css` y se activa con `<BaseLayout redesign>` y la clase `.rd` en el contenedor de la página (`<div class="storefront … rd">`).
+Lenguaje visual aprobado por Manuel el 06/12/2026 para toda la web pública.
+El código vive en `src/styles/redesign.css` (cargado en `BaseLayout`, activo en todas las páginas; `redesign={false}` lo desactiva), en la escala `slate` y las fuentes de `tailwind.config` y en los componentes de `global.css`. La home y precios usan además las clases `.rd-*` (contenedor `<div class="storefront … rd">`); el resto de páginas heredan la paleta por las variables de `.storefront`.
 
 ## Idea general
 
@@ -66,6 +66,12 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 - Imágenes con `width` y `height`; la de portada con `fetchpriority="high"`, el resto `loading="lazy"`.
 - Comprobar siempre a **1440 px y 390 px**, sin desplazamiento horizontal, y pasar las pruebas (`node --test tests/*.test.mjs`).
 - Revisar con las skills `web-design-guidelines` y `design-taste-frontend` cuando estén disponibles.
+
+## Página de TransGest (/transgest/)
+
+- Portada con el logotipo, la H1 y la frase de modelo de precio.
+- **Recorrido interactivo** (`src/lib/product-tour.mjs`): seis pantallas reales (pedidos, mesa de tráfico, dashboard, finanzas, informes y DeCA) con puntos numerados que explican cada parte, leyenda numerada debajo, reproducción automática opcional (7 s por pantalla, se para al tocar algo y no arranca con «reducir movimiento») y ampliación de la captura.
+- Capacidades en tarjetas que llevan a su pantalla del recorrido, Pro Intelligence, cómo empezamos, banda compacta de precios (el detalle está en /transgest/precios/), DeCA y preguntas frecuentes.
 
 ## Estructura de la home
 

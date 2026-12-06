@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import '@/styles/storefront.css';
+import '@/styles/redesign.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import DeCAResources from '@components/DeCAResources.astro';
@@ -18,7 +19,7 @@ export interface Props {
   storefront?: 'corporate' | 'product' | 'planner';
   ogType?: 'website' | 'article';
   schema?: Record<string, unknown> | Record<string, unknown>[];
-  /** Propuesta de rediseño (12/2026): activa el lenguaje visual nuevo (redesign.css) en la página. */
+  /** Rediseño 12/2026: lenguaje visual nuevo (redesign.css) en todo el sitio; `redesign={false}` lo desactiva. */
   redesign?: boolean;
 }
 
@@ -32,7 +33,7 @@ const {
   ogType = 'website',
   schema,
   storefront,
-  redesign = false,
+  redesign = true,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://gauna.es');
@@ -132,7 +133,7 @@ const structuredData = [...baseSchema, ...enrichedCustomSchema];
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content="Gauna Software" />
     <meta name="application-name" content="Gauna Software" />
-    <meta name="theme-color" content={redesign ? "#f7f9f8" : "#0D9488"} />
+    <meta name="theme-color" content="#f7f9f8" />
     <meta name="color-scheme" content="light" />
 
     <!-- Favicon -->
