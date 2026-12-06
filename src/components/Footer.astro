@@ -2,8 +2,10 @@
 import Logo from './Logo.astro';
 import LogoTransGest from './LogoTransGest.astro';
 import { CLIENT_PORTAL_URL } from '../config/public-site.mjs';
+import { activeProfiles } from '../config/social-proof.mjs';
 
 const year = new Date().getFullYear();
+const profiles = activeProfiles();
 const {product = false, planner = false} = Astro.props;
 
 const footerCols = [
@@ -90,6 +92,13 @@ const footerCols = [
         </div>
 
         <p class="text-sm text-slate-500 mt-6">Elche, Alicante · España</p>
+        {profiles.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Gauna en redes">
+            {profiles.map((profile) => (
+              <li><a href={profile.url} target="_blank" rel="noopener me" class="text-slate-400 hover:text-teal-400 transition-colors">{profile.label} <span aria-hidden="true">↗</span></a></li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">

@@ -8,6 +8,7 @@ import DeCAResources from '@components/DeCAResources.astro';
 import ProductEvaluation from '@components/ProductEvaluation.astro';
 import { RESOURCE_HUB_PATHS, PRODUCT_EVALUATION_PATHS, normalizePath } from '../config/public-site.mjs';
 import { SOCIAL_CARDS, socialCardKey, socialImage } from '../config/social-cards.mjs';
+import { sameAsUrls } from '../config/social-proof.mjs';
 
 export interface Props {
   title: string;
@@ -78,7 +79,8 @@ const baseSchema = [
         availableLanguage: ['es'],
       },
     ],
-    sameAs: [],
+    // Perfiles oficiales (LinkedIn, Google, etc.): se rellenan en src/config/social-proof.mjs.
+    sameAs: sameAsUrls(),
   },
   {
     '@context': 'https://schema.org',

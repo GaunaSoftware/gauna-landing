@@ -1,6 +1,7 @@
 ---
 import MockScreen from '@components/MockScreen.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import SocialProof from '@components/SocialProof.astro';
 import Turnstile from '@components/Turnstile.astro';
 import Honeypot from '@components/Honeypot.astro';
 import '@/styles/demo-page.css';
@@ -182,6 +183,9 @@ const schema = [
       </div>
     </div>
   </section>
+
+  {/* Clientes: solo aparece cuando hay testimonios, logos o casos reales en src/config/social-proof.mjs. */}
+  <SocialProof />
 
   <section class="py-16 md:py-20 bg-white border-t border-slate-100">
     <div class="container-g">
