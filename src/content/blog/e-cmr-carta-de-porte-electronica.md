@@ -1,7 +1,7 @@
 ---
 title: "e-CMR: la carta de porte electrónica en España"
 seoTitle: "e-CMR o CMR electrónico: la carta de porte electrónica en España (2026)"
-description: "Qué es el e-CMR, si es válido en España, qué exige el protocolo adicional al CMR y cómo empezar a usar la carta de porte electrónica en tu empresa de transporte."
+description: "Qué es el e-CMR, si es válido en España, qué exige el protocolo adicional al CMR y cómo empezar a usar la carta de porte electrónica en tu empresa."
 pubDate: 2026-11-19
 updatedDate: 2026-11-23
 author: "Gauna"

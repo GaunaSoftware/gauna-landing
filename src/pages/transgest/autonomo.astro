@@ -10,7 +10,7 @@ const monthly = money(plan.monthly).replace(/,00(?= €)/, '');
 const annual = money(plan.annual).replace(/,00(?= €)/, '');
 const annualSaving = Math.round((1 - plan.annual / (plan.monthly * 12)) * 100);
 const pageTitle = 'TransGest Autónomo | TMS para autónomos del transporte';
-const pageDescription = `TransGest para autónomos del transporte: pedidos, viajes, app del chófer, eCMR y facturación con VeriFactu. ${monthly}/mes + IVA, sin permanencia ni coste de puesta en marcha.`;
+const pageDescription = `TransGest para autónomos del transporte: pedidos, viajes, app del chófer, eCMR y facturación con VeriFactu. ${monthly}/mes + IVA, sin permanencia.`;
 
 const includes = [
   'Pedidos y viajes',
