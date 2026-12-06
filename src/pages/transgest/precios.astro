@@ -5,6 +5,7 @@ import PricingTiers from '@components/PricingTiers.astro';
 import '@/styles/sales.css';
 import {commercePlans, money, publicPrices, onlinePayments, transgestPriceFrom, moneyFrom, salesTiers} from '../../config/commerce.mjs';
 import '@/styles/commerce.css';
+import '@/styles/redesign.css';
 import { planAnchor } from '../../config/public-site.mjs';
 
 export const prerender = true;
@@ -120,15 +121,16 @@ const schema = [
   ogImageAlt={publicPrices ? "Planes de TransGest" : "Precios de TransGest"}
   schema={schema}
   storefront="product"
+  redesign
 >
- <div class="storefront commerce-pricing">
-  <section class="py-20 md:py-28 bg-white">
-    <div class="container-g">
-      <div class="max-w-3xl mx-auto text-center">
-        <span class="eyebrow">Precios TransGest</span>
-        <h1 class="mt-4 text-display-md md:text-display-lg font-medium text-slate-900 leading-tight">Precios claros para cada empresa de transporte.</h1>
-        <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-600">Cuatro tarifas que cambian por el nivel de gestión que necesitas, no por cuántos camiones tengas.</p>
-        <a href="#comparativa" class="mt-6 inline-flex text-sm font-semibold text-teal-700 underline underline-offset-4">Comparar las tarifas de un vistazo</a>
+ <div class="storefront commerce-pricing rd">
+  <section class="rd-price-hero">
+    <div class="rd-wrap">
+      <div class="rd-price-intro" data-enter>
+        <p class="rd-pill"><span class="rd-dot" aria-hidden="true"></span>Precios <span translate="no">TransGest</span></p>
+        <h1>Precios claros para cada empresa de transporte.</h1>
+        <p class="rd-lead">Cuatro tarifas que cambian por el nivel de gestión que necesitas, no por cuántos camiones tengas.</p>
+        <a href="#comparativa" class="rd-link">Comparar las tarifas de un vistazo</a>
       </div>
 
       {publicPrices ? (
@@ -152,45 +154,37 @@ const schema = [
           </article>
         ))}
       </div>
-      ) : <div class="mt-14"><PricingTiers headingLevel="h2" anchors /></div>}
+      ) : <div class="rd-price-tiers"><PricingTiers headingLevel="h2" anchors /></div>}
 
-      <div id="coste-transgest" class="mt-8 scroll-mt-24 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm leading-relaxed text-slate-600">
-        <h2 class="text-lg font-semibold text-slate-900">¿Cómo se calcula el precio de TransGest?</h2>
+      <div id="coste-transgest" class="rd-cost">
+        <h2>¿Cómo se calcula el precio de TransGest?</h2>
         {publicPrices ? <p class="mt-3">Las tarifas de suscripción están indicadas en cada versión, con facturación mensual o anual. No se calculan por número de usuarios ni de vehículos.</p> : <p class="mt-3">Cada tarifa muestra su cuota de partida. Autónomo tiene precio fijo; el precio final de Go, Pro y Pro Intelligence se concreta en una propuesta tras la demo, con facturación mensual o anual. No se calcula por número de vehículos ni de chóferes, y Pro Intelligence tiene usuarios ilimitados.</p>}
         <p class="mt-3">{publicPrices ? 'La contratación anual se factura por el año completo y aplica un 10 % de descuento exclusivamente a la suscripción. ' : ''}La puesta en marcha (configuración, carga inicial de datos y formación) se concreta en la propuesta según la versión e incluye la formación; la implantación se paga una sola vez, al empezar. Las integraciones y los trabajos especiales se realizan bajo presupuesto. Durante la demo revisamos tu operativa y concretamos la formación, el soporte y las integraciones. {publicPrices ? 'Pro Intelligence incluye 1.000 consultas de IA al mes; cada bloque adicional de 500 consultas cuesta 49 €/mes + IVA. Las ampliaciones de almacenamiento cuestan 39 € + IVA por 100 GB/mes. Los consumos variables y los desarrollos específicos se valoran según el proyecto. Precios + IVA; el impuesto aplicable se muestra antes de pagar.' : 'Pro Intelligence incluye 1.000 operaciones de IA al mes, y con el módulo de IA sin límite, la IA para el uso normal de la empresa según sus condiciones de uso razonable. Más almacenamiento: 49 € al mes por cada 100 GB. Los consumos variables y los desarrollos específicos se valoran en la propuesta.'}</p>
-        <p class="mt-3">Para comparar presupuestos más allá de la cuota, consulta nuestra guía sobre <a href="/blog/cuanto-cuesta-software-transporte/" class="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800">cuánto cuesta un software de transporte</a>.</p>
+        <p class="mt-3">Para comparar presupuestos más allá de la cuota, consulta nuestra guía sobre <a href="/blog/cuanto-cuesta-software-transporte/" class="rd-link">cuánto cuesta un software de transporte</a>.</p>
       </div>
     </div>
   </section>
 
   <PlanComparison plans={plans} />
-  <section id="plan-planner" class="container-g py-12"><p>¿Necesitas gestionar un almacén? Planner es un producto independiente de Gauna.</p><a class="button secondary" href="/planner/">{publicPrices ? 'Ver Planner y su tarifa ↗' : 'Ver Planner ↗'}</a></section>
+  <section id="plan-planner" class="rd-wrap rd-planner"><p>¿Necesitas gestionar un almacén? Planner es un producto independiente de Gauna.</p><a class="rd-btn rd-btn-ghost" href="/planner/">{publicPrices ? 'Ver Planner y su tarifa ↗' : 'Ver Planner ↗'}</a></section>
 
-  <section id="faq" class="py-16 md:py-24 bg-slate-50">
-    <div class="container-g grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-      <div class="lg:col-span-4">
-        <span class="eyebrow">Cómo elegir</span>
-        <h2 class="mt-3 text-display-sm font-medium text-slate-900 leading-tight">El alcance adecuado para tu operativa.</h2>
-      </div>
-      <div class="lg:col-span-8 space-y-3">
-        {faqs.map((faq) => (
-          <details class="group rounded-xl border border-slate-200 bg-white">
-            <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 font-medium text-slate-900">
-              <span>{faq.question}</span>
-              <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-            </summary>
-            <div class="px-5 pb-5 leading-relaxed text-slate-600">{faq.answer}</div>
-          </details>
-        ))}
-      </div>
+  <section id="faq" class="rd-section rd-wrap rd-faq">
+    <div class="rd-split-head">
+      <p class="rd-eyebrow">Cómo elegir</p>
+      <h2>El alcance adecuado para tu operativa.</h2>
+    </div>
+    <div class="rd-faq-list">
+      {faqs.map((faq) => (
+        <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>
+      ))}
     </div>
   </section>
 
-  <section class="py-20 md:py-24 bg-teal-900 text-white">
-    <div class="container-g max-w-3xl text-center">
-      <h2 class="text-display-sm md:text-display-md font-medium leading-tight">¿Qué tarifa encaja con tu operativa?</h2>
-      <p class="mt-5 text-lg text-teal-50">Te mostramos TransGest con casos cercanos a tu empresa y definimos contigo el alcance adecuado.</p>
-      <a href="/solicitar-demo/" class="mt-8 inline-flex items-center justify-center rounded-lg bg-amber-500 px-7 py-3.5 font-medium text-slate-950 hover:bg-amber-400 transition-colors">Solicitar una demo</a>
+  <section class="rd-close">
+    <div class="rd-wrap">
+      <h2>¿Qué tarifa encaja con tu operativa?</h2>
+      <p>Te mostramos TransGest con casos cercanos a tu empresa y definimos contigo el alcance adecuado.</p>
+      <div class="rd-actions rd-center"><a href="/solicitar-demo/" class="rd-btn rd-btn-light">Solicitar una demo</a></div>
     </div>
   </section>
  </div>

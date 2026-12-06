@@ -18,6 +18,8 @@ export interface Props {
   storefront?: 'corporate' | 'product' | 'planner';
   ogType?: 'website' | 'article';
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Propuesta de rediseño (12/2026): activa el lenguaje visual nuevo (redesign.css) en la página. */
+  redesign?: boolean;
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   ogType = 'website',
   schema,
   storefront,
+  redesign = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://gauna.es');
@@ -128,7 +131,7 @@ const structuredData = [...baseSchema, ...enrichedCustomSchema];
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content="Gauna Software" />
     <meta name="application-name" content="Gauna Software" />
-    <meta name="theme-color" content="#0D9488" />
+    <meta name="theme-color" content={redesign ? "#f6f5f0" : "#0D9488"} />
     <meta name="color-scheme" content="light" />
 
     <!-- Favicon -->
@@ -166,7 +169,7 @@ const structuredData = [...baseSchema, ...enrichedCustomSchema];
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   </head>
 
-  <body class:list={['min-h-screen flex flex-col', storefront && 'storefront-page']}>
+  <body class:list={['min-h-screen flex flex-col', storefront && 'storefront-page', redesign && 'rd-page']}>
     <a class="sr-only focus:not-sr-only focus:p-4" href="#contenido">Saltar al contenido</a>
     <Header product={storefront === 'product' || storefront === 'planner'} planner={storefront === 'planner'} />
 
