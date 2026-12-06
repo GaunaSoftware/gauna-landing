@@ -70,7 +70,8 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 ## Página de TransGest (/transgest/)
 
 - Portada con el logotipo, la H1 y la frase de modelo de precio.
-- **Recorrido interactivo** (`src/lib/product-tour.mjs`): seis pantallas reales (pedidos, mesa de tráfico, dashboard, finanzas, informes y DeCA) con puntos numerados que explican cada parte, leyenda numerada debajo, reproducción automática opcional (7 s por pantalla, se para al tocar algo y no arranca con «reducir movimiento») y ampliación de la captura.
+- **Recorrido interactivo** (`src/lib/product-tour.mjs`): seis pantallas **redibujadas en HTML** (pedidos, mesa de tráfico, dashboard, finanzas, informes y DeCA), simplificadas y con datos de ejemplo, para no enseñar el programa real al 100 %. Puntos numerados anclados a cada elemento (`data-target` → `data-anchor`), leyenda debajo, pequeñas animaciones (un pedido cambia de estado, una carga entra en la mesa, las barras crecen) y reproducción automática opcional (7 s por pantalla, se para al tocar algo y no arranca con «reducir movimiento»).
+- Pro Intelligence se enseña con una bandeja IA dibujada, marcada como ejemplo ilustrativo.
 - Capacidades en tarjetas que llevan a su pantalla del recorrido, Pro Intelligence, cómo empezamos, banda compacta de precios (el detalle está en /transgest/precios/), DeCA y preguntas frecuentes.
 
 ## Estructura de la home

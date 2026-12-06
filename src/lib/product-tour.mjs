@@ -15,6 +15,32 @@ export function installProductTour(doc, win) {
   let frame = null;
   root.classList.add('is-ready');
 
+  // Los puntos se colocan sobre el elemento de la pantalla al que se refieren (data-target → data-anchor),
+  // en porcentaje del área de la pantalla, para que acompañen al dibujo a cualquier ancho.
+  function placePins(panel) {
+    const stage = panel?.querySelector('.tg-tour-shot');
+    if (!stage || panel.hasAttribute('hidden')) return;
+    const box = stage.getBoundingClientRect();
+    if (!box.width) return;
+    panel.querySelectorAll('[data-pin][data-target]').forEach((pin) => {
+      const target = stage.querySelector(`[data-anchor="${pin.dataset.target}"]`);
+      if (!target) { pin.hidden = true; return; }
+      const r = target.getBoundingClientRect();
+      // Esquina superior derecha del elemento, como una insignia: no tapa el texto.
+      const x = ((r.right - 6) - box.left) / box.width * 100;
+      const y = ((r.top + 6) - box.top) / box.height * 100;
+      const card = doc.getElementById(pin.getAttribute('aria-controls'));
+      for (const el of [pin, card]) {
+        el?.style.setProperty('--x', `${Math.max(3, Math.min(97, x)).toFixed(2)}%`);
+        el?.style.setProperty('--y', `${Math.max(4, Math.min(92, y)).toFixed(2)}%`);
+      }
+      card?.classList.toggle('is-up', y > 62);
+    });
+  }
+  const placeActive = () => placePins(panels[current]);
+  if ('ResizeObserver' in win) new win.ResizeObserver(placeActive).observe(root);
+  else win.addEventListener('resize', placeActive);
+
   const closePins = (scope = root) => {
     scope.querySelectorAll('[data-pin][aria-expanded="true"]').forEach((pin) => {
       pin.setAttribute('aria-expanded', 'false');
@@ -38,8 +64,7 @@ export function installProductTour(doc, win) {
       else panel.setAttribute('hidden', '');
     });
     closePins();
-    const image = panels[current].querySelector('img');
-    if (image) image.loading = 'eager';
+    placeActive();
     if (focus) tabs[current].focus();
     if (!fromTimer) stop();
     setProgress(0);
@@ -100,6 +125,8 @@ export function installProductTour(doc, win) {
     }
   });
   root.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePins(); });
+  placeActive();
+  doc.fonts?.ready?.then(placeActive);
 
   // Las tarjetas de «capacidades» llevan a su pantalla en el recorrido.
   doc.querySelectorAll('[data-tour-go]').forEach((button) => {
