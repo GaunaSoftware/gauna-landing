@@ -1,5 +1,6 @@
 ---
 title: "Cuánto cuesta un software de transporte y qué comparar antes de contratarlo"
+seoTitle: "Cuánto cuesta un software de transporte y qué comparar"
 description: "Qué costes revisar al contratar un software de transporte o TMS: licencia, implantación, usuarios, integraciones, soporte y costes variables."
 pubDate: 2026-09-25
 author: "Gauna"

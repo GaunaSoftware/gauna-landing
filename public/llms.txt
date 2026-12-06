@@ -1,0 +1,40 @@
+# Gauna Software · TransGest
+
+> Gauna Software (Elche, España) desarrolla TransGest, un software de gestión (TMS) para empresas de transporte por carretera y autónomos: pedidos y tráfico, app del chófer, DeCA, eCMR, albaranes digitales, facturación con VeriFactu, rentabilidad, nóminas y contabilidad. Atención en castellano.
+
+Datos clave:
+- Cuatro tarifas: TransGest Autónomo (49 €/mes + IVA, hasta 3 vehículos y 3 usuarios), Go (desde 99 €/mes), Pro (desde 179 €/mes) y Pro Intelligence (desde 249 €/mes, con inteligencia artificial). Precios sin IVA.
+- No se paga por vehículo ni por chófer en Go, Pro y Pro Intelligence; la app del chófer va incluida en todas las tarifas.
+- Contacto: hola@gauna.es · +34 624 067 213 · https://gauna.es/solicitar-demo/
+
+## Producto
+- [TransGest](https://gauna.es/transgest/): recorrido por el programa y sus funciones.
+- [Precios de TransGest](https://gauna.es/transgest/precios/): tarifas, módulos y comparativa.
+- [TransGest Autónomo](https://gauna.es/transgest/autonomo/): tarifa para autónomos del transporte.
+- [App para conductores](https://gauna.es/app-conductores-transporte/): app del chófer incluida.
+- [Software DeCA](https://gauna.es/software-deca/): documento de control administrativo electrónico.
+- [Software ADR](https://gauna.es/software-adr/): mercancías peligrosas.
+- [Facturación con VeriFactu](https://gauna.es/facturacion-verifactu-transporte/): facturas y cobros desde el servicio.
+- [Nóminas de conductores](https://gauna.es/nominas-transporte/): nóminas con dietas por viaje.
+- [Planner](https://gauna.es/planner/): producto independiente de Gauna para almacenes.
+
+## Guías
+- [Nuevo DeCA 2026](https://gauna.es/deca-2026/): qué cambia desde el 5 de octubre de 2026.
+- [Qué es un TMS de transporte](https://gauna.es/blog/que-es-un-tms-transporte/)
+- [Cuánto cuesta un software de transporte](https://gauna.es/blog/cuanto-cuesta-software-transporte/)
+- [e-CMR o carta de porte electrónica](https://gauna.es/blog/e-cmr-carta-de-porte-electronica/)
+- [Diferencias entre DeCA y eCMR](https://gauna.es/blog/deca-ecmr-diferencias/)
+- [Digitalización de albaranes](https://gauna.es/blog/digitalizacion-albaranes-transporte/)
+- [IA en el transporte](https://gauna.es/blog/ia-transporte-como-prepararse/)
+- [Blog completo](https://gauna.es/blog/) · [RSS](https://gauna.es/rss.xml)
+
+## Herramientas gratuitas
+- [Tiempos de conducción y descanso](https://gauna.es/herramientas/tiempos-de-conduccion-y-descanso/)
+- [Cláusula de gasóleo](https://gauna.es/herramientas/clausula-gasoleo/)
+- [Coste por kilómetro de un camión](https://gauna.es/herramientas/coste-por-kilometro-camion/)
+- [Rentabilidad de un porte](https://gauna.es/herramientas/rentabilidad-de-un-porte/)
+- [Palets por camión](https://gauna.es/herramientas/palets-por-camion/)
+
+## Empresa
+- [Sobre Gauna](https://gauna.es/sobre-nosotros/)
+- [Contacto](https://gauna.es/contacto/)

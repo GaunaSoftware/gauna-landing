@@ -1,6 +1,6 @@
 ---
 title: "Procesos manuales que se pueden eliminar en una empresa de transporte"
-seoTitle: "Procesos manuales en una empresa de transporte: cuáles eliminar primero (2026)"
+seoTitle: "Procesos manuales en transporte: cuáles eliminar primero"
 description: "Los procesos manuales que más tiempo quitan en una empresa de transporte: pedidos, llamadas, albaranes, DeCA, facturación. Cómo medirlos y por cuál empezar."
 pubDate: 2026-11-30
 author: "Gauna"

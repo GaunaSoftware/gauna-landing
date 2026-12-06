@@ -1,7 +1,7 @@
 ---
 title: "IA en el transporte por carretera: qué cambia y cómo preparar tu empresa"
-seoTitle: "IA en el transporte y la logística: cómo preparar tu empresa (2026)"
-description: "Qué puede hacer hoy la inteligencia artificial en una empresa de transporte, qué todavía no está maduro y cómo prepararse en 4 pasos: digitalizar, ordenar datos, automatizar y aplicar IA."
+seoTitle: "IA en el transporte: cómo preparar tu empresa (2026)"
+description: "Qué puede hacer hoy la IA en una empresa de transporte, qué no está maduro y cómo prepararse en 4 pasos: digitalizar, ordenar datos, automatizar y aplicar IA."
 pubDate: 2026-11-26
 author: "Gauna"
 category: "tecnologia"

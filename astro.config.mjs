@@ -3,6 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import vercel from '@astrojs/vercel';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const SITE = 'https://gauna.es';
 
@@ -41,6 +42,18 @@ const seoUpdatedPages = new Map([
   ['/', '2026-12-03'],
   ['/transgest/precios/', '2026-12-03'],
 ]);
+
+// 06/12/2026 (auditoría SEO): los artículos sin fecha en la lista toman su fecha editorial
+// del propio artículo (updatedDate o, si no hay, pubDate). Nunca la fecha de la build.
+for (const file of readdirSync(new URL('./src/content/blog/', import.meta.url))) {
+  if (!/\.mdx?$/.test(file)) continue;
+  const path = `/blog/${file.replace(/\.mdx?$/, '')}/`;
+  if (seoUpdatedPages.has(path)) continue;
+  const text = readFileSync(new URL(`./src/content/blog/${file}`, import.meta.url), 'utf8');
+  if (/^draft:\s*true\s*$/m.test(text)) continue;
+  const date = text.match(/^updatedDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1] ?? text.match(/^pubDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  if (date) seoUpdatedPages.set(path, date);
+}
 
 const excludedFromSitemap = new Set([
   `${SITE}/beta-tester/`,
