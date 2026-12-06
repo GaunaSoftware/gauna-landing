@@ -1,0 +1,39 @@
+---
+// Pantalla de TransGest o Planner redibujada (06/12/2026): versión simplificada con datos de ejemplo,
+// para no publicar capturas reales del programa. Los dibujos están en ./mocks/*.html.
+import pedidos from './mocks/pedidos.html?raw';
+import mesa from './mocks/mesa-nueva.html?raw';
+import dashboard from './mocks/dashboard.html?raw';
+import finanzas from './mocks/finanzas.html?raw';
+import informes from './mocks/informes.html?raw';
+import deca from './mocks/deca-demo.html?raw';
+import chofer from './mocks/app-chofer.html?raw';
+import plannerStock from './mocks/planner-stock.html?raw';
+import plannerCargas from './mocks/planner-cargas.html?raw';
+
+const screens: Record<string, { html: string; title: string; product?: string }> = {
+  pedidos: { html: pedidos, title: 'Pedidos y tráfico' },
+  'mesa-nueva': { html: mesa, title: 'Mesa de tráfico' },
+  dashboard: { html: dashboard, title: 'Dashboard' },
+  finanzas: { html: finanzas, title: 'Gestión financiera' },
+  informes: { html: informes, title: 'Informes de gestión' },
+  'deca-demo': { html: deca, title: 'DeCA' },
+  'app-chofer': { html: chofer, title: 'App del chófer' },
+  'planner-stock': { html: plannerStock, title: 'Stock y reservas', product: 'Planner' },
+  'planner-cargas': { html: plannerCargas, title: 'Cargas y muelles', product: 'Planner' },
+};
+
+interface Props { screen: keyof typeof screens | string; label?: string; bare?: boolean; class?: string; }
+const { screen, label, bare = false, class: className } = Astro.props;
+const item = screens[screen];
+if (!item) throw new Error(`Pantalla redibujada desconocida: ${screen}`);
+const description = label ?? `${item.product ?? 'TransGest'}: ${item.title} (pantalla simplificada con datos de ejemplo)`;
+---
+{bare ? (
+  <div class:list={['mock-shot', className]} role="img" aria-label={description} set:html={item.html} />
+) : (
+  <div class:list={['mock-window', className]} role="img" aria-label={description}>
+    <div class="mock-bar" aria-hidden="true"><span class="mock-dots"><i></i><i></i><i></i></span><span>{item.product ?? 'TransGest'} / <b>{item.title}</b></span><span class="mock-chip">Ejemplo</span></div>
+    <div class="mock-shot" set:html={item.html} />
+  </div>
+)}

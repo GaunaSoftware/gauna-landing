@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PricingTiers from '@components/PricingTiers.astro';
+import MockScreen from '@components/MockScreen.astro';
 import DemoBooking from '@components/DemoBooking.astro';
 import HomeDemoForm from '@components/HomeDemoForm.astro';
 import { salesTiers, moneyFrom } from '../config/commerce.mjs';
@@ -86,13 +87,8 @@ const faqs = [
   { question: '¿Se conecta con mi programa de contabilidad o ERP?', answer: 'Sí, mediante integraciones. La integración estándar y las conexiones específicas se presupuestan según el programa que uses.' },
 ];
 
-// Captura que acompaña a cada problema en la portada (pestañas).
-const problemShots = [
-  ['/media/transgest/informes.webp', 'Informes de rentabilidad de TransGest con datos de demostración', 1448, 1086],
-  ['/media/transgest/mesa-nueva.webp', 'Mesa de tráfico de TransGest con datos de demostración', 1448, 1086],
-  ['/media/transgest/deca-demo.webp', 'DeCA de demostración generado por TransGest', 1149, 1368],
-  ['/media/transgest/finanzas.webp', 'Facturación y cobros de TransGest con datos de demostración', 1448, 1086],
-];
+// Pantalla redibujada (sin capturas reales) que acompaña a cada problema en la portada.
+const problemScreens = ['informes', 'mesa-nueva', 'deca-demo', 'finanzas'];
 
 // Mapa del programa: lo de las rejillas de funciones y de extras, agrupado por tarifa y en una sola vista.
 const programMap = [
@@ -176,11 +172,8 @@ const seoSchema = [
      </dl>
     </div>
     <div class="rd-hero2-visual" data-enter aria-hidden="true">
-     <div class="rd-window rd-hero2-main">
-      <div class="rd-window-bar"><span class="rd-window-dots"><i></i><i></i><i></i></span><span>TransGest / <b>Mesa de tráfico</b></span><span class="rd-chip">Datos demo</span></div>
-      <img src="/media/transgest/mesa-nueva.webp" width="1448" height="1086" alt="" loading="eager" fetchpriority="high" decoding="async" />
-     </div>
-     <figure class="rd-hero2-doc"><img src="/media/transgest/deca-demo.webp" width="1149" height="1368" alt="" loading="eager" decoding="async" /><figcaption>DeCA · listo para inspección</figcaption></figure>
+     <MockScreen screen="mesa-nueva" class="rd-hero2-main" />
+     <figure class="rd-hero2-doc"><MockScreen screen="deca-demo" bare /><figcaption>DeCA · listo para inspección</figcaption></figure>
     </div>
    </div>
   </section>
@@ -196,10 +189,9 @@ const seoSchema = [
     </div>
     <div class="rd-panels">
      {problems.map((item, index) => {
-       const [src, alt, w, h] = problemShots[index];
        return <div class="rd-panel" role="tabpanel" id={`rd-panel-${index}`} aria-labelledby={`rd-tab-${index}`} data-active={index === 0 ? 'true' : undefined}>
         <div class="rd-panel-copy"><h3>{item.quote}</h3><p>{item.text}</p><a class="rd-link" href={item.link}>{item.label} <span aria-hidden="true">→</span></a></div>
-        <div class:list={['rd-panel-shot', h > w && 'is-doc']}><img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" /></div>
+        <div class:list={['rd-panel-shot', problemScreens[index] === 'deca-demo' && 'is-doc']}><MockScreen screen={problemScreens[index]} bare /></div>
        </div>;
      })}
     </div>
