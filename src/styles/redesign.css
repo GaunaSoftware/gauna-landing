@@ -572,7 +572,9 @@ body.rd-page .storefront #planes>.small-print{margin-top:14px}
 }
 @media (max-width:620px){
  body.rd-page .storefront .tg-pin{width:24px;height:24px;font-size:11px}
- body.rd-page .storefront .tg-pin-card{display:none!important}
+ body.rd-page .storefront .tg-pin-card,body.rd-page .storefront .tg-pin-card.is-up{left:8px;right:8px;width:auto;top:auto;bottom:8px;padding:12px 14px}
+ body.rd-page .storefront .tg-pin-card strong{font-size:14px}
+ body.rd-page .storefront .tg-pin-card p{font-size:13px}
  body.rd-page .storefront .tg-tour-legend,body.rd-page .storefront .tg-cap-grid{grid-template-columns:1fr}
  body.rd-page .storefront .tg-price-band dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
