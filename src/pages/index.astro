@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import PricingTiers from '@components/PricingTiers.astro';
 import MockScreen from '@components/MockScreen.astro';
 import DemoBooking from '@components/DemoBooking.astro';
 import HomeDemoForm from '@components/HomeDemoForm.astro';
@@ -163,10 +162,10 @@ const seoSchema = [
      <p class="rd-lead">Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Menos teléfono, menos papel y sabiendo lo que deja cada viaje.</p>
      <div class="rd-actions">
       <a class="rd-btn rd-btn-light" href="#demo">Pedir demo gratuita <span aria-hidden="true">→</span></a>
-      <a class="rd-btn rd-btn-outline" href="#precios">Ver precios</a>
+      <a class="rd-btn rd-btn-outline" href="/transgest/#como-funciona">Descubre cómo funciona</a>
      </div>
      <dl class="rd-hero2-facts">
-      <div><dt>Desde</dt><dd>{lowest}<small>/mes + IVA</small></dd></div>
+      <div><dt>Desde</dt><dd><a class="rd-fact-link" href="#precios">{lowest}<small>/mes + IVA</small></a></dd></div>
       <div><dt>Vehículos</dt><dd>Ilimitados</dd></div>
       <div><dt>App del chófer</dt><dd>Incluida</dd></div>
      </dl>
@@ -198,6 +197,13 @@ const seoSchema = [
    </div>
   </section>
 
+  <section class="rd-tour-cta" aria-labelledby="rd-tour-cta-title">
+   <div class="rd-wrap rd-tour-cta-in">
+    <div><p class="rd-eyebrow">Recorrido interactivo</p><h2 id="rd-tour-cta-title">Descubre cómo funciona TransGest, pantalla a pantalla.</h2><p>Pedidos, mesa de tráfico, dashboard, facturación, informes y DeCA, con datos de ejemplo y sin registrarte.</p></div>
+    <a class="rd-btn rd-btn-light" href="/transgest/#como-funciona">Ver el recorrido <span aria-hidden="true">→</span></a>
+   </div>
+  </section>
+
   <section class="rd-section rd-wrap rd-map" id="funciones" aria-labelledby="rd-map-title">
    <div class="rd-map-head">
     <div><p class="rd-eyebrow">El programa</p><h2 id="rd-map-title">Un solo programa, de la carga a la factura.</h2></div>
@@ -220,13 +226,11 @@ const seoSchema = [
    </div>
   </section>
 
-  <section class="rd-section rd-pricing2" id="precios" aria-labelledby="rd-price-title">
-   <div class="rd-wrap">
-    <div class="rd-map-head">
-     <div><p class="rd-eyebrow">Precios</p><h2 id="rd-price-title">Lo que cuesta, a la vista.</h2></div>
-     <p>Cuatro tarifas, sin pagar por vehículo ni por chófer. <a class="rd-link" href="/transgest/precios/#comparativa">Comparar las tarifas <span aria-hidden="true">→</span></a></p>
-    </div>
-    <PricingTiers />
+  <section class="rd-section rd-wrap rd-pricing2" id="precios" aria-labelledby="rd-price-title">
+   <div class="tg-price-band">
+    <div><p class="rd-eyebrow">Precios</p><h2 id="rd-price-title">Lo que cuesta, a la vista.</h2></div>
+    <dl>{salesTiers.map((tier) => <div><dt>{tier.name}</dt><dd><span class="tg-price-from" aria-hidden={tier.fixed ? 'true' : undefined}>{tier.fixed ? '\u00a0' : 'desde'}</span><span class="tg-price-num">{moneyFrom(tier.from)}</span><small>/mes + IVA</small></dd></div>)}</dl>
+    <div class="tg-price-actions"><a class="button" href="/transgest/precios/">Ver precios y comparativa <span aria-hidden="true">→</span></a><p>Cuatro tarifas, sin pagar por vehículo ni por chófer y con la app del chófer incluida. Autónomo se contrata en la web; el resto, con propuesta cerrada.</p></div>
    </div>
   </section>
 
