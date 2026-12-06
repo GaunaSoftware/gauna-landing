@@ -13,5 +13,7 @@ const {kind = 'product'} = Astro.props;
 </dialog>
 <script>
   import {installProductGallery} from '../lib/product-gallery.mjs';
+  import {installProductTour} from '../lib/product-tour.mjs';
   installProductGallery(document, window);
+  installProductTour(document, window);
 </script>

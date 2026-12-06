@@ -55,6 +55,7 @@ const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
         <strong>{moneyFrom(tier.from)}</strong><span class="tier-period">/mes + IVA</span>
       </p>
       <p class="tier-price-note">{tier.fixed ? 'Precio cerrado. IA básica opcional.' : 'Añade solo los módulos que uses.'}</p>
+      <div class="tier-body">
       <ul>
         {tier.features.map((feature) => <li>{feature}</li>)}
       </ul>
@@ -64,6 +65,7 @@ const tiers = salesTiers.map((tier) => ({ ...tier, ...details[tier.id] }));
       </>}
       <p class="tier-note">{tier.note}{tier.storage ? ` ${tier.storage} GB de documentación.` : ''}</p>
       <a class:list={['button full', !tier.highlight && !tier.fixed && 'secondary', tier.highlight && 'light']} href={tier.cta.href} data-plan={tier.id}>{tier.cta.label}</a>
+      </div>
     </article>
   ))}
 </div>

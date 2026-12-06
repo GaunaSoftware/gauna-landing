@@ -1,4 +1,5 @@
 ---
+import MockScreen from '@components/MockScreen.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Turnstile from '@components/Turnstile.astro';
 import Honeypot from '@components/Honeypot.astro';
@@ -98,7 +99,7 @@ const schema = [
           </div>
 
           <p class="text-xs text-slate-500 mt-8">Sin compromiso. Tus datos se utilizan únicamente para gestionar la solicitud y contactarte sobre TransGest.</p>
-          <img class="demo-product-image" src="/media/transgest/dashboard.webp" width="1448" height="1086" alt="Dashboard de TransGest con datos de demostración" loading="lazy" decoding="async" />
+          <MockScreen screen="dashboard" class="demo-product-image" />
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">

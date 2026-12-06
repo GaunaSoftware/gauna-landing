@@ -42,7 +42,12 @@ test('the pricing component takes every amount from the config', () => {
 test('home sells TransGest: one H1, demo and prices first, no product ecosystem', () => {
  const home = read('src/pages/index.astro');
  assert.equal((home.match(/<h1\b/g) || []).length, 1);
- assert.match(home, /<PricingTiers \/>/);
+ // 06/12/2026, cambio aprobado por Manuel: la home ya no repite las tarjetas de tarifas; muestra las
+ // cuatro cifras «desde» y lleva a la página de precios y al recorrido de /transgest/.
+ assert.match(home, /class="tg-price-band"/);
+ assert.match(home, /salesTiers\.map\(\(tier\)/);
+ assert.match(home, /href="\/transgest\/precios\/"/);
+ assert.match(home, /href="\/transgest\/#como-funciona"/);
  assert.match(home, /href="\/solicitar-demo\/"/);
  assert.match(home, /href="#precios"/);
  assert.match(home, /'@type': 'AggregateOffer'/);

@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import PricingTiers from '@components/PricingTiers.astro';
+import MockScreen from '@components/MockScreen.astro';
 import DemoBooking from '@components/DemoBooking.astro';
 import HomeDemoForm from '@components/HomeDemoForm.astro';
 import { salesTiers, moneyFrom } from '../config/commerce.mjs';
 import '@/styles/sales.css';
+import '@/styles/redesign.css';
 
 // 03/12/2026: la home pasa de presentación corporativa a página de venta de TransGest.
+// 06/12/2026 (propuesta de rediseño v2): la home vende y deriva; el recorrido por dentro vive en /transgest/
+// y el detalle de tarifas en /transgest/precios/. Cada idea aparece una vez: sin franja de datos, sin rejilla de
+// funciones, sin «cómo funciona» ni guía DeCA repetidos (están en /transgest/ y en las páginas DeCA).
 export const prerender = true;
 
 const lowest = moneyFrom(salesTiers[0].from);
@@ -82,6 +86,25 @@ const faqs = [
   { question: '¿Se conecta con mi programa de contabilidad o ERP?', answer: 'Sí, mediante integraciones. La integración estándar y las conexiones específicas se presupuestan según el programa que uses.' },
 ];
 
+// Pantalla redibujada (sin capturas reales) que acompaña a cada problema en la portada.
+const problemScreens = ['informes', 'mesa-nueva', 'deca-demo', 'finanzas'];
+
+// Mapa del programa: lo de las rejillas de funciones y de extras, agrupado por tarifa y en una sola vista.
+const programMap = [
+  { title: 'En todas las tarifas', note: 'También en Autónomo.', items: [
+    ['Pedidos y tráfico', '/transgest/#capacidades'], ['App del chófer', '/app-conductores-transporte/'], ['DeCA digital', '/software-deca/'],
+    ['eCMR', '/blog/e-cmr-carta-de-porte-electronica/'], ['Albaranes digitales', '/blog/digitalizacion-albaranes-transporte/'],
+    ['Facturación con VeriFactu', '/facturacion-verifactu-transporte/'], ['Portal de cliente', '/transgest/#capacidades'], ['Mercancías peligrosas (ADR)', '/software-adr/'],
+  ] },
+  { title: 'Desde Go', note: 'Para coordinar más servicios y clientes.', items: [
+    ['EDI con clientes y cargadores', null], ['WhatsApp desde el pedido', null, 'módulo'], ['Grupajes avanzados', null, 'módulo en Go'], ['KPIs básicos', null],
+  ] },
+  { title: 'Pro y Pro Intelligence', note: 'Toda la empresa en el mismo programa.', items: [
+    ['Rentabilidad, informes y tesorería', '/transgest/precios/#comparativa'], ['Nóminas de los chóferes', '/nominas-transporte/', 'módulo'],
+    ['Contabilidad completa', null, 'módulo'], ['Taller con app del mecánico', null, 'módulo'],
+  ] },
+];
+
 const seoSchema = [
   {
     '@context': 'https://schema.org',
@@ -128,127 +151,148 @@ const seoSchema = [
 ];
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonical="/" ogImageAlt="TransGest, software de gestión para empresas de transporte" schema={seoSchema} storefront="corporate">
- <div class="storefront sales" data-page="home">
+<BaseLayout title={pageTitle} description={pageDescription} canonical="/" ogImageAlt="TransGest, software de gestión para empresas de transporte" schema={seoSchema} storefront="corporate" redesign>
+ <div class="storefront sales rd rd-home" data-page="home">
 
-  <section class="sales-hero wrap">
-   <div class="sales-hero-copy">
-    <p class="eyebrow">TransGest · by Gauna</p>
-    <h1>Software de gestión para empresas de <em>transporte</em></h1>
-    <p class="lead">Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Menos teléfono, menos papel y sabiendo lo que deja cada viaje.</p>
-    <div class="sales-actions">
-     <a class="button" href="#demo">Pedir demo gratuita <span aria-hidden="true">→</span></a>
-     <a class="button secondary" href="#precios">Ver precios</a>
-     <DemoBooking label="Reservar en el calendario" />
+  <section class="rd-hero2" aria-labelledby="rd-hero-title">
+   <div class="rd-wrap rd-hero2-grid">
+    <div class="rd-hero2-copy" data-enter>
+     <p class="rd-kicker"><span translate="no">TransGest</span> · software de transporte de Gauna</p>
+     <h1 id="rd-hero-title">Software de gestión para empresas de <em>transporte</em></h1>
+     <p class="rd-lead">Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Menos teléfono, menos papel y sabiendo lo que deja cada viaje.</p>
+     <div class="rd-actions">
+      <a class="rd-btn rd-btn-light" href="#demo">Pedir demo gratuita <span aria-hidden="true">→</span></a>
+      <a class="rd-btn rd-btn-outline" href="/transgest/#como-funciona">Descubre cómo funciona</a>
+     </div>
+     <dl class="rd-hero2-facts">
+      <div><dt>Desde</dt><dd><a class="rd-fact-link" href="#precios">{lowest}<small>/mes + IVA</small></a></dd></div>
+      <div><dt>Vehículos</dt><dd>Ilimitados</dd></div>
+      <div><dt>App del chófer</dt><dd>Incluida</dd></div>
+     </dl>
     </div>
-    <ul class="hero-checks" aria-label="Lo esencial">
-     <li>Desde {lowest}/mes + IVA</li><li>Vehículos ilimitados</li><li>Atención en castellano</li>
-    </ul>
-   </div>
-   <figure class="sales-hero-media">
-    <div class="browser-frame"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>TransGest / <b>Mesa de tráfico</b></span><span class="screen-demo">Datos demo</span></div>
-     <img src="/media/transgest/mesa-nueva.webp" width="1448" height="1086" alt="Mesa de tráfico de TransGest con datos de demostración" loading="eager" fetchpriority="high" decoding="async" />
-    </div>
-    <figcaption class="media-note">Captura del producto con datos ilustrativos.</figcaption>
-   </figure>
-  </section>
-
-  <section class="wrap" aria-label="Por qué TransGest">
-   <div class="proof-strip">{proofs.map(([title, text]) => <div><strong>{title}</strong><span>{text}</span></div>)}</div>
-  </section>
-
-  <section class="section" id="problemas">
-   <div class="section-heading"><p class="eyebrow">El día a día de una empresa de transporte</p><h2>Donde se pierden horas y dinero sin que nadie lo vea.</h2></div>
-   <div class="problem-grid">
-    {problems.map((item) => <article class="problem-card"><h3>{item.quote}</h3><p>{item.text}</p><a href={item.link}>{item.label} <span aria-hidden="true">→</span></a></article>)}
-   </div>
-   <div class="sales-actions"><a class="button" href="#demo">Verlo con mis servicios <span aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="section modules-section" id="funciones">
-   <div class="section-heading"><p class="eyebrow">Un solo programa</p><h2>Todo tu transporte, conectado <span class="muted-heading">de la carga a la factura.</span></h2></div>
-   <div class="module-grid">
-    {modules.map(([title, text, href]) => <a class="module-card" href={href}><h3>{title}</h3><p>{text}</p></a>)}
-   </div>
-  </section>
-
-  <section class="section extras-section" id="incluido">
-   <div class="section-heading"><p class="eyebrow">Incluido o como módulo</p><h2>Lo que no suele venir <span class="muted-heading">en un programa de transporte.</span></h2></div>
-   <div class="extras-grid">{extras.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
-   <p class="extras-note">La app del chófer, el portal de cliente y el ADR van en todas las tarifas, y el EDI desde Go; el resto son módulos que añades cuando los necesitas. <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
-  </section>
-
-  <section class="section flow-section" id="como-funciona">
-   <div class="flow-copy">
-    <p class="eyebrow">Cómo funciona</p>
-    <h2>Del pedido a la factura, sin teclear dos veces.</h2>
-    <ol class="flow-list">
-     {flow.map(([n, title, text]) => <li><span class="step-number">{n}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}
-    </ol>
-    <a class="button secondary" href="/transgest/">Ver TransGest por dentro <span aria-hidden="true">↗</span></a>
-   </div>
-   <div class="browser-frame flow-media"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>TransGest / <b>Dashboard</b></span><span class="screen-demo">Datos demo</span></div>
-    <img src="/media/transgest/dashboard.webp" width="1448" height="1086" alt="Dashboard de TransGest con datos de demostración" loading="lazy" decoding="async" />
-   </div>
-  </section>
-
-  <section class="section ai-band" id="inteligencia-artificial">
-   <div>
-    <p class="eyebrow">Pro Intelligence</p>
-    <h2>Inteligencia artificial para el trabajo que nadie quiere hacer.</h2>
-    <p>Los pedidos que llegan por correo, los documentos que hay que revisar y las preguntas de siempre de los clientes. TransGest Pro Intelligence te quita ese trabajo de encima para que la oficina se dedique a lo que da dinero.</p>
-   </div>
-   <ul>
-    <li><strong>Menos pedidos a mano</strong><span>Los pedidos que llegan por escrito se preparan solos para que solo tengas que revisarlos.</span></li>
-    <li><strong>Menos papeleo</strong><span>Los documentos del servicio se leen y se ordenan sin copiar datos.</span></li>
-    <li><strong>Menos llamadas</strong><span>Respuestas rápidas sobre la operativa sin buscar en cinco sitios.</span></li>
-   </ul>
-   <a class="button light" href="/blog/ia-transporte-como-prepararse/">Cómo prepararse para la IA en el transporte <span aria-hidden="true">↗</span></a>
-  </section>
-
-  <section class="section" id="precios">
-   <div class="section-heading centered"><p class="eyebrow">Precios</p><h2>Lo que cuesta, a la vista.</h2><p>Cuatro tarifas. Sin pagar por vehículo ni por chófer, y con la app del chófer incluida.</p></div>
-   <PricingTiers />
-   <div class="sales-actions"><a class="button secondary" href="/transgest/precios/#comparativa">Comparar las tarifas</a></div>
-  </section>
-
-  <section class="section reasons-section">
-   <div class="section-heading"><p class="eyebrow">Por qué Gauna</p><h2>Un programa de transporte <span class="muted-heading">hecho por gente que lo entiende.</span></h2></div>
-   <div class="reason-grid">{reasons.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
-   <div class="sales-actions"><a class="button secondary" href="/sobre-nosotros/">Conoce al equipo</a></div>
-  </section>
-
-  <section class="section onboarding-section" id="primer-mes">
-   <div class="section-heading centered"><p class="eyebrow">Empezar</p><h2>Cómo empezamos a trabajar contigo.</h2></div>
-   <ol class="onboarding">{onboarding.map(([title, text], index) => <li><span class="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
-   <div class="sales-actions"><a class="button" href="#demo">Empezar con una demo <span aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="section"><div class="resource-callout"><p class="eyebrow">Documentación digital</p><h2>DeCA 2026, con información clara.</h2><p>Consulta la guía sobre el Documento electrónico de Control Administrativo, los requisitos del PDF, el QR y la URL de inspección.</p><p>Para el resto de la documentación del servicio, lee nuestras guías de <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium underline underline-offset-4">digitalización de albaranes</a> y del <a href="/blog/e-cmr-carta-de-porte-electronica/" class="font-medium underline underline-offset-4">e-CMR o carta de porte electrónica</a>.</p><a class="button" href="/deca-2026/">Ver guía DeCA 2026 ↗</a></div></section>
-
-  <section class="section demo-section" id="demo">
-   <div class="demo-copy">
-    <p class="eyebrow">Demo gratuita</p>
-    <h2>Míralo funcionando con un caso como el tuyo.</h2>
-    <p>Cuéntanos cuántos vehículos tenéis y te enseñamos TransGest con servicios parecidos a los tuyos. Sin compromiso.</p>
-    <ul class="hero-checks"><li>Con tus propios ejemplos</li><li>Precio cerrado por escrito</li><li>Atención en castellano</li></ul>
-    <p class="demo-alt">¿Prefieres elegir tú el momento? <DemoBooking class="text-link" label="Reserva en el calendario" /> o llama al <a href="tel:+34624067213">624 067 213</a>.</p>
-   </div>
-   <HomeDemoForm />
-  </section>
-
-  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo que nos preguntan antes de ver una demo.</h2></div>{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
-
-  <section class="closing-cta">
-   <div class="wrap">
-    <h2>¿Hablamos de tu empresa?</h2>
-    <p>Una demo gratuita y sin compromiso. Si prefieres hablar antes, llámanos o escríbenos por WhatsApp.</p>
-    <div class="sales-actions">
-     <a class="button light" href="/solicitar-demo/">Solicitar demo gratuita <span aria-hidden="true">→</span></a>
-     <DemoBooking class="button outline-light" label="Reservar en el calendario" />
-     <a class="button outline-light" href="tel:+34624067213">Llamar al 624 067 213</a>
+    <div class="rd-hero2-visual" data-enter aria-hidden="true">
+     <MockScreen screen="mesa-nueva" class="rd-hero2-main" />
+     <figure class="rd-hero2-doc"><MockScreen screen="deca-demo" bare /><figcaption>DeCA · listo para inspección</figcaption></figure>
     </div>
    </div>
+  </section>
+
+  <section class="rd-section rd-wrap rd-pains" id="problemas" aria-labelledby="rd-pains-title">
+   <div class="rd-pains-head">
+    <p class="rd-eyebrow">El día a día</p>
+    <h2 id="rd-pains-title">Donde se pierden horas y dinero sin que nadie lo vea.</h2>
+   </div>
+   <div class="rd-tabs" data-tabs>
+    <div class="rd-tablist" role="tablist" aria-label="Problemas habituales">
+     {problems.map((item, index) => <button type="button" role="tab" id={`rd-tab-${index}`} aria-controls={`rd-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><span class="rd-num">{String(index + 1).padStart(2, '0')}</span><span>{item.quote}</span></button>)}
+    </div>
+    <div class="rd-panels">
+     {problems.map((item, index) => {
+       return <div class="rd-panel" role="tabpanel" id={`rd-panel-${index}`} aria-labelledby={`rd-tab-${index}`} data-active={index === 0 ? 'true' : undefined}>
+        <div class="rd-panel-copy"><h3>{item.quote}</h3><p>{item.text}</p><a class="rd-link" href={item.link}>{item.label} <span aria-hidden="true">→</span></a></div>
+        <div class:list={['rd-panel-shot', problemScreens[index] === 'deca-demo' && 'is-doc']}><MockScreen screen={problemScreens[index]} bare /></div>
+       </div>;
+     })}
+    </div>
+   </div>
+  </section>
+
+  <section class="rd-tour-cta" aria-labelledby="rd-tour-cta-title">
+   <div class="rd-wrap rd-tour-cta-in">
+    <div><p class="rd-eyebrow">Recorrido interactivo</p><h2 id="rd-tour-cta-title">Descubre cómo funciona TransGest, pantalla a pantalla.</h2><p>Pedidos, mesa de tráfico, dashboard, facturación, informes y DeCA, con datos de ejemplo y sin registrarte.</p></div>
+    <a class="rd-btn rd-btn-light" href="/transgest/#como-funciona">Ver el recorrido <span aria-hidden="true">→</span></a>
+   </div>
+  </section>
+
+  <section class="rd-section rd-wrap rd-map" id="funciones" aria-labelledby="rd-map-title">
+   <div class="rd-map-head">
+    <div><p class="rd-eyebrow">El programa</p><h2 id="rd-map-title">Un solo programa, de la carga a la factura.</h2></div>
+    <p>Lo esencial va en todas las tarifas; lo demás lo añades cuando lo necesitas. <a class="rd-link" href="/transgest/">Ver TransGest por dentro <span aria-hidden="true">→</span></a></p>
+   </div>
+   <div class="rd-bento">
+    {programMap.map((group, index) => <article class:list={['rd-bento-card', index === 0 && 'is-wide']}>
+      <header><h3>{group.title}</h3><p>{group.note}</p></header>
+      <ul>{group.items.map(([label, href, tag]) => <li>{href ? <a href={href}>{label}</a> : <span>{label}</span>}{tag && <em>{tag}</em>}</li>)}</ul>
+     </article>)}
+    <article class="rd-bento-card is-ai" id="inteligencia-artificial">
+     <header><p class="rd-eyebrow">Pro Intelligence</p><h3>Inteligencia artificial para el trabajo que nadie quiere hacer.</h3></header>
+     <ul class="rd-ai-mini">
+      <li><strong>Menos pedidos a mano.</strong> Los que llegan por escrito se preparan solos para que solo los revises.</li>
+      <li><strong>Menos papeleo.</strong> Los documentos del servicio se leen y se ordenan sin copiar datos.</li>
+      <li><strong>Menos llamadas.</strong> Respuestas rápidas sobre la operativa sin buscar en cinco sitios.</li>
+     </ul>
+     <a class="rd-link" href="/blog/ia-transporte-como-prepararse/">Cómo prepararse para la IA en el transporte <span aria-hidden="true">↗</span></a>
+    </article>
+   </div>
+  </section>
+
+  <section class="rd-section rd-wrap rd-pricing2" id="precios" aria-labelledby="rd-price-title">
+   <div class="tg-price-band">
+    <div><p class="rd-eyebrow">Precios</p><h2 id="rd-price-title">Lo que cuesta, a la vista.</h2></div>
+    <dl>{salesTiers.map((tier) => <div><dt>{tier.name}</dt><dd><span class="tg-price-from" aria-hidden={tier.fixed ? 'true' : undefined}>{tier.fixed ? '\u00a0' : 'desde'}</span><span class="tg-price-num">{moneyFrom(tier.from)}</span><small>/mes + IVA</small></dd></div>)}</dl>
+    <div class="tg-price-actions"><a class="button" href="/transgest/precios/">Ver precios y comparativa <span aria-hidden="true">→</span></a><p>Cuatro tarifas, sin pagar por vehículo ni por chófer y con la app del chófer incluida. Autónomo se contrata en la web; el resto, con propuesta cerrada.</p></div>
+   </div>
+  </section>
+
+  <section class="rd-section rd-wrap rd-start2" id="primer-mes" aria-labelledby="rd-start-title">
+   <div class="rd-start2-head">
+    <p class="rd-eyebrow">Por qué Gauna</p>
+    <h2 id="rd-start-title">Hecho desde el sector, y contigo desde la demo.</h2>
+    <p>{reasons[0][1]} {reasons[3][1]}</p>
+    <a class="rd-link" href="/sobre-nosotros/">Conoce al equipo <span aria-hidden="true">→</span></a>
+   </div>
+   <ol class="rd-timeline">{onboarding.map(([title, text], index) => <li><span class="rd-big-num">{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+  </section>
+
+  <section class="rd-demo2" id="demo" aria-labelledby="rd-demo-title">
+   <div class="rd-wrap rd-demo">
+    <div class="rd-demo-copy">
+     <p class="rd-eyebrow">Demo gratuita</p>
+     <h2 id="rd-demo-title">Míralo funcionando con un caso como el tuyo.</h2>
+     <p>Cuéntanos cuántos vehículos tenéis y te enseñamos TransGest con servicios parecidos a los tuyos. Sin compromiso.</p>
+     <ul class="rd-facts"><li>Con tus propios ejemplos</li><li>Precio cerrado por escrito</li><li>Atención en castellano</li></ul>
+     <p class="rd-demo-alt">¿Prefieres elegir tú el momento? <DemoBooking class="rd-link" label="Reserva en el calendario" /> o llama al <a class="rd-link" href="tel:+34624067213">624&nbsp;067&nbsp;213</a>.</p>
+    </div>
+    <HomeDemoForm />
+   </div>
+  </section>
+
+  <section id="faq" class="rd-section rd-wrap rd-faq" aria-labelledby="rd-faq-title">
+   <div class="rd-split-head">
+    <p class="rd-eyebrow">Preguntas frecuentes</p>
+    <h2 id="rd-faq-title">Lo que nos preguntan antes de ver una demo.</h2>
+    <nav class="rd-guides" aria-label="Guías">
+     <p>Guías</p>
+     <a class="rd-link" href="/deca-2026/">DeCA 2026</a>
+     <a class="rd-link" href="/blog/e-cmr-carta-de-porte-electronica/">eCMR o carta de porte electrónica</a>
+     <a class="rd-link" href="/blog/digitalizacion-albaranes-transporte/">Digitalización de albaranes</a>
+     <a class="rd-link" href="/solicitar-demo/">Solicitar demo gratuita</a>
+    </nav>
+   </div>
+   <div class="rd-faq-list">{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
   </section>
  </div>
 </BaseLayout>
+
+<script>
+  // Pestañas de problemas: sin JavaScript se ven todos los paneles seguidos.
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+    root.classList.add('is-ready');
+    const select = (index, focus = false) => {
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+      panels.forEach((panel, i) => { if (i === index) panel.dataset.active = 'true'; else delete panel.dataset.active; });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (event.key in keys) { event.preventDefault(); select((i + keys[event.key] + tabs.length) % tabs.length, true); }
+        if (event.key === 'Home') { event.preventDefault(); select(0, true); }
+        if (event.key === 'End') { event.preventDefault(); select(tabs.length - 1, true); }
+      });
+    });
+  });
+</script>

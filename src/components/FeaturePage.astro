@@ -3,6 +3,7 @@
 // cómo funciona, en qué tarifa está, preguntas frecuentes (con datos estructurados) y demo.
 import BaseLayout from '@layouts/BaseLayout.astro';
 import DemoBooking from './DemoBooking.astro';
+import MockScreen from './MockScreen.astro';
 import '@/styles/sales.css';
 
 interface Section { title: string; text: string; }
@@ -11,9 +12,9 @@ interface Related { href: string; label: string; }
 interface Props {
   path: string; title: string; description: string; eyebrow: string; h1: string; lead: string;
   points: string[]; sectionsTitle: string; sections: Section[]; planNote: string;
-  faqs: Faq[]; related: Related[]; image?: { src: string; alt: string };
+  faqs: Faq[]; related: Related[]; screen?: string;
 }
-const { path, title, description, eyebrow, h1, lead, points, sectionsTitle, sections, planNote, faqs, related, image } = Astro.props;
+const { path, title, description, eyebrow, h1, lead, points, sectionsTitle, sections, planNote, faqs, related, screen } = Astro.props;
 const url = `https://gauna.es${path}`;
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'es-ES', isPartOf: { '@id': 'https://gauna.es/#website' }, about: { '@id': 'https://gauna.es/transgest/#software' } },
@@ -38,7 +39,7 @@ const schema = [
     </div>
     <ul class="hero-checks">{points.map((point) => <li>{point}</li>)}</ul>
    </div>
-   {image && <figure class="sales-hero-media"><div class="browser-frame"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>TransGest</span><span class="screen-demo">Datos demo</span></div><img src={image.src} width="1448" height="1086" alt={image.alt} loading="eager" decoding="async" /></div><figcaption class="media-note">Captura del producto con datos ilustrativos.</figcaption></figure>}
+   {screen && <figure class="sales-hero-media"><MockScreen screen={screen} bare={screen === 'app-chofer'} /></figure>}
   </section>
 
   <section class="section">

@@ -84,24 +84,16 @@ try{
     assert.equal(denied.status(),403,'Unowned checkout does not disclose payment state');
    }
    if(path==='/transgest/'){
-    for(const id of ['dashboard','pedidos','mesa-nueva','finanzas','informes']){
-     await page.locator(`[data-hero="${id}"]`).click();
-     assert.ok((await page.locator('#hero-image').getAttribute('src')).endsWith(`/${id}.webp`));
-    }
-    await page.locator('#step-0').focus();await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('#step-1').getAttribute('aria-selected'),'true');
-    assert.ok((await page.locator('#flow-image-button img').getAttribute('src')).endsWith('/mesa-nueva.webp'));
-    assert.equal(await page.locator('main [data-screen^="planner-"]').count(),0,'Planner screenshots belong to its own page');
-    for(const image of productMedia.filter(image=>!image.id.startsWith('planner-'))){
-     const trigger=page.locator(`[data-screen="${image.id}"]`).first();
-     await trigger.click();await page.locator('#viewer[open]').waitFor();
-     const loaded=await page.locator('#viewer-body img').evaluate(async img=>{await img.decode();return {width:img.naturalWidth,height:img.naturalHeight,src:img.getAttribute('src')};});
-     assert.deepEqual(loaded,{width:image.width,height:image.height,src:image.src});
-     if(image.id==='dashboard')assert.equal(await page.locator('#viewer-body img').evaluate(img=>getComputedStyle(img).clipPath),'inset(0px 0px 6%)');
-     if(image.id==='deca-demo')await page.locator('#viewer').screenshot({path:`test-output/storefront/deca-${width}.png`});
-     await page.keyboard.press('Escape');assert.equal(await page.locator('#viewer[open]').count(),0);
-     assert.ok(await trigger.evaluate(el=>el===document.activeElement),'Focus returns after Escape');
-    }
+    // 06/12/2026 (aprobado por Manuel): el recorrido usa pantallas redibujadas, no capturas reales.
+    assert.equal(await page.locator('main img[src*="/media/transgest/"][src$=".webp"]').count(),0,'No real product screenshots');
+    await page.locator('#tour-tab-1').click();
+    assert.equal(await page.locator('#tour-tab-1').getAttribute('aria-selected'),'true');
+    assert.ok(await page.locator('#tour-panel-1 .tg-mock').isVisible());
+    await page.locator('#tour-tab-1').focus();await page.keyboard.press('ArrowDown');
+    assert.equal(await page.locator('#tour-tab-2').getAttribute('aria-selected'),'true');
+    await page.locator('#tour-panel-2 .tg-pin').first().click();
+    assert.ok(await page.locator('#pin-2-0').isVisible());
+    await page.keyboard.press('Escape');assert.ok(!(await page.locator('#pin-2-0').isVisible()));
     if(width===1440)await page.locator('#capacidades').screenshot({path:'test-output/storefront/capacidades-desktop.png'});
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
    }
@@ -112,12 +104,7 @@ try{
     assert.equal(await page.locator('#precios a[href="/solicitar-demo/"]').count(),1);
     assert.equal((await page.locator('#precios').textContent()).includes(money(65900)),publicPrices);
     assert.equal((await page.locator('#precios').textContent()).includes(money(672180)),publicPrices);
-    for(const image of productMedia.filter(image=>image.id.startsWith('planner-'))){
-     await page.locator(`[data-screen="${image.id}"]`).click();await page.locator('#viewer[open]').waitFor();
-     await page.locator('#viewer-body img').evaluate(img=>img.decode());
-     assert.equal(await page.locator('#viewer-body img').evaluate(img=>getComputedStyle(img).clipPath),'inset(0px 0px 6%)');
-     await page.keyboard.press('Escape');
-    }
+    assert.equal(await page.locator('.planner-mocks .tg-mock').count(),2,'Planner se enseña con pantallas redibujadas');
    }
    if(['/transgest/','/planner/','/transgest/precios/','/solicitar-demo/'].includes(path)){
     const back=page.locator('header a[aria-label="Volver a Gauna"]');assert.ok(await back.isVisible());
