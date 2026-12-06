@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import SocialProof from '@components/SocialProof.astro';
 
 export const prerender = true;
 
@@ -144,6 +145,9 @@ const schema = [
       </div>
     </div>
   </section>
+
+  {/* Clientes: solo aparece cuando hay testimonios, logos o casos reales en src/config/social-proof.mjs. */}
+  <SocialProof />
 
   <section class="py-16 md:py-20 bg-slate-950 text-white">
     <div class="container-g">

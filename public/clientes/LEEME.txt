@@ -1,0 +1,2 @@
+Logos de clientes (SVG o PNG con fondo transparente, ~36 px de alto visibles).
+Solo con permiso por escrito del cliente. Se declaran en src/config/social-proof.mjs.
