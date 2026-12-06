@@ -155,6 +155,8 @@ export default defineConfig({
   output: 'server',
 
   adapter: vercel({
+    // La analítica se carga desde BaseLayout con @vercel/analytics (sin cookies, con eventos).
+    // No activar aquí: se contarían las visitas dos veces.
     webAnalytics: { enabled: false },
     includeFiles: ['assets/guides/deca-2026-v2.1-original.pdf'],
   }),

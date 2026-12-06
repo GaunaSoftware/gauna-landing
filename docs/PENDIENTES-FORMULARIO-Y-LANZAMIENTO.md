@@ -29,7 +29,7 @@ El envío real con CAPTCHA válido y la recepción en el buzón del solicitante 
 ## Pendientes con materiales o acceso del titular
 
 - Capturas/grabaciones reales con datos de demostración y validación funcional DeCA antes de modificar afirmaciones comerciales.
-- Cuenta de analítica y gestión del consentimiento. El puente de intenciones sigue inactivo, sin proveedor ni cookies.
+- Analítica: desde el 06/12/2026 Vercel Web Analytics (sin cookies) con eventos `cta_click`, `demo_request` y `contact_request` (src/lib/analytics.mjs). Falta activar Web Analytics en el proyecto de Vercel. Si algún día se añade un proveedor con cookies, hará falta gestión del consentimiento.
 - Webinar: hora, duración, ponentes, plataforma y destino de inscripción.
 - Revisar textos/proveedores de privacidad al activar nuevas finalidades; no suscribir solicitantes automáticamente.
 
