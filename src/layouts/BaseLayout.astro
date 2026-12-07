@@ -169,8 +169,6 @@ const structuredData = [...baseSchema, ...enrichedCustomSchema];
     <!-- Schema.org -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-    <!-- Preconnect para performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
   </head>
 
   <body class:list={['min-h-screen flex flex-col', storefront && 'storefront-page', redesign && 'rd-page']}>
@@ -205,9 +203,13 @@ const structuredData = [...baseSchema, ...enrichedCustomSchema];
   import { inject, track } from '@vercel/analytics';
   import { installIntentTracking } from '../lib/navigation-intent.mjs';
   import { beforeSend, connectIntentBridge, watchConversions } from '../lib/analytics.mjs';
+  import { measurementAllowed } from '../lib/measurement-preference.mjs';
   // Analítica sin cookies (06/12/2026): visitas, clics en llamadas a la acción y envíos de formularios.
-  inject({ beforeSend });
-  installIntentTracking(window, document);
-  connectIntentBridge(window, track);
-  watchConversions(window, document, track);
+  // No se carga si el visitante la ha desactivado en /politica-cookies/ (07/12/2026).
+  if (measurementAllowed(window)) {
+    inject({ beforeSend });
+    installIntentTracking(window, document);
+    connectIntentBridge(window, track);
+    watchConversions(window, document, track);
+  }
 </script>

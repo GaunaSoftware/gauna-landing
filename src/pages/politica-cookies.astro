@@ -2,52 +2,129 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 
 export const prerender = true;
+
+// Lista de lo que usa la web (revisada el 07/12/2026). Si se añade una herramienta,
+// hay que añadirla aquí y, si no está exenta, pedir permiso antes de cargarla.
+const items = [
+  { name: 'Vercel Web Analytics', who: 'Vercel Inc. (encargado del tratamiento)', what: 'Contar visitas y clics de forma anónima y agregada para saber qué páginas son útiles.', time: 'No guarda nada en tu navegador. La huella para contar visitas se borra a las 24 horas.', kind: 'Medición de audiencia (exenta)' },
+  { name: 'Cloudflare Turnstile', who: 'Cloudflare, Inc.', what: 'Proteger los formularios frente a robots y envíos automáticos. Cloudflare también usa estas señales para mejorar su detector.', time: 'Solo mientras usas una página con formulario.', kind: 'Necesaria (seguridad)' },
+  { name: 'tg_checkout', who: 'Gauna', what: 'Comprobar el estado de tu propio pago. Solo si contratas en línea.', time: '24 horas', kind: 'Necesaria' },
+  { name: 'gauna_medicion', who: 'Gauna', what: 'Recordar que has desactivado la medición de visitas. Solo existe si la desactivas.', time: 'Hasta que borres los datos del navegador o vuelvas a activarla', kind: 'Necesaria (tu preferencia)' },
+];
 ---
 
 <BaseLayout
   title="Política de cookies | Gauna"
-  description="Información sobre el uso de cookies en gauna.es."
+  description="Qué cookies y herramientas usa gauna.es, para qué y cómo desactivar la medición de visitas."
 >
   <section class="py-16 md:py-20">
     <div class="container-g">
       <div class="max-w-prose mx-auto prose-g">
         <h1>Política de cookies</h1>
-        <p><em>Última actualización: diciembre de 2026</em></p>
+        <p><em>Última actualización: 8 de diciembre de 2026</em></p>
 
-        <h2>Qué son las cookies</h2>
+        <h2>Resumen</h2>
         <p>
-          Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo al visitar un sitio web.
-          Se utilizan para recordar preferencias y recopilar información sobre la navegación.
+          gauna.es no usa cookies de publicidad ni de redes sociales. Solo usa lo imprescindible para funcionar
+          y una medición de visitas anónima que no usa cookies. Puedes desactivarla aquí mismo.
         </p>
 
-        <h2>Qué cookies utilizamos</h2>
-        <p>
-          En gauna.es utilizamos únicamente cookies estrictamente necesarias para el funcionamiento del sitio
-          y analytics respetuoso con la privacidad (que no requiere consentimiento según la AEPD cuando cumple
-          ciertos criterios de agregación y anonimización).
-        </p>
-        <ul>
-          <li><strong>Cookies técnicas:</strong> garantizan el funcionamiento básico del sitio.</li>
-          <li><strong>Analytics agregado:</strong> con Vercel Web Analytics medimos de forma anónima las visitas, los clics en botones como «Solicitar demo» y los formularios enviados, para mejorar el contenido. No instala cookies ni guarda nada en tu navegador, y no recoge tu nombre, email, teléfono ni lo que escribes en los formularios.</li>
-        </ul>
+        <div id="preferencias" class="ck-pref not-prose" data-cookie-pref>
+          <div class="ck-pref-row">
+            <div>
+              <p class="ck-pref-title" id="ck-medicion-label">Medir mis visitas de forma anónima</p>
+              <p class="ck-pref-text" id="ck-medicion-help">Nos ayuda a saber qué páginas son útiles. No usa cookies. Si lo desactivas, lo recordamos en este navegador.</p>
+            </div>
+            <button type="button" role="switch" aria-checked="true" class="ck-switch" data-measurement-switch aria-labelledby="ck-medicion-label" aria-describedby="ck-medicion-help"><span class="sr-only">Medir mis visitas</span></button>
+          </div>
+          <p class="ck-pref-status" role="status" data-measurement-status></p>
+        </div>
 
-        <h2>No utilizamos</h2>
+        <h2>Qué usamos</h2>
+        <div class="not-prose ck-table-wrap">
+          <table class="ck-table">
+            <thead><tr><th scope="col">Nombre</th><th scope="col">Quién</th><th scope="col">Para qué</th><th scope="col">Duración</th><th scope="col">Tipo</th></tr></thead>
+            <tbody>
+              {items.map((item) => (
+                <tr>
+                  <td data-label="Nombre"><strong>{item.name}</strong></td>
+                  <td data-label="Quién">{item.who}</td>
+                  <td data-label="Para qué">{item.what}</td>
+                  <td data-label="Duración">{item.time}</td>
+                  <td data-label="Tipo">{item.kind}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Por qué no te pedimos permiso al entrar</h2>
+        <p>
+          La ley (artículo 22.2 de la LSSI) no exige consentimiento para lo que es necesario para darte el servicio,
+          como la seguridad de los formularios o el pago. La guía de la AEPD sobre medición de audiencias tampoco lo exige
+          para medir visitas cuando los datos son anónimos y agregados, se usan solo para esta web y no se ceden a terceros.
+          Aun así, puedes oponerte con el interruptor de arriba. Si el navegador envía la señal «Global Privacy Control»,
+          tampoco medimos tus visitas.
+        </p>
+
+        <h2>No usamos</h2>
         <ul>
           <li>Cookies publicitarias ni de remarketing.</li>
-          <li>Trackers de redes sociales.</li>
-          <li>Cookies de terceros con fines comerciales.</li>
+          <li>Píxeles o rastreadores de redes sociales.</li>
+          <li>Google Analytics ni cookies de terceros con fines comerciales.</li>
         </ul>
+        <p>Si algún día se añade alguna de estas herramientas, se pedirá tu permiso antes de cargarla, con la opción de rechazar igual de visible que la de aceptar.</p>
 
-        <h2>Cómo gestionar las cookies</h2>
+        <h2>Cómo cambiar tu elección</h2>
         <p>
-          Puedes configurar tu navegador para bloquear cookies en cualquier momento. Ten en cuenta que
-          bloquear cookies técnicas puede afectar al funcionamiento del sitio.
+          Con el interruptor de arriba, o desde «Configurar cookies» al pie de cualquier página. También puedes borrar o bloquear
+          cookies en tu navegador. Si bloqueas las necesarias, puede que los formularios o el pago no funcionen.
         </p>
 
         <p>
+          Más información sobre cómo tratamos los datos en la <a href="/politica-privacidad/">política de privacidad</a>.
           Si tienes dudas, escríbenos a <a href="mailto:hola@gauna.es">hola@gauna.es</a>.
         </p>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .ck-pref { border: 1px solid var(--rd-line, #dbe3df); border-radius: 14px; padding: 16px 18px; margin: 20px 0 28px; background: var(--rd-surface, #fff); }
+  .ck-pref-row { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
+  .ck-pref-title { font-weight: 600; font-size: 15px; margin: 0 0 4px; color: var(--rd-ink, #0f1a16); }
+  .ck-pref-text { font-size: 14px; line-height: 1.5; margin: 0; color: var(--rd-muted, #56625c); }
+  .ck-pref-status { font-size: 13px; margin: 8px 0 0; color: var(--rd-muted, #56625c); min-height: 1em; }
+  .ck-switch { flex: none; width: 44px; height: 26px; border-radius: 999px; background: #cfd8d4; position: relative; border: 0; cursor: pointer; margin-top: 2px; transition: background .15s; }
+  .ck-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: left .15s; }
+  .ck-switch[aria-checked="true"] { background: var(--rd-forest, #0b4b3c); }
+  .ck-switch[aria-checked="true"]::after { left: 21px; }
+  .ck-switch:focus-visible { outline: 3px solid var(--rd-teal, #0f766e); outline-offset: 2px; }
+  .ck-table-wrap { margin: 12px 0 24px; }
+  .ck-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .ck-table th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--rd-muted, #56625c); text-align: left; font-weight: 600; border-bottom: 1px solid var(--rd-line, #dbe3df); padding: 8px 12px 8px 0; }
+  .ck-table td { border-bottom: 1px solid var(--rd-line, #dbe3df); padding: 10px 12px 10px 0; vertical-align: top; }
+  @media (max-width: 640px) {
+    .ck-table thead { display: none; }
+    .ck-table tr { display: block; border-bottom: 1px solid var(--rd-line, #dbe3df); padding: 10px 0; }
+    .ck-table td { display: grid; grid-template-columns: 92px 1fr; gap: 8px; border: 0; padding: 3px 0; }
+    .ck-table td::before { content: attr(data-label); color: var(--rd-muted, #56625c); font-size: 13px; }
+  }
+</style>
+
+<script>
+  import { measurementAllowed, setMeasurement } from '../lib/measurement-preference.mjs';
+  const button = document.querySelector<HTMLButtonElement>('[data-measurement-switch]');
+  const status = document.querySelector<HTMLElement>('[data-measurement-status]');
+  const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  const paint = (on: boolean) => button?.setAttribute('aria-checked', String(on));
+  paint(measurementAllowed(window));
+  if (gpc && status) status.textContent = 'Tu navegador pide no ser medido (Global Privacy Control): no medimos tus visitas.';
+  button?.addEventListener('click', () => {
+    const next = button.getAttribute('aria-checked') !== 'true';
+    if (!setMeasurement(window, next)) { if (status) status.textContent = 'Tu navegador no permite guardar la elección.'; return; }
+    paint(next);
+    if (status) status.textContent = next ? 'Medición activada. Se aplicará desde la próxima página.' : 'Medición desactivada. No contaremos tus visitas en este navegador.';
+  });
+</script>

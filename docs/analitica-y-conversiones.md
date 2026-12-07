@@ -10,6 +10,11 @@ Vercel Web Analytics, cargado desde `src/layouts/BaseLayout.astro` con `@vercel/
 | `demo_request` | El servidor confirma una solicitud de demo (aparece el aviso de «recibido») | `form` (`demo_page` o `home`), `page_group` (página que trajo la visita: `home`, `tms`, `deca`, `plans`, `other`, `direct`) |
 | `contact_request` | El servidor confirma un mensaje de /contacto/ | `form` (`contact_page`), `page_group` |
 
+## Oposición y cookies (08/12/2026)
+- Sin banner: con lo que carga hoy la web no hace falta (guía AEPD de medición de audiencias, enero de 2024). Si se añade Google Analytics, píxeles, vídeos incrustados u otra herramienta no exenta, hay que poner antes un banner con «Rechazar» al mismo nivel que «Aceptar».
+- El visitante puede desactivar la medición en `/politica-cookies/#preferencias` (enlace «Configurar cookies» al pie). Se guarda `gauna_medicion=no` en localStorage (`src/lib/measurement-preference.mjs`; `analytics.mjs` sigue sin tocar almacenamiento) y `BaseLayout` no carga la analítica. También se respeta Global Privacy Control.
+- Cualquier herramienta nueva se añade a la tabla de `src/pages/politica-cookies.astro`.
+
 `cta_click` es interés, no un contacto. La conversión real es `demo_request`.
 
 Los eventos propios necesitan el plan Pro de Vercel (2 propiedades por evento como máximo). En Hobby solo se cuentan las visitas (50.000 al mes). Fuente: https://vercel.com/docs/analytics/limits-and-pricing
