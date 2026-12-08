@@ -63,3 +63,29 @@ test('analytics is cookieless and installed from the shared layout', () => {
   assert.match(layout, /watchConversions\(window, document, track\)/);
   assert.match(read('astro.config.mjs'), /webAnalytics: \{ enabled: false \}/, 'the adapter must not inject a second script');
 });
+
+test('visitors can switch off measurement, and Global Privacy Control is respected', async () => {
+  const { measurementAllowed, setMeasurement, OPT_OUT_KEY } = await import('../src/lib/measurement-preference.mjs');
+  const store = new Map();
+  const win = { navigator: {}, localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) } };
+  assert.equal(measurementAllowed(win), true);
+  assert.equal(setMeasurement(win, false), true);
+  assert.equal(store.get(OPT_OUT_KEY), 'no');
+  assert.equal(measurementAllowed(win), false);
+  setMeasurement(win, true);
+  assert.equal(measurementAllowed(win), true);
+  assert.equal(measurementAllowed({ ...win, navigator: { globalPrivacyControl: true } }), false);
+  assert.equal(measurementAllowed({ navigator: {}, get localStorage() { throw new Error('blocked'); } }), true);
+});
+
+test('analytics only loads when allowed and legal pages describe it', () => {
+  const layout = read('src/layouts/BaseLayout.astro');
+  assert.match(layout, /if \(measurementAllowed\(window\)\) \{\s*inject\(/);
+  assert.doesNotMatch(layout, /fonts\.googleapis\.com/);
+  const cookies = read('src/pages/politica-cookies.astro');
+  for (const name of ['Vercel Web Analytics', 'Cloudflare Turnstile', 'tg_checkout', 'gauna_medicion', 'id="preferencias"']) assert.ok(cookies.includes(name), name);
+  const privacy = read('src/pages/politica-privacidad.astro');
+  assert.doesNotMatch(privacy, /no activa una herramienta adicional de analítica/);
+  assert.match(privacy, /politica-cookies\/#preferencias/);
+  assert.match(read('src/components/Footer.astro'), /Configurar cookies/);
+});
