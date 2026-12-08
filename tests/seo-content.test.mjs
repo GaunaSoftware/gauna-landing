@@ -81,7 +81,7 @@ for (const [slug, expected] of Object.entries(articles)) {
 }
 
 test('the product and demo footer is limited to the selected articles', () => {
-  const selected = new Set([...Object.keys(articles), 'digitalizacion-albaranes-transporte', 'deca-ecmr-diferencias', 'e-cmr-carta-de-porte-electronica', 'ia-transporte-como-prepararse', 'procesos-manuales-empresa-transporte']);
+  const selected = new Set([...Object.keys(articles), 'digitalizacion-albaranes-transporte', 'deca-ecmr-diferencias', 'e-cmr-carta-de-porte-electronica', 'ia-transporte-como-prepararse', 'procesos-manuales-empresa-transporte', 'tms-frente-a-excel-transporte']);
   for (const filename of readdirSync(resolve(root, 'src/content/blog'))) {
     if (!filename.endsWith('.md')) continue;
     const slug = filename.slice(0, -3);

@@ -1,0 +1,42 @@
+---
+// 06/12/2026: página por tipo de transporte, grupaje (carga fraccionada).
+// Confirmado en la web: «Grupajes avanzados: agrupa envíos en un mismo viaje e intercambia cargas con tus
+// colaboradores. Módulo de Go, incluido en Pro y Pro Intelligence», EDI desde Go, colaboradores y subcontratas.
+// Confirmado por la dueña (06/12/2026): reparte el precio del viaje entre los envíos.
+// Sin confirmar (no se afirma): etiquetas por bulto y almacenes de cruce.
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+---
+<FeaturePage
+ path="/software-transporte-grupaje/"
+ title="Software para transporte de grupaje y carga fraccionada | TransGest"
+ description="Programa para empresas de grupaje: agrupa envíos de varios clientes en un mismo viaje, intercambia cargas con colaboradores y factura cada envío. Con app del chófer."
+ eyebrow="Transporte de grupaje"
+ h1="Software para empresas de transporte de grupaje"
+ lead="En el grupaje un mismo camión lleva envíos de muchos clientes. TransGest agrupa esos envíos en el viaje, te deja compartir cargas con tus colaboradores y mantiene cada envío con su documentación y su factura."
+ points={['Varios envíos en un mismo viaje', 'Precio repartido por envío', 'Cargas con colaboradores']}
+ screen="pedidos"
+ sectionsTitle="Muchos envíos, un solo viaje, sin perder ninguno."
+ sections={[
+  { title: 'Agrupar envíos en un viaje', text: 'Juntas los pedidos de distintos clientes en el mismo viaje y lo asignas a un vehículo y un chófer en la mesa de tráfico.' },
+  { title: 'Intercambio con colaboradores', text: 'Pasas o recibes cargas de otros transportistas y subcontratas, con su coste, para llenar el camión o cubrir una zona.' },
+  { title: 'Pedidos por EDI', text: 'Los pedidos de tus clientes grandes entran solos, sin teclearlos uno a uno. Incluido desde Go.' },
+  { title: 'Entrega envío a envío', text: 'El chófer marca cada descarga en la app, escanea el albarán y firma la entrega. La oficina sabe qué está entregado sin llamar.' },
+  { title: 'Factura de cada cliente', text: 'Cada envío entregado pasa a la factura de su cliente, con VeriFactu, y ves lo que falta por facturar.' },
+  { title: 'Precio repartido por envío', text: 'El precio del viaje se reparte entre los envíos que lleva, para saber cuánto cuesta y cuánto deja cada cliente.' },
+ ]}
+ planNote="Los grupajes avanzados son un módulo de Go y van incluidos en Pro y Pro Intelligence, junto con colaboradores y subcontratas."
+ faqs={[
+  { question: '¿Qué tarifa necesito para trabajar con grupajes?', answer: 'Los grupajes avanzados son un módulo que se añade a Go y vienen incluidos en Pro y Pro Intelligence. Pro incluye además colaboradores, subcontratas, comercial y tarifas.' },
+  { question: '¿Cómo sé cuánto me deja cada envío del grupaje?', answer: 'TransGest reparte el precio del viaje entre los envíos que lleva, así ves el coste y el margen de cada uno.' },
+  { question: '¿Puedo compartir cargas con otros transportistas?', answer: 'Sí. El módulo de grupajes avanzados permite intercambiar cargas con tus colaboradores.' },
+  { question: '¿Cada envío tiene su albarán y su DeCA?', answer: 'Cada pedido guarda su documentación: albarán escaneado por el chófer, fotos, firma de la entrega y, cuando corresponde, DeCA y eCMR.' },
+  { question: '¿Los clientes pueden ver sus envíos?', answer: 'Sí. Con el portal de cliente, incluido en todas las tarifas, tus clientes ven sus servicios y documentos sin llamarte.' },
+ ]}
+ related={[
+  { href: '/herramientas/palets-por-camion/', label: 'Calculadora de palets por camión' },
+  { href: '/blog/digitalizacion-albaranes-transporte/', label: 'Digitalización de albaranes' },
+  { href: '/programa-gestion-transporte-pymes/', label: 'Programa para pymes de transporte' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+/>

@@ -16,12 +16,17 @@ Datos clave:
 - [Software ADR](https://gauna.es/software-adr/): mercancías peligrosas.
 - [Facturación con VeriFactu](https://gauna.es/facturacion-verifactu-transporte/): facturas y cobros desde el servicio.
 - [Nóminas de conductores](https://gauna.es/nominas-transporte/): nóminas con dietas por viaje.
+- [Programa de gestión de transporte para pymes](https://gauna.es/programa-gestion-transporte-pymes/): TransGest para pequeñas y medianas empresas de transporte.
+- [Software de gestión de flotas](https://gauna.es/software-gestion-flotas/): vehículos, vencimientos, GPS (Movildata, 4GFlota, Geotab), gastos, taller y rentabilidad por camión.
+- [Transporte de grupaje](https://gauna.es/software-transporte-grupaje/): varios envíos en un viaje e intercambio de cargas con colaboradores.
+- [Transporte frigorífico](https://gauna.es/software-transporte-frigorifico/): temperatura en el pedido y en la app, certificado ATP con aviso y temperatura vía GPS.
 - [Planner](https://gauna.es/planner/): producto independiente de Gauna para almacenes.
 
 ## Guías
 - [Nuevo DeCA 2026](https://gauna.es/deca-2026/): qué cambia desde el 5 de octubre de 2026.
 - [Qué es un TMS de transporte](https://gauna.es/blog/que-es-un-tms-transporte/)
 - [Cuánto cuesta un software de transporte](https://gauna.es/blog/cuanto-cuesta-software-transporte/)
+- [TMS frente a Excel](https://gauna.es/blog/tms-frente-a-excel-transporte/)
 - [e-CMR o carta de porte electrónica](https://gauna.es/blog/e-cmr-carta-de-porte-electronica/)
 - [Diferencias entre DeCA y eCMR](https://gauna.es/blog/deca-ecmr-diferencias/)
 - [Digitalización de albaranes](https://gauna.es/blog/digitalizacion-albaranes-transporte/)

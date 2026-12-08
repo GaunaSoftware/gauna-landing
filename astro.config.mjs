@@ -41,6 +41,10 @@ const seoUpdatedPages = new Map([
   ['/transgest/', '2026-12-03'],
   ['/', '2026-12-03'],
   ['/transgest/precios/', '2026-12-03'],
+  ['/programa-gestion-transporte-pymes/', '2026-12-06'],
+  ['/software-gestion-flotas/', '2026-12-06'],
+  ['/software-transporte-grupaje/', '2026-12-06'],
+  ['/software-transporte-frigorifico/', '2026-12-06'],
 ]);
 
 // 06/12/2026 (auditoría SEO): los artículos sin fecha en la lista toman su fecha editorial
