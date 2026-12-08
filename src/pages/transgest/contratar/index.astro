@@ -13,13 +13,15 @@ if(!plan)return Astro.redirect('/transgest/precios/',303);
 const billing=Astro.url.searchParams.get('billing')==='annual'?'annual':'monthly';
 const ready=paymentReady(env,plan);
 const amounts=vatBreakdown(plan[billing]);
+// Autónomo (08/12/2026, dueña): alta automática, sin implantación. Texto propio.
+const selfService=plan.id==='autonomo';
 Astro.response.headers.set('Cache-Control','private, no-store');
 ---
 <BaseLayout title={`Contratar TransGest ${plan.name} | Gauna`} description="Elige tu periodicidad y revisa el importe antes de contratar TransGest." canonical="/transgest/contratar/" storefront={plan.id==='planner'?'planner':'product'} noindex>
  <div class="storefront"><section class="checkout-page" id="checkout-page" data-plan={plan.id} data-key={ready?env.PUBLIC_STRIPE_PUBLISHABLE_KEY:''} data-monthly={plan.monthly} data-annual={plan.annual}>
   <a href={plan.id==='planner'?'/planner/#precios':'/transgest/precios/'}>← {plan.id==='planner'?'Volver a Planner':'Volver a los planes'}</a>
   <p class="eyebrow">Planes y contratación</p><h1>Tu TransGest {plan.name}.</h1>
-  <p class="checkout-intro">Elige cómo quieres pagar. Revisa la suscripción, la implantación y los impuestos antes de confirmar.</p>
+  <p class="checkout-intro">{selfService?'Elige cómo quieres pagar. Revisa la suscripción y los impuestos antes de confirmar.':'Elige cómo quieres pagar. Revisa la suscripción, la implantación y los impuestos antes de confirmar.'}</p>
   <div class="checkout-grid">
    <div class="checkout-summary">
     <h2>Tu plan. Tu periodicidad.</h2>
@@ -28,12 +30,12 @@ Astro.response.headers.set('Cache-Control','private, no-store');
       <label><input type="radio" name="billing" value="monthly" checked={billing==='monthly'} />Mensual · {money(vatBreakdown(plan.monthly).total)} /mes · IVA incluido</label>
       <label><input type="radio" name="billing" value="annual" checked={billing==='annual'} />Anual · {money(vatBreakdown(plan.annual).total)} /año · IVA incluido · ahorro del 15 %</label>
      </fieldset>
-     <dl aria-live="polite"><div><dt>Suscripción (sin IVA)</dt><dd id="subscription-total">{money(amounts.net)}</dd></div><div><dt>IVA (21 %)</dt><dd id="vat-total">{money(amounts.vat)}</dd></div><div><dt>Implantación estándar</dt><dd>Incluida</dd></div><div class="checkout-grand-total"><dt>Total a pagar (IVA incluido)</dt><dd id="payment-total">{money(amounts.total)} /{billing==='annual'?'año':'mes'}</dd></div></dl>
+     <dl aria-live="polite"><div><dt>Suscripción (sin IVA)</dt><dd id="subscription-total">{money(amounts.net)}</dd></div><div><dt>IVA (21 %)</dt><dd id="vat-total">{money(amounts.vat)}</dd></div>{!selfService && <div><dt>Implantación estándar</dt><dd>Incluida</dd></div>}<div class="checkout-grand-total"><dt>Total a pagar (IVA incluido)</dt><dd id="payment-total">{money(amounts.total)} /{billing==='annual'?'año':'mes'}</dd></div></dl>
      <p class="checkout-note">La suscripción se factura automáticamente cada mes o año según tu elección. Sin coste de puesta en marcha. El desglose muestra el IVA general del 21 % de Península y Baleares; Stripe confirma el impuesto aplicable y el total según tus datos fiscales antes de pagar. Las integraciones y los trabajos especiales se realizan bajo presupuesto. Las ampliaciones se contratan aparte.</p>
      <label><input id="checkout-consent" type="checkbox" name="consent" required />He revisado el plan, la periodicidad y los importes. <a href="/aviso-legal/">Información legal</a> · <a href="/politica-privacidad/">Privacidad</a>.</label>
      <button type="submit" id="checkout-start" class="button primary" disabled={!ready}>Continuar al pago</button>
     </form>
-    <p>Tras confirmar el pago, te contactaremos para preparar la implantación y los accesos. <a href={stripeCatalog.billingPortal}>Gestionar facturas y suscripción ↗</a>. Si necesitas ayuda, escribe a <a href="mailto:hola@gauna.es">hola@gauna.es</a>.</p>
+    <p>{selfService?'Tras confirmar el pago, tu cuenta se crea al momento y te enviamos por correo el enlace para elegir tu contraseña.':'Tras confirmar el pago, te contactaremos para preparar la implantación y los accesos.'} <a href={stripeCatalog.billingPortal}>Gestionar facturas y suscripción ↗</a>. Si necesitas ayuda, escribe a <a href="mailto:hola@gauna.es">hola@gauna.es</a>.</p>
    </div>
    <div class="checkout-payment" aria-labelledby="payment-title"><h2 id="payment-title">Pago seguro</h2>
     {!ready && <div id="checkout-unavailable"><p>Estamos preparando la contratación online. Para contratar este plan, contacta con nuestro equipo.</p><a class="button primary" href="/contacto/">Hablar con Gauna ↗</a></div>}

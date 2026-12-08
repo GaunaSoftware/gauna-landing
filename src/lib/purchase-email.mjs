@@ -11,9 +11,16 @@ export function purchaseEmail({session,plan,cycle,portalUrl,replyTo}) {
  if(!Number.isSafeInteger(total)||total<0)throw new Error('Invalid paid amount');
  const rows=[['Producto',product],['Periodicidad',period]];
  if(Number.isSafeInteger(tax)&&tax>=0&&tax<=total)rows.push(['Importe sin impuestos',money(total-tax)],['IVA / impuestos pagados',money(tax)]);
- rows.push(['Total pagado (impuestos incluidos)',money(total)],['Implantación estándar','Incluida']);
- const next='Contactaremos contigo para coordinar la implantación y preparar los accesos. Si ya tienes una cuenta, coordinaremos la puesta en marcha contigo.';
- const extras='Las integraciones y los trabajos especiales se realizan bajo presupuesto.';
+ // Autónomo (08/12/2026, dueña): alta automática, sin implantación ni contacto de Gauna. Texto propio.
+ const selfService=plan.id==='autonomo';
+ rows.push(['Total pagado (impuestos incluidos)',money(total)]);
+ if(!selfService)rows.push(['Implantación estándar','Incluida']);
+ const next=selfService
+  ?'Tu cuenta se crea automáticamente. En unos minutos recibirás otro correo, «Invitación a TransGest», con tu código de empresa y el botón para elegir tu contraseña. Ese enlace caduca en 72 horas; si caduca, ábrelo igualmente y pide uno nuevo.'
+  :'Contactaremos contigo para coordinar la implantación y preparar los accesos. Si ya tienes una cuenta, coordinaremos la puesta en marcha contigo.';
+ const extras=selfService
+  ?'Dentro de TransGest tienes a Trania, el asistente, para resolver tus dudas de uso.'
+  :'Las integraciones y los trabajos especiales se realizan bajo presupuesto.';
  const subject=`Gracias por tu compra · ${product}`;
  const text=`Gracias por confiar en ${product}.\n\nHemos recibido tu pago correctamente.\n\n${rows.map(([label,value])=>`${label}: ${value}`).join('\n')}\n\n${next}\n${extras}\n\nConsulta tus facturas y gestiona tu suscripción: ${portalUrl}\n\nSi necesitas ayuda, responde a este correo o escribe a ${replyTo}.\n\nReferencia de pago: ${session.id}\nGauna Software · https://gauna.es`;
  const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(subject)}</title></head>

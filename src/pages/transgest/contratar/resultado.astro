@@ -14,7 +14,7 @@ Astro.response.headers.set('Referrer-Policy','no-referrer');
  const id=new URL(location.href).searchParams.get('session_id');
  async function check(){
   try{const response=await fetch('/api/stripe/status?session_id='+encodeURIComponent(id||''));const data=await response.json();if(!response.ok)throw new Error();
-   if(data.status==='complete'&&data.paymentStatus==='paid'){heading.textContent='Pago recibido.';message.textContent='Gracias. Te contactaremos para preparar la implantación y los accesos de TransGest. Recibirás la confirmación por email.';}
+   if(data.status==='complete'&&data.paymentStatus==='paid'){heading.textContent='Pago recibido.';message.textContent=data.plan==='autonomo'?'Gracias. Estamos creando tu cuenta: en unos minutos recibirás un correo con el botón para elegir tu contraseña y entrar en TransGest.':'Gracias. Te contactaremos para preparar la implantación y los accesos de TransGest. Recibirás la confirmación por email.';}
    else{heading.textContent='El pago no está confirmado.';message.textContent='Todavía no hemos recibido la confirmación del cobro. Puedes volver a los planes para continuar o contactar con nuestro equipo.';}
   }catch{heading.textContent='Revisa la confirmación del pago.';message.textContent='No podemos verificarlo desde este navegador. Comprueba el correo de confirmación o contacta con hola@gauna.es antes de repetir el pago.';}
  }check();

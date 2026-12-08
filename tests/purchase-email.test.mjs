@@ -16,9 +16,18 @@ test('purchase thanks cover all plans and both cycles with the actual paid tax a
   assert.ok(mail.text.includes(cycle==='annual'?'Anual':'Mensual'));
   assert.ok(mail.text.includes(`Total pagado (impuestos incluidos): ${money(paid.total)}`));
   assert.ok(mail.text.includes(`IVA / impuestos pagados: ${money(paid.vat)}`));
-  assert.ok(mail.text.includes('Implantación estándar: Incluida'));
-  assert.ok(mail.text.includes('bajo presupuesto'));
-  assert.ok(mail.text.includes('coordinar la implantación y preparar los accesos'));
+  // Autónomo (08/12/2026, dueña): alta automática, con su propio texto y sin implantación.
+  if(plan.id==='autonomo'){
+   assert.ok(!mail.text.includes('Implantación'));
+   assert.ok(!/contactaremos|coordinar/i.test(mail.text));
+   assert.ok(mail.text.includes('Tu cuenta se crea automáticamente'));
+   assert.ok(mail.text.includes('«Invitación a TransGest»'));
+   assert.ok(mail.text.includes('pide uno nuevo'));
+  }else{
+   assert.ok(mail.text.includes('Implantación estándar: Incluida'));
+   assert.ok(mail.text.includes('bajo presupuesto'));
+   assert.ok(mail.text.includes('coordinar la implantación y preparar los accesos'));
+  }
   assert.ok(mail.html.includes(stripeCatalog.billingPortal));
   assert.equal(mail.reply_to,'hola@gauna.es');
   if(plan.id==='planner')assert.equal(mail.subject,'Gracias por tu compra · Planner');

@@ -38,9 +38,9 @@ export function paymentHandlers({env,stripe,sendEmail,allowRequest=rateAllowed,o
   const email=session.customer_details?.email;
   if(!email)throw new Error('Missing customer email');
   const amount=money(session.amount_total);
-  const text=`Pago recibido de TransGest ${plan.name}.\nPeriodicidad: ${cycle==='annual'?'anual':'mensual'}.\nTotal pagado: ${amount}, impuestos incluidos según Stripe.\nReferencia: ${session.id}.\nContactaremos contigo para preparar la implantación y los accesos.\nConsulta tus facturas y gestiona tu suscripción: ${stripeCatalog.billingPortal}\nSi necesitas ayuda, escribe a hola@gauna.es.`;
+  const text=`Pago recibido de TransGest ${plan.name}.\nPeriodicidad: ${cycle==='annual'?'anual':'mensual'}.\nTotal pagado: ${amount}, impuestos incluidos según Stripe.\nReferencia: ${session.id}.\n${plan.id==='autonomo'?'Tu cuenta se crea automáticamente y recibirás por correo el enlace para elegir tu contraseña.':'Contactaremos contigo para preparar la implantación y los accesos.'}\nConsulta tus facturas y gestiona tu suscripción: ${stripeCatalog.billingPortal}\nSi necesitas ayuda, escribe a hola@gauna.es.`;
   await sendEmail({to:[email],...purchaseEmail({session,plan,cycle,portalUrl:stripeCatalog.billingPortal,replyTo:env.CONTACT_TO_EMAIL||'hola@gauna.es'}),idempotencyKey:`gauna-customer-${session.id}`});
-  await sendEmail({to:[env.CONTACT_TO_EMAIL||'hola@gauna.es'],subject:`Nueva contratación · TransGest ${plan.name}`,text:`${text}\nCliente: ${email}\nCliente Stripe: ${session.customer}\nSuscripción: ${session.subscription}\nRevisar y preparar la implantación.`,idempotencyKey:`gauna-merchant-${session.id}`});
+  await sendEmail({to:[env.CONTACT_TO_EMAIL||'hola@gauna.es'],subject:`Nueva contratación · TransGest ${plan.name}`,text:`${text}\nCliente: ${email}\nCliente Stripe: ${session.customer}\nSuscripción: ${session.subscription}\n${plan.id==='autonomo'?'Alta automática: TransGest crea la empresa y envía la invitación. No hay implantación que preparar.':'Revisar y preparar la implantación.'}`,idempotencyKey:`gauna-merchant-${session.id}`});
   await stripe.checkout.sessions.update(session.id,{metadata:{gauna_notified:'yes'}});
   return true;
  };
