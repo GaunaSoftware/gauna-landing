@@ -17,6 +17,8 @@
 .rd-page>header.sticky{background:color-mix(in srgb,var(--rd-bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rd-line)}
 .rd-page>header nav a{color:var(--rd-ink);transition:color .18s}
 .rd-page>header nav a:hover{color:var(--rd-forest)}
+/* El botón del menú móvil está dentro de nav: sin esto hereda el color de los enlaces y queda negro sobre negro. */
+.rd-page>header nav a.btn-primary,.rd-page>header nav a.btn-primary:hover{color:#fff}
 .rd-page>header .btn-primary{background:var(--rd-ink);border-radius:999px;transition:background-color .18s,transform .18s}
 .rd-page>header .btn-primary:hover{background:var(--rd-forest)}
 .rd-page>header .btn-primary:active{transform:scale(.97)}
