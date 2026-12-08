@@ -11,6 +11,7 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const apiSource = stripTypeScriptTypes(read('src/pages/api/contact.ts'))
   .replace(/import\s*\{[\s\S]*?\}\s*from\s*['"]@\/lib\/security['"];?/, '')
+  .replace(/import\s*\{[\s\S]*?\}\s*from\s*['"]@\/lib\/hubspot\.mjs['"];?/, '')
   .replaceAll('import.meta.env', '__env')
   .replaceAll('export const ', 'const ')
   + '\nglobalThis.routes = { POST, GET };';
@@ -25,9 +26,15 @@ const fixture = () => ({
 function api(options = {}) {
   const emails = [];
   const tokens = [];
+  const leads = [];
   const context = {
+    sendLeadToHubspot: async ({ token, lead }) => {
+      leads.push({ token, lead });
+      if (options.hubspotFails) throw new Error('Mock HubSpot failure');
+      return { contactId: '1' };
+    },
     Request, Response, AbortSignal, Error,
-    __env: options.noKey ? {} : { RESEND_API_KEY: 'test-only-not-a-real-key' },
+    __env: options.noKey ? {} : { RESEND_API_KEY: 'test-only-not-a-real-key', ...(options.hubspot ? { HUBSPOT_TOKEN: 'test-only-hubspot' } : {}) },
     console: { error() {}, warn() {} },
     getClientIp: () => 'test-only-ip',
     isHoneypotFilled: (data) => Boolean(data.website),
@@ -47,7 +54,7 @@ function api(options = {}) {
   };
   vm.runInNewContext(apiSource, context, { filename: 'contact.ts', timeout: 2000 });
   return {
-    emails, tokens,
+    emails, tokens, leads,
     post: (data) => context.routes.POST({ request: new Request('https://example.com/api/contact', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
     }) }),
@@ -286,3 +293,40 @@ for (const [page, property] of [['index.astro', 'featured'], ['precios.astro', '
     assert.equal(JSON.stringify(plans.filter((plan) => plan[property]).map((plan) => plan.name)), '["Pro Intelligence"]');
   });
 }
+
+test('HubSpot: demo lead with source page is sent after the email', async () => {
+  const server = api({ hubspot: true });
+  const response = await server.post(validDemo());
+  assert.equal(response.status, 200);
+  assert.equal(server.emails.length, 1);
+  assert.equal(server.leads.length, 1);
+  assert.equal(server.leads[0].token, 'test-only-hubspot');
+  assert.equal(server.leads[0].lead.type, 'demo');
+  assert.equal(server.leads[0].lead.sourcePage, '/blog/digitalizacion-albaranes-transporte/');
+  assert.equal(server.leads[0].lead.vehicles, '6-20');
+});
+
+test('HubSpot: contact lead is sent too, and the email shows the source page', async () => {
+  const server = api({ hubspot: true });
+  const response = await server.post({ ...fixture(), type: 'contact' });
+  assert.equal(response.status, 200);
+  assert.equal(server.leads[0].lead.type, 'contact');
+  assert.equal(server.leads[0].lead.topic, 'Otra consulta');
+  assert.match(server.emails[0].html, /Página de origen<\/strong><\/td><td>\/blog\/digitalizacion-albaranes-transporte\//);
+});
+
+test('HubSpot: a CRM failure still answers success because the email was sent', async () => {
+  const server = api({ hubspot: true, hubspotFails: true });
+  const response = await server.post(validDemo());
+  assert.equal(response.status, 200);
+  assert.equal(server.emails.length, 1);
+});
+
+test('HubSpot: without token, or when the email fails, nothing reaches the CRM', async () => {
+  const noToken = api();
+  await noToken.post(validDemo());
+  assert.equal(noToken.leads.length, 0);
+  const failing = api({ hubspot: true, providerStatus: 500 });
+  assert.equal((await failing.post(validDemo())).status, 502);
+  assert.equal(failing.leads.length, 0);
+});

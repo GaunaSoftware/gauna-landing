@@ -20,8 +20,9 @@ const blobSha = (file) => {
 // Their behavior is covered by deca-delivery.test.mjs; all other boundaries remain.
 const unchangedFiles = {
   // Demo: email o teléfono, número de vehículos y página de origen (cambios SEO del 23/11/2026, PR pendiente de revisión).
-  'src/pages/api/contact.ts': 'f51993ce8d7d93678a96751bbe44ec8050ae6aa5',
-  'src/pages/contacto.astro': '93ec304f4677d4aeaeff76f346c108b1dd574e77',
+  // Leads de demo y contacto también a HubSpot, con página de origen en contacto (06/12/2026, PR pendiente de revisión).
+  'src/pages/api/contact.ts': '45ad0b48eab5e577e51269b76b852eeb5cc634a4',
+  'src/pages/contacto.astro': '8ef4f1aa48968f7407c826f6bd6ca63e4128cf27',
   // Approved post-deadline DeCA update and contextual albaranes link (2026-10-18).
   // Enlace «nuevo DeCA 2026» hacia /deca-2026/ (autorizado el 27/11/2026, PR pendiente de revisión).
   'src/content/blog/que-es-deca-transporte.md': '1f5401630729d2997d38e5054b596848103f2ad5',

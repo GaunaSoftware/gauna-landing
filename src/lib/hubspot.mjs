@@ -94,3 +94,48 @@ export async function sendOfferToHubspot({fetch: fetchImpl, token, stage = 'cont
  } catch { /* sin enlace directo: el negocio se ha creado igual */ }
  return {dealId, companyId, contactId, url};
 }
+
+/**
+ * Solicitud de demo o mensaje de contacto de la web: contacto (por email si lo hay), empresa y nota con los datos
+ * y la página de origen. No crea negocio: eso lo decide el comercial al cualificar el lead.
+ * @param lead {type: 'demo'|'contact', name, company, email, phone, vehicles, profile, topic, message, sourcePage, today: Date}
+ * @returns {{contactId, companyId, noteId}}
+ */
+export async function sendLeadToHubspot({fetch: fetchImpl, token, lead}) {
+ if (!token) throw new HubspotError('HubSpot no está configurado', 503);
+ const call = client(fetchImpl, token);
+ const isDemo = lead.type === 'demo';
+ const company = text(lead.company, 120);
+ const email = text(lead.email, 160).toLowerCase();
+ const phone = text(lead.phone, 40);
+ const [firstname, ...rest] = text(lead.name, 120).split(/\s+/);
+ const source = text(lead.sourcePage) || 'desconocida';
+
+ // Contacto: se actualiza si ya existe con el mismo email; si no, se crea como lead nuevo.
+ let contactId = await findOne(call, 'contacts', 'email', email);
+ const properties = {...(company && {company}), ...(email && {email}), ...(firstname && {firstname}), ...(rest.length && {lastname: rest.join(' ')}), ...(phone && {phone})};
+ if (contactId) await call('PATCH', `/crm/v3/objects/contacts/${contactId}`, {properties});
+ else contactId = (await call('POST', '/crm/v3/objects/contacts', {properties: {...properties, lifecyclestage: 'lead', hs_lead_status: 'NEW'}})).id;
+
+ let companyId = null;
+ if (company) {
+  companyId = await findOne(call, 'companies', 'name', company);
+  if (!companyId) companyId = (await call('POST', '/crm/v3/objects/companies', {properties: {name: company}})).id;
+  await call('PUT', `/crm/v4/objects/contacts/${contactId}/associations/default/companies/${companyId}`);
+ }
+
+ const rows = [
+  ['Origen', isDemo ? 'Solicitud de demo (web)' : 'Formulario de contacto (web)'],
+  ['Página de origen', source],
+  ...(lead.vehicles ? [['Número de vehículos', lead.vehicles]] : []),
+  ...(lead.profile ? [['Tipo de empresa', lead.profile]] : []),
+  ...(lead.topic ? [['Motivo', lead.topic]] : []),
+ ].map(([label, value]) => `<tr><td><b>${esc(label)}</b></td><td>${esc(text(value, 300))}</td></tr>`).join('');
+ const message = text(lead.message, 5000);
+ const body = `<p><b>${isDemo ? 'Nueva solicitud de demo' : 'Nuevo contacto'} desde gauna.es</b></p><table>${rows}</table>`
+  + (message ? `<p style="white-space:pre-wrap">${esc(message)}</p>` : '');
+ const note = await call('POST', '/crm/v3/objects/notes', {properties: {hs_timestamp: lead.today.toISOString(), hs_note_body: body}});
+ await call('PUT', `/crm/v4/objects/notes/${note.id}/associations/default/contacts/${contactId}`);
+ if (companyId) await call('PUT', `/crm/v4/objects/notes/${note.id}/associations/default/companies/${companyId}`);
+ return {contactId, companyId, noteId: note.id};
+}

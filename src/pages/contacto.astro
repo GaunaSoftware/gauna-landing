@@ -305,6 +305,13 @@ export const prerender = false;
   const btnText = btn?.querySelector('[data-btn-text]');
   const btnLoading = btn?.querySelector('[data-btn-loading]');
 
+  // Página de gauna.es desde la que llega el contacto (solo la ruta), para saber qué páginas traen leads.
+  let sourcePage = '';
+  try {
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    if (referrer && referrer.origin === window.location.origin) sourcePage = referrer.pathname.slice(0, 200);
+  } catch { /* Sin página de origen. */ }
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form || !btn || btn.disabled || !form.reportValidity()) return;
@@ -323,6 +330,7 @@ export const prerender = false;
       phone: formData.get('phone'),
       topic: String(formData.get('topic') || ''),
       message: String(formData.get('message') || ''),
+      sourcePage,
       website: formData.get('website'),
       turnstileToken: formData.get('turnstileToken'),
       startedAt: formData.get('startedAt'),
