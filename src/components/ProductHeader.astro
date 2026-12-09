@@ -7,10 +7,12 @@ const links = planner ? [
   {href:'/planner/#funcionalidades',label:'Funcionalidades'},
   {href:'/planner/#capturas',label:'Ver Planner'},
   {href:'/planner/#precios',label:'Precio'},
+  {href:'/herramientas/',label:'Herramientas'},
 ] : [
   {href:'/transgest/#como-funciona',label:'Cómo funciona'},
   {href:'/transgest/#capacidades',label:'Funcionalidades'},
   {href:'/transgest/precios/',label:'Precios'},
+  {href:'/herramientas/',label:'Herramientas'},
 ];
 ---
 <header class="sticky top-0 z-50 bg-white/95 border-b border-slate-100">
@@ -19,7 +21,7 @@ const links = planner ? [
       <a href={home} aria-label={planner?'Planner, inicio':'TransGest, inicio'}>{planner ? <span class="planner-wordmark">Planner</span> : <LogoTransGest variant="compact" class="product-header-wordmark" />}</a>
       <a class="product-gauna-link" href="/" aria-label="Volver a Gauna">← Gauna</a>
     </div>
-    <nav class="hidden md:flex gap-6 text-sm text-slate-600" aria-label={planner?'Planner':'TransGest'}>
+    <nav class="hidden md:flex gap-5 lg:gap-6 text-sm text-slate-600 whitespace-nowrap" aria-label={planner?'Planner':'TransGest'}>
       {links.map(link=><a href={link.href}>{link.label}</a>)}
     </nav>
     <div class="flex items-center gap-3">
