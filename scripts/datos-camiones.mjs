@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseMinistryStations, compactOverpass, enrichStops } from '../src/lib/truck-route.mjs';
-import { OVERPASS_QUERY, OVERPASS_SERVERS, MINISTRY_URL } from '../src/lib/truck-sources.mjs';
+import { OVERPASS_TILES, overpassQuery, OVERPASS_SERVERS, MINISTRY_URL } from '../src/lib/truck-sources.mjs';
 
 const dir = process.argv[2] || 'datos-camiones';
 mkdirSync(dir, { recursive: true });
@@ -29,19 +29,32 @@ const stations = await attempt('Ministerio', async () => {
   return value;
 }) ?? read('gasolineras.json');
 
-const stops = await attempt('Overpass', async () => {
+// Una consulta por zona; cada zona prueba los servidores en orden y se reintenta por separado.
+async function tile(bbox) {
   const errors = [];
   for (const url of OVERPASS_SERVERS) {
     try {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'gauna.es paradas para camiones (1 consulta al día)' }, body: new URLSearchParams({ data: OVERPASS_QUERY }), signal: AbortSignal.timeout(240_000) });
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'gauna.es paradas para camiones (1 consulta al día)' }, body: new URLSearchParams({ data: overpassQuery(bbox) }), signal: AbortSignal.timeout(200_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const list = compactOverpass(await res.json());
-      if (list.length < 200) throw new Error('Respuesta incompleta');
-      return list;
+      const text = await res.text();
+      if (!text.startsWith('{')) throw new Error(`no es JSON: ${text.replace(/\s+/g, ' ').slice(0, 200)}`);
+      const data = JSON.parse(text);
+      if (data.remark) throw new Error(`Overpass: ${data.remark}`);
+      return data.elements || [];
     } catch (error) { errors.push(`${new URL(url).host}: ${error.message}`); }
   }
   throw new Error(errors.join(' | '));
-}) ?? read('paradas.json')?.stops;
+}
+const elements = [];
+let failed = 0;
+for (const bbox of OVERPASS_TILES) {
+  const got = await attempt(`Overpass ${bbox.join(',')}`, () => tile(bbox));
+  if (got) elements.push(...got); else failed++;
+  await sleep(5_000);
+}
+const fresh = failed === 0 ? compactOverpass({ elements }) : null;
+if (failed) console.warn(`Overpass: ${failed} zonas sin datos; se conserva la copia anterior si la hay`);
+const stops = (fresh && fresh.length >= 200 ? fresh : null) ?? read('paradas.json')?.stops;
 
 if (!stations && !stops) { console.error('Sin datos nuevos ni copia anterior'); process.exit(1); }
 const today = new Date().toISOString().slice(0, 10);

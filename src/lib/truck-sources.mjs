@@ -8,17 +8,21 @@ export const OVERPASS_SERVERS = [
 ];
 // Copia diaria que guarda .github/workflows/datos-camiones.yml en la rama «datos-camiones» (repositorio público).
 export const SNAPSHOT_BASE = 'https://raw.githubusercontent.com/GaunaSoftware/gauna-landing/datos-camiones/';
-export const OVERPASS_QUERY = `[out:json][timeout:120];
-area["ISO3166-1"="ES"][admin_level=2]->.es;
+// España en 5 zonas (sur, oeste), (norte, este): la consulta por zonas con [bbox] es mucho más ligera que una sola
+// consulta por el área del país, que los servidores públicos cortan por tiempo. Las zonas tocan algo de Portugal,
+// Francia y Andorra: esas paradas sirven en ruta y se quedan sin provincia (no salen en las páginas de provincias).
+export const OVERPASS_TILES = [
+  [35.2, -9.6, 39.0, -3.0], [35.2, -3.0, 39.0, 4.5],
+  [39.0, -9.6, 44.0, -3.0], [39.0, -3.0, 44.0, 4.5],
+  [27.5, -18.3, 29.5, -13.3],
+];
+export const overpassQuery = ([s, w, n, e]) => `[out:json][timeout:170][bbox:${s},${w},${n},${e}];
 (
-  nwr["highway"="services"](area.es);
-  nwr["highway"="rest_area"](area.es);
-  nwr["amenity"="parking"]["hgv"~"^(yes|designated|only)$"](area.es);
-  nwr["amenity"="parking"]["parking"="truck"](area.es);
+  nwr["highway"="services"];
+  nwr["highway"="rest_area"];
+  nwr["amenity"="parking"]["hgv"~"^(yes|designated|only)$"];
+  nwr["amenity"="parking"]["parking"="truck"];
 )->.stops;
-(
-  nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around.stops:250);
-  nwr["amenity"~"^(restaurant|fast_food|cafe)$"]["hgv"~"^(yes|designated)$"](area.es);
-)->.food;
+nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around.stops:250)->.food;
 (.stops; .food;);
 out center tags;`;
