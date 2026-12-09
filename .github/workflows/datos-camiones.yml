@@ -44,6 +44,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Esta rama solo guarda datos: que Vercel no despliegue vistas previas de ella.
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json
           git add -A
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -q -m "Datos de camiones $(date -u +%F)"
