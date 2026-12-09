@@ -8,5 +8,5 @@ export const GET: APIRoute = async () => {
   const data = await loadStations();
   if (!data) return new Response(JSON.stringify({ error: 'Los precios del gasóleo no están disponibles ahora mismo.', motivo: lastError.stations ?? null }), { status: 503, headers: { 'Content-Type': 'application/json' } });
   const stations = data.stations.map(({ v, m, ...rest }) => rest);
-  return new Response(JSON.stringify({ date: data.date, stations }), { headers: { 'Content-Type': 'application/json; charset=utf-8', ...cdnHeaders(21600) } });
+  return new Response(JSON.stringify({ date: data.date, stations }), { headers: { 'Content-Type': 'application/json; charset=utf-8', ...cdnHeaders(lastError.stations ? 1800 : 21600) } });
 };
