@@ -5,7 +5,12 @@
 import { parseMinistryStations, compactOverpass, enrichStops } from './truck-route.mjs';
 
 const MINISTRY = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
-const OVERPASS = 'https://overpass-api.de/api/interpreter';
+// Servidor principal y réplicas públicas de Overpass: si uno rechaza o falla, se prueba el siguiente.
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+];
 export const OVERPASS_QUERY = `[out:json][timeout:120];
 area["ISO3166-1"="ES"][admin_level=2]->.es;
 (
@@ -29,7 +34,7 @@ let pendingStations: Promise<Stations | null> | null = null;
 let pendingStops: Promise<Stops | null> | null = null;
 /** Último motivo de fallo (sin datos sensibles), para saber por qué una respuesta es 503. */
 export const lastError: { stations?: string; stops?: string } = {};
-const reason = (error: any) => [error?.name, error?.message, error?.cause?.code ?? error?.cause?.message].filter(Boolean).join(': ').slice(0, 160);
+const reason = (error: any) => [error?.name, error?.message, error?.cause?.code ?? error?.cause?.message].filter(Boolean).join(': ').slice(0, 300);
 const UA = 'Mozilla/5.0 (compatible; gauna.es planificador de rutas para camiones)';
 
 export function loadStations(): Promise<Stations | null> {
@@ -59,17 +64,29 @@ export function loadStops(): Promise<Stops | null> {
   if (stops && Date.now() - stops.at < stops.ttl) return Promise.resolve(stops.value);
   pendingStops ??= (async () => {
     try {
-      const [res, st] = await Promise.all([
-        fetch(OVERPASS, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'gauna.es paradas para camiones (1 consulta por semana)' },
-          body: new URLSearchParams({ data: OVERPASS_QUERY }), signal: AbortSignal.timeout(55_000),
-        }),
+      const deadline = Date.now() + 55_000;
+      const [list, st] = await Promise.all([
+        (async () => {
+          const errors: string[] = [];
+          for (const url of OVERPASS) {
+            const left = deadline - Date.now();
+            if (left < 5_000) break;
+            try {
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'gauna.es paradas para camiones (1 consulta por semana)' },
+                body: new URLSearchParams({ data: OVERPASS_QUERY }), signal: AbortSignal.timeout(left),
+              });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const found = compactOverpass(await res.json());
+              if (found.length < 200) throw new Error('Respuesta incompleta');
+              return found;
+            } catch (error) { errors.push(`${new URL(url).host}: ${reason(error)}`); }
+          }
+          throw new Error(errors.join(' | ') || 'Sin tiempo');
+        })(),
         loadStations(),
       ]);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const list = compactOverpass(await res.json());
-      if (list.length < 200) throw new Error('Respuesta incompleta');
       delete lastError.stops;
       // Sin precios del Ministerio no hay provincia: guardar solo 15 min y volver a intentarlo.
       stops = { at: Date.now(), ttl: st ? 7 * 24 * 3600e3 : 15 * 60e3, value: { date: new Date().toISOString().slice(0, 10), stops: list, parkings: enrichStops(list, st?.stations ?? []), complete: !!st } };
