@@ -27,17 +27,23 @@ let stations: { at: number; value: Stations } | null = null;
 let stops: { at: number; value: Stops } | null = null;
 let pendingStations: Promise<Stations | null> | null = null;
 let pendingStops: Promise<Stops | null> | null = null;
+/** Último motivo de fallo (sin datos sensibles), para saber por qué una respuesta es 503. */
+export const lastError: { stations?: string; stops?: string } = {};
+const reason = (error: any) => [error?.name, error?.message, error?.cause?.code ?? error?.cause?.message].filter(Boolean).join(': ').slice(0, 160);
+const UA = 'Mozilla/5.0 (compatible; gauna.es planificador de rutas para camiones)';
 
 export function loadStations(): Promise<Stations | null> {
   if (stations && Date.now() - stations.at < 6 * 3600e3) return Promise.resolve(stations.value);
   pendingStations ??= (async () => {
     try {
-      const res = await fetch(MINISTRY, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(25_000) });
+      const res = await fetch(MINISTRY, { headers: { Accept: 'application/json', 'User-Agent': UA }, signal: AbortSignal.timeout(25_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const value = parseMinistryStations(await res.json());
       if (value.stations.length < 1000) throw new Error('Respuesta incompleta');
       stations = { at: Date.now(), value };
+      delete lastError.stations;
     } catch (error) {
+      lastError.stations = reason(error);
       console.error('[truck-data] Precios del Ministerio no disponibles:', error);
     } finally { pendingStations = null; }
     return stations?.value ?? null;
@@ -64,8 +70,10 @@ export function loadStops(): Promise<Stops | null> {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const list = compactOverpass(await res.json());
       if (list.length < 200) throw new Error('Respuesta incompleta');
+      delete lastError.stops;
       stops = { at: Date.now(), value: { date: new Date().toISOString().slice(0, 10), stops: list, parkings: enrichStops(list, st?.stations ?? []) } };
     } catch (error) {
+      lastError.stops = reason(error);
       console.error('[truck-data] Paradas de OpenStreetMap no disponibles:', error);
     } finally { pendingStops = null; }
     return stops?.value ?? null;
