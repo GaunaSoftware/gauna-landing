@@ -1,0 +1,127 @@
+---
+// MAQUETA (09/12/2026), sin publicar: planificador de rutas para camiones. Datos de ejemplo, sin cálculo real.
+import ToolPage from '@components/ToolPage.astro';
+export const prerender = true;
+const faqs = [
+ { question: '¿La ruta tiene en cuenta la altura y el peso del camión?', answer: 'Sí. Calculamos el recorrido para camión con la altura, el peso y los ejes que indiques, y te avisamos si hay un tramo con limitación.' },
+ { question: '¿De dónde salen los precios del gasóleo?', answer: 'De los precios que las gasolineras comunican cada día al Ministerio para la Transición Ecológica. Mostramos la fecha de la última actualización.' },
+ { question: '¿Dónde me recomienda hacer la pausa?', answer: 'Antes de llegar a 4 horas y 30 minutos de conducción buscamos áreas de servicio y aparcamientos con sitio para camiones cerca de la ruta, según el Reglamento (CE) 561/2006.' },
+ { question: '¿Necesito registrarme?', answer: 'No. La herramienta es gratuita y no pide registro.' },
+];
+const stops = [
+ { time: '08:00', km: '0 km', title: 'Salida · Murcia', text: '' },
+ { time: '09:50', km: '138 km', title: 'Repostar · gasóleo más barato en la ruta', text: 'Gasolinera A (ejemplo) en la A-30, la más barata de la ruta', tag: 'Gasóleo' },
+ { time: '12:25', km: '330 km', title: 'Pausa de 45 min · área de servicio', text: 'Área de ejemplo en la A-3 · aparcamiento de camiones, restaurante y duchas', tag: 'Pausa' },
+ { time: '14:10', km: '402 km', title: 'Llegada · Madrid', text: '' },
+];
+const fuel = [
+ ['Gasolinera A (ejemplo)', 'A-30, km 138', '0,4 km', '1,289 €/l', 'Sí'],
+ ['Gasolinera B (ejemplo)', 'A-31, km 212', '0,1 km', '1,319 €/l', 'Sí'],
+ ['Gasolinera C (ejemplo)', 'A-3, km 330', '0,0 km', '1,349 €/l', 'No'],
+];
+const food = [
+ ['Área de servicio (ejemplo)', 'A-3, km 330', 'Parking camiones · restaurante · duchas'],
+ ['Restaurante de carretera (ejemplo)', 'A-31, km 205', 'Parking camiones · menú del día'],
+ ['Área de descanso (ejemplo)', 'A-30, km 96', 'Parking camiones · sin servicios'],
+];
+---
+<ToolPage path="/herramientas/ruta-camion/" title="Planificador de rutas para camiones: gasolineras y paradas | Gauna" description="Calcula la ruta para tu camión con altura y peso, y mira dónde repostar el gasóleo más barato, dónde hacer la pausa y dónde comer. Gratis y sin registro." h1="Planificador de rutas para camiones" intro="Pon origen y destino, y te decimos por dónde ir con tu camión, dónde repostar más barato y dónde parar a comer o descansar." appName="Planificador de rutas para camiones" faqs={faqs} faqTitle="Sobre el planificador de rutas.">
+ <p class="mock-flag">Maqueta para revisar · datos de ejemplo</p>
+ <div class="tool route-tool">
+  <form class="tool-form" novalidate>
+   <fieldset><legend>Ruta</legend><div class="tool-grid">
+    <label>Origen<input value="Murcia" /></label>
+    <label>Destino<input value="Madrid" /></label>
+    <label class="span2">Pasando por<input placeholder="Un pueblo o ciudad (opcional)" /></label>
+    <label>Salida<input value="10/12/2026 08:00" /></label>
+   </div></fieldset>
+   <fieldset><legend>Tu camión</legend><div class="tool-grid">
+    <label>Vehículo<select><option>Tráiler 40 t</option><option>Rígido 18 t</option><option>Furgoneta 3,5 t</option></select></label>
+    <label>Altura<input value="4,00 m" /></label>
+    <label>Consumo<input value="32 l/100 km" /><small>Para estimar el gasóleo del viaje.</small></label>
+    <label class="check span2"><input type="checkbox" /> Llevo mercancía peligrosa (ADR)</label>
+   </div></fieldset>
+   <button class="button" type="button">Calcular ruta</button>
+  </form>
+  <div class="tool-result">
+   <span class="tag">Apta para tu camión</span>
+   <p>Murcia → Madrid por A-30 y A-3</p>
+   <p class="big">402 km</p>
+   <dl>
+    <div><dt>Al volante</dt><dd>5 h 25 min</dd></div>
+    <div><dt>Llegada, con la pausa</dt><dd>14:10</dd></div>
+    <div><dt>Gasóleo estimado</dt><dd>129 l · 166,28 €</dd></div>
+   </dl>
+   <p class="fine">Precio de la gasolinera más barata en ruta. Actualizado hoy.</p>
+  </div>
+ </div>
+
+ <div class="route-map" aria-label="Mapa de la ruta (ejemplo)">
+  <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet" role="img">
+   <rect width="1000" height="380" fill="var(--soft)"/>
+   <path d="M60 330 C 180 300, 220 240, 330 230 S 520 180, 600 140 S 820 70, 940 50" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+   <path d="M60 330 C 180 300, 220 240, 330 230 S 520 180, 600 140 S 820 70, 940 50" fill="none" stroke="var(--forest)" stroke-width="5" stroke-linecap="round"/>
+   <g font-family="inherit" font-size="15" fill="var(--ink)">
+    <circle cx="60" cy="330" r="9" fill="var(--forest)"/><text x="78" y="350">Murcia</text>
+    <circle cx="940" cy="50" r="9" fill="var(--forest)"/><text x="860" y="34">Madrid</text>
+    <g transform="translate(330 230)"><circle r="15" fill="#fff" stroke="var(--forest)" stroke-width="2"/><text x="-6" y="5" font-size="13" font-weight="700" fill="var(--forest)">G</text><text x="-40" y="40" font-size="13" fill="var(--muted)">Repostar</text></g>
+    <g transform="translate(470 200)"><circle r="11" fill="#fff" stroke="var(--muted)" stroke-width="1.5"/><text x="-4" y="4" font-size="11" fill="var(--muted)">G</text></g>
+    <g transform="translate(760 95)"><circle r="15" fill="var(--orange)"/><text x="-6" y="5" font-size="13" font-weight="700">P</text><text x="-30" y="-24" font-size="13" fill="var(--muted)">Pausa</text></g>
+    <g transform="translate(560 158)"><circle r="11" fill="#fff" stroke="var(--muted)" stroke-width="1.5"/><text x="-4" y="4" font-size="11" fill="var(--muted)">C</text></g>
+   </g>
+  </svg>
+  <p class="map-legend"><span><b class="dot g">G</b> gasolinera</span><span><b class="dot p">P</b> pausa recomendada</span><span><b class="dot c">C</b> comer</span><span class="attr">Mapa: © colaboradores de OpenStreetMap</span></p>
+ </div>
+
+ <div class="route-cols">
+  <section class="route-panel">
+   <h2 class="panel-title">Tu día, parada a parada</h2>
+   <ol class="timeline">{stops.map((s) => <li><span class="t">{s.time}</span><div><p class="st">{s.title}{s.tag && <span class="pill">{s.tag}</span>}</p><p class="sx">{s.km}{s.text && ` · ${s.text}`}</p></div></li>)}</ol>
+  </section>
+  <section class="route-panel">
+   <h2 class="panel-title">Gasolineras en la ruta</h2>
+   <table class="route-table"><thead><tr><th>Gasolinera</th><th>Dónde</th><th>Desvío</th><th>Gasóleo A</th><th>AdBlue</th></tr></thead>
+    <tbody>{fuel.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table>
+   <h2 class="panel-title second">Dónde parar y comer</h2>
+   <ul class="poi-list">{food.map((r) => <li><p class="st">{r[0]}</p><p class="sx">{r[1]} · {r[2]}</p></li>)}</ul>
+  </section>
+ </div>
+ <p class="tool-note">Ruta orientativa: comprueba siempre la señalización y las restricciones de la DGT del día. Los precios son los que comunican las gasolineras al Ministerio y pueden cambiar durante el día.</p>
+
+ <Fragment slot="explain">
+  <h2>Cómo calculamos la ruta</h2>
+  <p>El recorrido se calcula para camión con la altura, el peso y los ejes que indiques. Sobre esa ruta buscamos las gasolineras a menos de 2 km con su precio del gasóleo de hoy, y las áreas de servicio y aparcamientos con sitio para camiones donde hacer la pausa antes de las 4 horas y 30 minutos de conducción.</p>
+  <h2>Que la ruta salga sola en cada pedido</h2>
+  <p>En <a href="/transgest/">TransGest</a> la ruta para camión, los kilómetros y el gasóleo de cada viaje se calculan al crear el pedido. Si quieres verlo con tus rutas, <a href="/solicitar-demo/">pide una demo</a>.</p>
+ </Fragment>
+</ToolPage>
+<style>
+ .mock-flag{display:inline-block;font-size:12px;font-weight:650;border:1px dashed var(--orange);border-radius:999px;padding:4px 12px;margin:0 0 16px;color:var(--ink)}
+ .route-tool .span2{grid-column:1/-1}
+ .route-tool .check input{width:auto}
+ .route-tool .opt{font-weight:400;color:var(--muted)}
+ .route-tool .button{justify-self:start;border:0;cursor:pointer}
+ .route-tool .fine{font-size:12px;margin:0}
+ .route-map{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+ .route-map svg{display:block;width:100%;height:340px}
+ .map-legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0;padding:12px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+ .map-legend .attr{margin-left:auto;font-size:12px}
+ .dot{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;margin-right:6px;border:1.5px solid var(--forest);color:var(--forest);background:#fff}
+ .dot.p{background:var(--orange);border-color:var(--orange);color:var(--ink)}.dot.c{border-color:var(--muted);color:var(--muted)}
+ .route-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:24px}
+ .route-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+ .panel-title{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:var(--forest);margin:0 0 14px}
+ .panel-title.second{margin-top:26px}
+ .timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ .timeline li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+ .timeline li:first-child{border-top:0}
+ .timeline .t{font-weight:650;font-variant-numeric:tabular-nums}
+ .st{margin:0;font-weight:600;font-size:15px}.sx{margin:2px 0 0;font-size:13px;color:var(--muted)}
+ .pill{font-size:11px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;color:var(--muted)}
+ .route-table{width:100%;border-collapse:collapse;font-size:14px}
+ .route-table th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+ .route-table td{padding:10px 6px;border-bottom:1px solid var(--line)}
+ .route-table td:nth-child(4){font-weight:650;white-space:nowrap}
+ .poi-list{list-style:none;margin:0;padding:0}.poi-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+ @media (max-width:900px){.route-cols{grid-template-columns:minmax(0,1fr)}.route-map svg{height:auto}.route-table th:nth-child(2),.route-table td:nth-child(2){display:none}.map-legend .attr{margin-left:0}}
+</style>
