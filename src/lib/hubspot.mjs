@@ -98,13 +98,14 @@ export async function sendOfferToHubspot({fetch: fetchImpl, token, stage = 'cont
 /**
  * Solicitud de demo o mensaje de contacto de la web: contacto (por email si lo hay), empresa y nota con los datos
  * y la página de origen. No crea negocio: eso lo decide el comercial al cualificar el lead.
- * @param lead {type: 'demo'|'contact', name, company, email, phone, vehicles, profile, topic, message, sourcePage, today: Date}
+ * @param lead {type: 'demo'|'contact'|'chat', name, company, email, phone, vehicles, profile, topic, message, sourcePage, today: Date}
  * @returns {{contactId, companyId, noteId}}
  */
 export async function sendLeadToHubspot({fetch: fetchImpl, token, lead}) {
  if (!token) throw new HubspotError('HubSpot no está configurado', 503);
  const call = client(fetchImpl, token);
  const isDemo = lead.type === 'demo';
+ const isChat = lead.type === 'chat';
  const company = text(lead.company, 120);
  const email = text(lead.email, 160).toLowerCase();
  const phone = text(lead.phone, 40);
@@ -125,14 +126,14 @@ export async function sendLeadToHubspot({fetch: fetchImpl, token, lead}) {
  }
 
  const rows = [
-  ['Origen', isDemo ? 'Solicitud de demo (web)' : 'Formulario de contacto (web)'],
+  ['Origen', isChat ? 'Chat de la web (TranIA)' : isDemo ? 'Solicitud de demo (web)' : 'Formulario de contacto (web)'],
   ['Página de origen', source],
   ...(lead.vehicles ? [['Número de vehículos', lead.vehicles]] : []),
   ...(lead.profile ? [['Tipo de empresa', lead.profile]] : []),
   ...(lead.topic ? [['Motivo', lead.topic]] : []),
  ].map(([label, value]) => `<tr><td><b>${esc(label)}</b></td><td>${esc(text(value, 300))}</td></tr>`).join('');
  const message = text(lead.message, 5000);
- const body = `<p><b>${isDemo ? 'Nueva solicitud de demo' : 'Nuevo contacto'} desde gauna.es</b></p><table>${rows}</table>`
+ const body = `<p><b>${isChat ? 'Nuevo contacto desde el chat' : isDemo ? 'Nueva solicitud de demo' : 'Nuevo contacto'} desde gauna.es</b></p><table>${rows}</table>`
   + (message ? `<p style="white-space:pre-wrap">${esc(message)}</p>` : '');
  const note = await call('POST', '/crm/v3/objects/notes', {properties: {hs_timestamp: lead.today.toISOString(), hs_note_body: body}});
  await call('PUT', `/crm/v4/objects/notes/${note.id}/associations/default/contacts/${contactId}`);
