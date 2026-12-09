@@ -25,19 +25,44 @@ export function fuelCoefficient(vehicle, preTaxPrice) {
 }
 
 /**
+ * Semana del precio oficial (09/12/2026): el Ministerio publica un precio medio por semana, de martes a lunes,
+ * con la fecha del lunes en que termina. Devuelve ese lunes (AAAA-MM-DD) o null.
+ */
+export function fuelWeek(date) {
+ const m = String(date ?? '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if (!m) return null;
+ const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+ if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== `${m[1]}-${m[2]}-${m[3]}`) return null;
+ d.setUTCDate(d.getUTCDate() + (8 - d.getUTCDay()) % 7);
+ return d.toISOString().slice(0, 10);
+}
+/** Primer día con la fórmula del Real Decreto-ley 9/2026. */
+export const RDL_9_2026 = '2026-04-16';
+
+/**
  * Revisión del precio por variación del gasóleo: ΔP = P × C × G / 100.
  * G = variación porcentual del precio medio semanal entre la contratación y la realización.
  * Se aplica si |G| ≥ umbral (5 % o el pactado por escrito) o, en transporte continuado, siempre.
  */
-export function fuelRevision({vehicle, price, fuelAtContract, fuelAtTransport, preTaxAtTransport, threshold = 5, continuous = false}) {
+/** Devolución parcial del gasóleo profesional (€/l): la ley manda calcular G sin ella en los vehículos con derecho (7,5 t o más). Las ayudas extraordinarias no cuentan. */
+export const PROFESSIONAL_REFUND = 0.049;
+
+export function fuelRevision({vehicle, price, fuelAtContract, fuelAtTransport, preTaxAtTransport, threshold = 5, continuous = false, contractDate = '', transportDate = '', professionalRefund = false}) {
+ // Fechas (opcionales): G compara la semana en que se pactó el precio con la del transporte.
+ const contractWeek = fuelWeek(contractDate), transportWeek = fuelWeek(transportDate);
+ const dates = {contractWeek, transportWeek, sameWeek: !!contractWeek && contractWeek === transportWeek,
+  datesReversed: !!contractWeek && !!transportWeek && transportDate < contractDate, beforeRdl: !!transportWeek && transportDate < RDL_9_2026};
  const P = num(price), F0 = num(fuelAtContract), F1 = num(fuelAtTransport), pre = num(preTaxAtTransport);
  const limit = Math.min(5, Math.max(0, num(threshold)));
- if (!(P > 0) || !(F0 > 0) || !(F1 > 0) || !(pre > 0) || !FUEL_COEFFICIENTS[vehicle]) return {ok: false};
- const G = (F1 - F0) / F0 * 100;
+ if (dates.sameWeek || dates.datesReversed) return {ok: true, ...dates, G: 0, C: null, applies: false, delta: 0, newPrice: P > 0 ? P : 0, threshold: 5};
+ if (!(P > 0) || !(F0 > 0) || !(F1 > 0) || !(pre > 0) || !FUEL_COEFFICIENTS[vehicle]) return {ok: false, ...dates};
+ const refund = professionalRefund ? PROFESSIONAL_REFUND : 0;
+ if (!(F0 - refund > 0) || !(F1 - refund > 0)) return {ok: false, ...dates};
+ const G = ((F1 - refund) - (F0 - refund)) / (F0 - refund) * 100;
  const C = fuelCoefficient(vehicle, pre);
  const applies = Boolean(continuous) || Math.abs(G) >= (Number.isFinite(limit) ? limit : 5) - 1e-9;
  const delta = applies ? P * C * G / 100 : 0;
- return {ok: true, G, C, applies, delta, newPrice: P + delta, threshold: Number.isFinite(limit) ? limit : 5};
+ return {ok: true, ...dates, G, C, applies, delta, newPrice: P + delta, threshold: Number.isFinite(limit) ? limit : 5};
 }
 
 /** Coste por kilómetro de un vehículo: costes fijos anuales repartidos entre los km y costes variables por km. */

@@ -10,7 +10,8 @@ const description = 'Calcula gratis la revisión del precio del porte por la var
 const faqs = [
  { question: '¿Es obligatorio aplicar la cláusula de gasóleo?', answer: 'Sí. El artículo 38 de la Ley 15/2009, en la redacción del Real Decreto-ley 9/2026, obliga a revisar el precio cuando el gasóleo varía un 5 % o más entre la contratación y la realización del transporte (o un porcentaje menor si se pacta por escrito). Cualquier pacto en contra es nulo.' },
  { question: '¿Qué pasa en los contratos de transporte continuado?', answer: 'En los contratos de transporte continuado el precio se revisa en cada periodo de facturación, con independencia del porcentaje de variación del gasóleo.' },
- { question: '¿Qué precio del gasóleo hay que usar?', answer: 'El precio medio semanal que publica la Administración. Para la variación (G) se toma el precio sin IVA; si el vehículo tiene derecho a la devolución parcial del gasóleo profesional, sin descontar esa devolución. Para el coeficiente (C) se usa el precio antes de impuestos del día del transporte.' },
+ { question: '¿Desde qué fecha se cuenta la variación?', answer: 'Desde la fecha en que se pactó el precio (cuando se pasó o aceptó la tarifa) hasta la fecha en que se hace el transporte. Cada fecha cae en una semana (de martes a lunes) y se usa el precio medio oficial de esa semana. Si las dos fechas caen en la misma semana, no hay variación.' },
+ { question: '¿Qué precio del gasóleo hay que usar?', answer: 'El precio medio semanal que publica la Administración. Para la variación (G) se toma el precio sin IVA; si el vehículo tiene derecho a la devolución parcial del gasóleo profesional (7,5 t o más), se le resta esa devolución (4,9 céntimos por litro) a los dos precios. Las ayudas extraordinarias no se tienen en cuenta. Para el coeficiente (C) se usa el precio antes de impuestos del día del transporte.' },
  { question: '¿La revisión también puede bajar el precio?', answer: 'Sí. Si el gasóleo baja en la misma proporción, el obligado al pago puede exigir la reducción equivalente.' },
  { question: '¿Cómo debe aparecer en la factura?', answer: 'La variación del precio debe reflejarse en la factura de forma desglosada.' },
 ];
@@ -29,15 +30,22 @@ const schema = [
       <label>Tipo de vehículo<select name="vehicle">{Object.entries(FUEL_COEFFICIENTS).map(([id, item]) => <option value={id}>{item.label}</option>)}</select></label>
       <label>Precio del transporte pactado (€, sin IVA)<input name="price" type="number" inputmode="decimal" min="0" step="0.01" value="1000" /></label>
      </fieldset>
+     <fieldset><legend>Fechas</legend>
+      <div class="tool-grid">
+       <label>Precio pactado el<input name="contractDate" type="date" /><small id="contract-week">Cuando se pasó o aceptó la tarifa.</small></label>
+       <label>Fecha del transporte<input name="transportDate" type="date" /><small id="transport-week">El día en que se hace el porte.</small></label>
+      </div>
+     </fieldset>
      <fieldset><legend>Precio medio semanal del gasóleo</legend>
       <div class="tool-grid">
-       <label>Al contratar (€/l, sin IVA)<input name="fuelAtContract" type="number" inputmode="decimal" min="0" step="0.001" value="1.300" /></label>
-       <label>Al realizar el transporte (€/l, sin IVA)<input name="fuelAtTransport" type="number" inputmode="decimal" min="0" step="0.001" value="1.400" /></label>
+       <label>Semana del precio pactado (€/l, sin IVA)<input name="fuelAtContract" type="number" inputmode="decimal" min="0" step="0.001" value="1.300" /></label>
+       <label>Semana del transporte (€/l, sin IVA)<input name="fuelAtTransport" type="number" inputmode="decimal" min="0" step="0.001" value="1.400" /></label>
       </div>
       <label>Precio antes de impuestos el día del transporte (€/l)<input name="preTaxAtTransport" type="number" inputmode="decimal" min="0" step="0.001" value="0.900" /><small>Decide el coeficiente C. Lo publica la Administración cada semana.</small></label>
      </fieldset>
      <fieldset><legend>Condiciones del contrato</legend>
       <label>Umbral pactado (%)<input name="threshold" type="number" min="0" max="5" step="0.5" value="5" /><small>5 % por ley, o menos si lo habéis pactado por escrito.</small></label>
+      <label class="check"><input type="checkbox" name="professionalRefund" checked /> El vehículo tiene derecho a la devolución del gasóleo profesional (7,5 t o más)</label>
       <label class="check"><input type="checkbox" name="continuous" /> Contrato de transporte continuado (se revisa en cada factura)</label>
      </fieldset>
     </form>
@@ -52,7 +60,7 @@ const schema = [
    <ul>
     <li><strong>ΔP</strong>: lo que sube o baja el precio del transporte.</li>
     <li><strong>P</strong>: el precio del transporte pactado al contratar.</li>
-    <li><strong>G</strong>: la variación en % del precio medio semanal del gasóleo entre la contratación y la realización del transporte.</li>
+    <li><strong>G</strong>: la variación en % del precio medio semanal del gasóleo entre la semana en que se pactó el precio (cuando se pasó la tarifa) y la semana del transporte. Las semanas van de martes a lunes.</li>
     <li><strong>C</strong>: el coeficiente según el tipo de vehículo y el precio del gasóleo antes de impuestos el día del transporte.</li>
    </ul>
    <h2>Coeficiente C según el vehículo</h2>
@@ -72,10 +80,15 @@ const schema = [
  const form = document.getElementById('fuel-form') as HTMLFormElement;
  const out = document.getElementById('fuel-result')!;
  const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+ const week = (iso: string | null) => iso ? `semana del lunes ${iso.split('-').reverse().join('/')}` : '';
  const pct = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
  const render = () => {
   const d = new FormData(form);
-  const r = fuelRevision({ vehicle: d.get('vehicle'), price: d.get('price'), fuelAtContract: d.get('fuelAtContract'), fuelAtTransport: d.get('fuelAtTransport'), preTaxAtTransport: d.get('preTaxAtTransport'), threshold: d.get('threshold'), continuous: d.get('continuous') === 'on' } as never) as any;
+  const r = fuelRevision({ vehicle: d.get('vehicle'), price: d.get('price'), fuelAtContract: d.get('fuelAtContract'), fuelAtTransport: d.get('fuelAtTransport'), preTaxAtTransport: d.get('preTaxAtTransport'), threshold: d.get('threshold'), continuous: d.get('continuous') === 'on', professionalRefund: d.get('professionalRefund') === 'on', contractDate: d.get('contractDate'), transportDate: d.get('transportDate') } as never) as any;
+  document.getElementById('contract-week')!.textContent = r.contractWeek ? `Precio oficial de la ${week(r.contractWeek)}.` : 'Cuando se pasó o aceptó la tarifa.';
+  document.getElementById('transport-week')!.textContent = r.transportWeek ? `Precio oficial de la ${week(r.transportWeek)}.` : 'El día en que se hace el porte.';
+  if (r.datesReversed) { out.innerHTML = '<p>La fecha del transporte es anterior a la del precio pactado: revisa las fechas.</p>'; return; }
+  if (r.sameWeek) { out.innerHTML = `<span class="tag off">Sin revisión</span><p>El precio se pactó la misma semana del transporte (${week(r.transportWeek)}): el gasóleo no ha variado y el precio no cambia.</p>`; return; }
   if (!r.ok) { out.innerHTML = '<p>Rellena los precios para ver el resultado.</p>'; return; }
   const sign = r.delta > 0 ? '+' : '';
   out.innerHTML = `<span class="tag${r.applies ? '' : ' off'}">${r.applies ? 'Se aplica la revisión' : 'No llega al umbral'}</span>
@@ -83,7 +96,7 @@ const schema = [
    <dl><div><dt>Nuevo precio del porte</dt><dd>${eur(r.newPrice)}</dd></div>
    <div><dt>Variación del gasóleo (G)</dt><dd>${pct(r.G)}</dd></div>
    <div><dt>Coeficiente (C)</dt><dd>${String(r.C).replace('.', ',')}</dd></div>
-   <div><dt>Umbral</dt><dd>${d.get('continuous') === 'on' ? 'Transporte continuado' : pct(r.threshold)}</dd></div></dl>`;
+   <div><dt>Umbral</dt><dd>${d.get('continuous') === 'on' ? 'Transporte continuado' : pct(r.threshold)}</dd></div></dl>${r.beforeRdl ? '<p>Transporte anterior al 16/04/2026: esta calculadora usa la fórmula del Real Decreto-ley 9/2026; para ese transporte valía la anterior, con coeficiente fijo.</p>' : ''}`;
  };
  form.addEventListener('input', render); form.addEventListener('change', render); render();
 </script>
