@@ -293,6 +293,16 @@ test('herramientas: cláusula de gasóleo (RDL 9/2026) y coste por kilómetro', 
  assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900', continuous: true}).applies, true);
  assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900', threshold: 2}).applies, true);
  assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.330', preTaxAtTransport: '0.900', threshold: 9}).threshold, 5, 'The agreed threshold can only be lower than 5 %');
+ // Fecha del pacto (09/12/2026): semanas de martes a lunes; misma semana = sin revisión.
+ const {fuelWeek} = await import('../src/lib/transport-tools.mjs');
+ assert.equal(fuelWeek('2026-12-07'), '2026-12-07');
+ assert.equal(fuelWeek('2026-12-08'), '2026-12-14');
+ assert.equal(fuelWeek('2026-02-30'), null);
+ const sameWeek = fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.400', preTaxAtTransport: '0.900', contractDate: '2026-12-08', transportDate: '2026-12-13'});
+ assert.equal(sameWeek.sameWeek, true); assert.equal(sameWeek.applies, false); assert.equal(sameWeek.delta, 0);
+ const dated = fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.400', preTaxAtTransport: '0.900', contractDate: '2026-11-03', transportDate: '2026-12-02'});
+ assert.equal(dated.contractWeek, '2026-11-09'); assert.equal(dated.transportWeek, '2026-12-07'); assert.ok(dated.applies);
+ assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.3', fuelAtTransport: '1.4', preTaxAtTransport: '0.9', contractDate: '2026-12-02', transportDate: '2026-11-02'}).datesReversed, true);
  const down = fuelRevision({vehicle: 'b', price: '500', fuelAtContract: '1.500', fuelAtTransport: '1.400', preTaxAtTransport: '0.800'});
  assert.ok(down.applies && down.delta < 0 && down.C === 0.2);
  const km = costPerKm({purchase: '130000', residual: '30000', years: '5', driver: '40000', km: '100000', consumption: '30', fuelPrice: '1.2', tyres: '0.04', days: '200', margin: '10'});
