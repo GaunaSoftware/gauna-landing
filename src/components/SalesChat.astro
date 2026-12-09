@@ -41,6 +41,10 @@ const WHATSAPP_URL = 'https://wa.me/34624067213?text=Hola%20Gauna%2C%20me%20gust
 #tchat *{box-sizing:border-box}
 .tc-fab{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--f);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 12px 30px -8px rgba(7,46,37,.7);cursor:pointer;transition:transform .15s}
 .tc-fab:hover{transform:scale(1.05)}
+/* Encima de texto se queda casi transparente para no tapar (Hafssa, 09/12/2026); al pasar el ratón o con el teclado vuelve. */
+.tc-fab{transition:transform .15s,opacity .2s}
+.tc-fab.tc-over{opacity:.28}
+.tc-fab.tc-over:hover,.tc-fab.tc-over:focus-visible{opacity:1}
 .tc-fab img{width:38px;height:38px;display:block}
 .tc-spark{position:absolute;top:-3px;right:-3px;width:22px;height:22px;fill:#f4c35a;stroke:#fff;stroke-width:1.5;paint-order:stroke}
 .tc-fab:focus-visible,.tc-panel button:focus-visible,.tc-panel a:focus-visible,.tc-panel textarea:focus-visible,.tc-panel input:focus-visible{outline:3px solid #c8891f;outline-offset:2px}
@@ -221,12 +225,42 @@ const WHATSAPP_URL = 'https://wa.me/34624067213?text=Hola%20Gauna%2C%20me%20gust
   }
 
   function open() { panel.hidden = false; openBtn.setAttribute('aria-expanded', 'true'); render(); input.focus(); }
-  function close() { panel.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); }
+  function close() { panel.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); schedule(); }
   openBtn.addEventListener('click', () => (panel.hidden ? open() : close()));
   $('tc-close').addEventListener('click', close);
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; input.style.height = ''; send(t); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  // ¿Hay texto debajo del botón? Se mira en 5 puntos del botón; si sí, se queda casi transparente.
+  const TEXTY = /^(P|H[1-6]|LI|A|SPAN|STRONG|EM|B|LABEL|TD|TH|BUTTON|INPUT|TEXTAREA|SELECT|IMG|SVG|CODE|SMALL|FIGCAPTION|BLOCKQUOTE|DT|DD)$/;
+  function hasText(node) {
+    for (let n = node; n && n !== document.body; n = n.parentElement) {
+      if (n === root || root.contains(n)) return false;
+      if (TEXTY.test(n.tagName)) return true;
+      for (const c of n.childNodes) if (c.nodeType === 3 && c.textContent.trim()) return true;
+      if (n.tagName === 'SECTION' || n.tagName === 'MAIN' || n.tagName === 'FOOTER' || n.tagName === 'HEADER') return false;
+    }
+    return false;
+  }
+  let pending = false;
+  function checkOver() {
+    pending = false;
+    if (!panel.hidden) { openBtn.classList.remove('tc-over'); return; }
+    const r = openBtn.getBoundingClientRect();
+    const pts = [[.5, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]];
+    const prev = openBtn.style.pointerEvents; openBtn.style.visibility = 'hidden';
+    let over = false;
+    for (const [fx, fy] of pts) {
+      const el = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy);
+      if (el && hasText(el)) { over = true; break; }
+    }
+    openBtn.style.visibility = ''; openBtn.style.pointerEvents = prev;
+    openBtn.classList.toggle('tc-over', over);
+  }
+  const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(checkOver); } };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  schedule();
   input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
 })();
 </script>
