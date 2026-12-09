@@ -35,8 +35,12 @@ test('the pricing component takes every amount from the config', () => {
  assert.match(source, /salesTiers/);
  assert.match(source, /moneyFrom\(tier\.from\)/);
  assert.doesNotMatch(source, /\b(49|169|349|479)\s*€/);
- assert.match(source, /href: '\/transgest\/autonomo\/'/);
- for (const id of ['go', 'pro', 'intelligence']) assert.ok(source.includes(`/solicitar-demo/?plan=${id}`));
+ // 09/12/2026: los textos de cada plan viven en plan-details.mjs (también los usa el chat de TranIA).
+ assert.match(source, /plan-details\.mjs/);
+ const details = read('src/config/plan-details.mjs');
+ assert.doesNotMatch(details, /\b(49|169|349|479)\s*€/);
+ assert.match(details, /href: '\/transgest\/autonomo\/'/);
+ for (const id of ['go', 'pro', 'intelligence']) assert.ok(details.includes(`/solicitar-demo/?plan=${id}`));
 });
 
 test('home sells TransGest: one H1, demo and prices first, no product ecosystem', () => {

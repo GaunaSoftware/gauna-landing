@@ -1,0 +1,266 @@
+---
+// Botón «¿Hablamos?» y panel de chat con TranIA (asistente de ventas con IA). Diseño aprobado el 09/12/2026.
+// Solo se pinta si el servidor tiene ANTHROPIC_API_KEY. No usa cookies: la conversación se guarda en
+// sessionStorage (solo esa pestaña, mientras dura la visita). La verificación anti-spam (Turnstile) se carga
+// al enviar el primer mensaje, no al abrir la página.
+import { demoBookingUrl } from '../config/public-site.mjs';
+
+const enabled = Boolean(import.meta.env.ANTHROPIC_API_KEY || (typeof process !== 'undefined' && process.env.ANTHROPIC_API_KEY));
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const demoUrl = demoBookingUrl() || '/solicitar-demo/';
+// Con el chat activo, el WhatsApp va dentro del chat (cabecera y botón de inicio) en vez de en un botón aparte.
+const WHATSAPP_URL = 'https://wa.me/34624067213?text=Hola%20Gauna%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n.';
+---
+{enabled && (
+<div id="tchat" data-sitekey={siteKey} data-demo={demoUrl} data-wa={WHATSAPP_URL}>
+  <section class="tc-panel" id="tc-panel" role="dialog" aria-modal="false" aria-labelledby="tc-title" hidden>
+    <header class="tc-head">
+      <span class="tc-av" aria-hidden="true"><img src="/media/transgest/transgest-icon-v3-white.svg" alt="" width="22" height="22" /></span>
+      <div><p class="tc-title" id="tc-title">TranIA · asistente de Gauna</p><p class="tc-sub">Asistente con IA</p></div>
+      <a class="tc-wa" href="https://wa.me/34624067213?text=Hola%20Gauna%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir a Gauna por WhatsApp" title="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.05 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.86.88-3-.2-.31a8.2 8.2 0 1 1 6.9 3.78Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg></a>
+      <button type="button" class="tc-x" id="tc-close" aria-label="Cerrar el chat">×</button>
+    </header>
+    <div class="tc-msgs" id="tc-msgs" aria-live="polite"></div>
+    <form class="tc-inp" id="tc-form">
+      <label class="sr-only" for="tc-text">Escribe tu pregunta</label>
+      <textarea id="tc-text" rows="1" maxlength="800" placeholder="Escribe tu pregunta…" autocomplete="off"></textarea>
+      <button type="submit" class="tc-send" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor"/></svg></button>
+    </form>
+    <div id="tc-ts" class="tc-ts"></div>
+    <p class="tc-foot">Asistente con IA: puede equivocarse. Los precios exactos van en la propuesta. <a href="/politica-privacidad/">Privacidad</a></p>
+  </section>
+  <button type="button" class="tc-fab" id="tc-open" aria-controls="tc-panel" aria-expanded="false" aria-label="Hablar con TranIA, el asistente con IA de Gauna" title="¿Hablamos? Asistente con IA">
+    <img src="/media/transgest/transgest-icon-v3-white.svg" alt="" width="34" height="34" />
+    <svg class="tc-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 4.9 3.6 9.9 10.5 10.5-6.9.6-9.9 5.6-10.5 10.5C11.4 17.6 8.4 12.6 1.5 12 8.4 11.4 11.4 6.4 12 1.5Z"/></svg>
+  </button>
+</div>
+)}
+
+<style is:global>
+#tchat{--f:var(--rd-forest,#0b4b3c);--ink:var(--rd-ink,#0f1a16);--mut:var(--rd-muted,#56625c);--line:var(--rd-line,#dbe3df);--sunk:var(--rd-sunk,#edf2ef);font-family:var(--rd-sans,'Onest Variable',Onest,system-ui,sans-serif)}
+#tchat *{box-sizing:border-box}
+.tc-fab{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--f);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 12px 30px -8px rgba(7,46,37,.7);cursor:pointer;transition:transform .15s}
+.tc-fab:hover{transform:scale(1.05)}
+/* Encima de texto se queda casi transparente para no tapar (Hafssa, 09/12/2026); al pasar el ratón o con el teclado vuelve. */
+.tc-fab{transition:transform .15s,opacity .2s}
+.tc-fab.tc-over{opacity:.28}
+.tc-fab.tc-over:hover,.tc-fab.tc-over:focus-visible{opacity:1}
+.tc-fab img{width:38px;height:38px;display:block}
+.tc-spark{position:absolute;top:-3px;right:-3px;width:22px;height:22px;fill:#f4c35a;stroke:#fff;stroke-width:1.5;paint-order:stroke}
+.tc-fab:focus-visible,.tc-panel button:focus-visible,.tc-panel a:focus-visible,.tc-panel textarea:focus-visible,.tc-panel input:focus-visible{outline:3px solid #c8891f;outline-offset:2px}
+.tc-av{width:36px;height:36px;flex:none;border-radius:50%;background:var(--f);display:grid;place-items:center}.tc-av img{width:22px;height:22px;display:block}
+.tc-wa{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:#1a8f4c}.tc-wa:hover{background:var(--sunk)}.tc-wa svg{width:22px;height:22px}
+.tc-panel{position:fixed;right:20px;bottom:92px;z-index:60;width:380px;max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgba(7,46,37,.45);overflow:hidden}
+.tc-panel[hidden]{display:none}
+.tc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--sunk)}
+.tc-title{margin:0;font-weight:650;font-size:15px;line-height:1.2}
+.tc-sub{margin:2px 0 0;font-size:12px;color:var(--mut)}
+.tc-x{width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:24px;border-radius:10px;cursor:pointer}
+.tc-x:hover{background:var(--sunk)}
+.tc-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;min-height:200px}
+.tc-m{max-width:86%;padding:9px 12px;border-radius:14px;background:#f0f4f2;white-space:pre-wrap;overflow-wrap:anywhere}
+.tc-m.u{align-self:flex-end;background:var(--f);color:#fff}
+.tc-m.err{background:#fef3c7;color:#78350f}
+.tc-m.wait{color:var(--mut)}
+.tc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tc-chip{border:1px solid #b3cabf;background:#fff;color:#1a4035;border-radius:999px;padding:7px 12px;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.tc-chip:hover{background:#f0f4f2}
+.tc-card{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:9px;font-size:14px;max-width:92%}
+.tc-card label{display:grid;gap:4px;color:#3c4743}
+.tc-card input[type=text]{font:16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;color:var(--ink)}
+.tc-chk{display:flex!important;grid-template-columns:none;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mut)}
+.tc-chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--f);flex:none}
+.tc-btn{border:0;border-radius:10px;background:var(--f);color:#fff;font:600 15px/1 inherit;font-family:inherit;padding:12px;cursor:pointer}
+.tc-btn:disabled{opacity:.6;cursor:wait}
+.tc-inp{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--sunk)}
+.tc-inp textarea{flex:1;resize:none;font:16px/1.35 inherit;font-family:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:120px;color:var(--ink)}
+.tc-send{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--f);color:#fff;display:grid;place-items:center;cursor:pointer}
+.tc-send svg{width:20px;height:20px}
+.tc-send:disabled{opacity:.5}
+.tc-ts:empty{display:none}.tc-ts{padding:0 12px 6px}
+.tc-foot{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mut)}
+.tc-foot a{color:inherit}
+@media (max-width:600px){
+  .tc-fab{right:16px;bottom:16px}
+  .tc-panel{inset:0;width:auto;max-height:none;border-radius:0;border:0}
+  .tc-panel:not([hidden])~.tc-fab{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.tc-panel:not([hidden]){animation:tc-in .18s ease-out}@keyframes tc-in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+
+<script is:inline>
+(() => {
+  const root = document.getElementById('tchat');
+  if (!root) return;
+  const $ = (id) => document.getElementById(id);
+  const panel = $('tc-panel'), msgs = $('tc-msgs'), form = $('tc-form'), input = $('tc-text'), openBtn = $('tc-open');
+  const siteKey = root.dataset.sitekey, demoUrl = root.dataset.demo;
+  const KEY = 'gauna-tchat-v1';
+  const page = location.pathname;
+  let state = { history: [], session: '' };
+  try { state = { ...state, ...JSON.parse(sessionStorage.getItem(KEY) || '{}') }; } catch {}
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+  let busy = false, tsToken = '', tsWidget = null, tsWaiters = [];
+
+  const LABELS = { precios: 'Ver planes y precios', demo: 'Reservar una demo', llamar: 'Que me llamen', autonomo: 'Contratar Autónomo', persona: 'Hablar con una persona', whatsapp: 'Escribir por WhatsApp' };
+  const START = ['precios', 'demo', 'autonomo', 'whatsapp'];
+  const WA = root.dataset.wa;
+  const QUICK = { precios: '¿Qué planes tenéis y cuánto cuestan?', autonomo: 'Soy autónomo, ¿qué plan me sirve?' };
+
+  function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function scroll() { msgs.scrollTop = msgs.scrollHeight; }
+  function bubble(text, who) { const b = el('div', 'tc-m' + (who ? ' ' + who : ''), text); msgs.appendChild(b); scroll(); return b; }
+
+  function chips(actions, first) {
+    if (!actions || !actions.length) return;
+    const box = el('div', 'tc-chips');
+    for (const a of actions) {
+      if (!LABELS[a]) continue;
+      let c;
+      if (a === 'whatsapp') { c = el('a', 'tc-chip', LABELS[a]); c.href = WA; c.target = '_blank'; c.rel = 'noopener noreferrer'; }
+      else if (a === 'demo') { c = el('a', 'tc-chip', LABELS[a]); c.href = demoUrl; if (/^https:/.test(demoUrl)) { c.target = '_blank'; c.rel = 'noopener noreferrer'; } }
+      else if (a === 'autonomo' && !first) { c = el('a', 'tc-chip', LABELS[a]); c.href = '/transgest/autonomo/'; }
+      else if (a === 'precios' && !first) { c = el('a', 'tc-chip', LABELS[a]); c.href = '/transgest/precios/'; }
+      else {
+        c = el('button', 'tc-chip', a === 'autonomo' && first ? 'Soy autónomo' : LABELS[a]); c.type = 'button';
+        c.addEventListener('click', () => {
+          if (a === 'llamar' || a === 'persona') leadCard(a);
+          else if (QUICK[a]) send(QUICK[a]);
+        });
+      }
+      box.appendChild(c);
+    }
+    msgs.appendChild(box); scroll();
+  }
+
+  function render() {
+    msgs.textContent = '';
+    bubble('Hola, soy TranIA, el asistente con IA de Gauna. ¿En qué te ayudo con TransGest?');
+    if (!state.history.length) chips(START, true);
+    for (const m of state.history) bubble(m.text, m.role === 'user' ? 'u' : '');
+    const last = state.history[state.history.length - 1];
+    if (last && last.role === 'assistant' && last.actions) chips(last.actions);
+  }
+
+  function loadTurnstile() {
+    if (!siteKey || tsWidget !== null) return;
+    tsWidget = 'loading';
+    window.__tchatTs = () => {
+      tsWidget = window.turnstile.render('#tc-ts', { sitekey: siteKey, size: 'flexible', appearance: 'interaction-only', callback: (t) => { tsToken = t; tsWaiters.splice(0).forEach((r) => r()); }, 'expired-callback': () => { tsToken = ''; } });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tchatTs';
+    s.async = true; document.head.appendChild(s);
+  }
+  function waitToken() {
+    if (!siteKey || tsToken) return Promise.resolve();
+    loadTurnstile();
+    return new Promise((r) => { tsWaiters.push(r); setTimeout(r, 15000); });
+  }
+
+  async function call(body) {
+    if (!state.session) await waitToken();
+    const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, page, session: state.session, turnstileToken: tsToken }) });
+    const data = await res.json().catch(() => ({}));
+    if (data.session) { state.session = data.session; tsToken = ''; }
+    if (data.needsVerification) { state.session = ''; tsToken = ''; if (window.turnstile && tsWidget && tsWidget !== 'loading') window.turnstile.reset(tsWidget); }
+    save();
+    return { ok: res.ok, data };
+  }
+
+  async function send(text) {
+    text = String(text || '').trim().slice(0, 800);
+    if (!text || busy) return;
+    busy = true; form.querySelector('button').disabled = true;
+    state.history.push({ role: 'user', text }); save();
+    msgs.querySelectorAll('.tc-chips').forEach((n) => n.remove());
+    bubble(text, 'u');
+    const wait = bubble('Escribiendo…', 'wait');
+    try {
+      const { ok, data } = await call({ action: 'message', history: state.history.map(({ role, text }) => ({ role, text })) });
+      wait.remove();
+      if (!ok || !data.reply) {
+        state.history.pop(); save();
+        bubble(data.error || 'No he podido contestar. Inténtalo de nuevo.', 'err');
+      } else {
+        state.history.push({ role: 'assistant', text: data.reply, actions: data.actions || [] }); save();
+        bubble(data.reply); chips(data.actions);
+      }
+    } catch {
+      wait.remove(); state.history.pop(); save();
+      bubble('Sin conexión. Inténtalo de nuevo o escríbenos a hola@gauna.es.', 'err');
+    } finally { busy = false; form.querySelector('button').disabled = false; }
+  }
+
+  function leadCard(reason) {
+    msgs.querySelectorAll('.tc-chips,.tc-card').forEach((n) => n.remove());
+    bubble(reason === 'persona' ? 'Claro. Déjame tus datos y te contesta una persona de Gauna.' : 'Perfecto. Déjame tus datos y te llamamos en horario de oficina.');
+    const card = el('form', 'tc-card'); card.noValidate = true;
+    const field = (label, name, auto) => { const l = el('label', '', label); const i = el('input'); i.type = 'text'; i.name = name; i.autocomplete = auto; i.maxLength = 200; l.appendChild(i); card.appendChild(l); return i; };
+    const name = field('nombre', 'name', 'name');
+    field('empresa', 'company', 'organization');
+    const contact = field('teléfono o correo', 'contact', 'tel');
+    const chk = el('label', 'tc-chk'); const box = el('input'); box.type = 'checkbox'; box.name = 'consent';
+    const txt = el('span'); txt.append('He leído la '); const a = el('a', '', 'política de privacidad'); a.href = '/politica-privacidad/'; a.target = '_blank'; txt.append(a, ' y acepto que Gauna me contacte sobre TransGest.');
+    chk.append(box, txt); card.appendChild(chk);
+    const btn = el('button', 'tc-btn', 'Enviar'); btn.type = 'submit'; card.appendChild(btn);
+    const msg = el('p', 'tc-sub'); card.appendChild(msg);
+    card.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(card);
+      if (!String(f.get('name')).trim() || !String(f.get('contact')).trim()) { msg.textContent = 'Pon tu nombre y un teléfono o correo.'; return; }
+      if (!box.checked) { msg.textContent = 'Marca la casilla para que podamos contactarte.'; return; }
+      btn.disabled = true; msg.textContent = 'Enviando…';
+      try {
+        const { ok, data } = await call({ action: 'lead', reason, name: f.get('name'), company: f.get('company'), contact: f.get('contact'), consent: true, history: state.history.map(({ role, text }) => ({ role, text })) });
+        if (!ok) { msg.textContent = data.error || 'No se ha podido enviar.'; btn.disabled = false; return; }
+        card.remove();
+        const first = String(f.get('name')).trim().split(/\s+/)[0];
+        const done = `Recibido, ${first}. Te contactará una persona de Gauna.`;
+        state.history.push({ role: 'assistant', text: done, actions: ['demo'] }); save();
+        bubble(done); chips(['demo']);
+      } catch { msg.textContent = 'Sin conexión. Inténtalo de nuevo.'; btn.disabled = false; }
+    });
+    msgs.appendChild(card); scroll(); name.focus();
+  }
+
+  function open() { panel.hidden = false; openBtn.setAttribute('aria-expanded', 'true'); render(); input.focus(); }
+  function close() { panel.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); schedule(); }
+  openBtn.addEventListener('click', () => (panel.hidden ? open() : close()));
+  $('tc-close').addEventListener('click', close);
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; input.style.height = ''; send(t); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  // ¿Hay texto debajo del botón? Se mira en 5 puntos del botón; si sí, se queda casi transparente.
+  const TEXTY = /^(P|H[1-6]|LI|A|SPAN|STRONG|EM|B|LABEL|TD|TH|BUTTON|INPUT|TEXTAREA|SELECT|IMG|SVG|CODE|SMALL|FIGCAPTION|BLOCKQUOTE|DT|DD)$/;
+  function hasText(node) {
+    for (let n = node; n && n !== document.body; n = n.parentElement) {
+      if (n === root || root.contains(n)) return false;
+      if (TEXTY.test(n.tagName)) return true;
+      for (const c of n.childNodes) if (c.nodeType === 3 && c.textContent.trim()) return true;
+      if (n.tagName === 'SECTION' || n.tagName === 'MAIN' || n.tagName === 'FOOTER' || n.tagName === 'HEADER') return false;
+    }
+    return false;
+  }
+  let pending = false;
+  function checkOver() {
+    pending = false;
+    if (!panel.hidden) { openBtn.classList.remove('tc-over'); return; }
+    const r = openBtn.getBoundingClientRect();
+    const pts = [[.5, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]];
+    const prev = openBtn.style.pointerEvents; openBtn.style.visibility = 'hidden';
+    let over = false;
+    for (const [fx, fy] of pts) {
+      const el = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy);
+      if (el && hasText(el)) { over = true; break; }
+    }
+    openBtn.style.visibility = ''; openBtn.style.pointerEvents = prev;
+    openBtn.classList.toggle('tc-over', over);
+  }
+  const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(checkOver); } };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  schedule();
+  input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
+})();
+</script>

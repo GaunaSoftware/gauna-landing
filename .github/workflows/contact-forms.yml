@@ -8,6 +8,11 @@ on:
       - 'src/pages/contacto.astro'
       - 'src/pages/transgest/**'
       - 'tests/contact-forms.test.mjs'
+      - 'src/pages/api/chat.ts'
+      - 'src/lib/sales-chat.mjs'
+      - 'src/components/SalesChat.astro'
+      - 'src/config/plan-details.mjs'
+      - 'tests/sales-chat.test.mjs'
       - '.github/workflows/contact-forms.yml'
   push:
     branches: [main]
@@ -17,6 +22,11 @@ on:
       - 'src/pages/contacto.astro'
       - 'src/pages/transgest/**'
       - 'tests/contact-forms.test.mjs'
+      - 'src/pages/api/chat.ts'
+      - 'src/lib/sales-chat.mjs'
+      - 'src/components/SalesChat.astro'
+      - 'src/config/plan-details.mjs'
+      - 'tests/sales-chat.test.mjs'
       - '.github/workflows/contact-forms.yml'
 
 permissions:
@@ -35,3 +45,5 @@ jobs:
           node-version: '22.16.0'
       - name: Test actual form payloads and API with mocked email delivery
         run: node --test tests/contact-forms.test.mjs
+      - name: Test the TranIA chat (mocked AI, email and HubSpot)
+        run: node --test tests/sales-chat.test.mjs
