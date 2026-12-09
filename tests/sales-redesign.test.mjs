@@ -328,5 +328,5 @@ test('herramientas: tiempos de conducción (561/2006), palets por camión y rent
  assert.ok(Math.abs(t.minPrice - 755 / 0.9) < 1e-9);
  assert.ok(tripProfit({price: 500, loadedKm: 500, costPerKm: 1.1}).profit < 0);
  const {FREE_TOOLS} = await import('../src/config/tools.mjs');
- assert.equal(FREE_TOOLS.length, 5);
+ assert.equal(FREE_TOOLS.length, 6); // 09/12: + planificador de rutas para camiones
 });

@@ -1,0 +1,126 @@
+// Planificador de rutas para camiones: cálculo de cercanía a la ruta, pausas (Reglamento 561/2006) y lectura de datos.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+ normalizeRequest, hereVehicleParams, decodeFlexPolyline, cumulativeKm, placesNearRoute, simplifyByDistance,
+ parseMinistryStations, compactOverpass, planBreaks, timeline, fmtKm, fmtDuration, fmtPrice, fmtEuro, fmtDayTime,
+} from '../src/lib/truck-route.mjs';
+
+// Recta de oeste a este a lo largo del paralelo 40, unos 85 km por grado.
+const line = Array.from({ length: 101 }, (_, i) => [40, -4 + i * 0.05]);
+
+test('valida el formulario y aplica los valores del vehículo', () => {
+ assert.equal(normalizeRequest({ origin: 'M', destination: 'Madrid' }).ok, false);
+ const r = normalizeRequest({ origin: ' Murcia ', destination: 'Madrid', vehicle: 'rigido', height: '3,9', consumption: '', tunnel: 'D' });
+ assert.deepEqual(r.value, { origin: 'Murcia', destination: 'Madrid', via: '', vehicle: 'rigido', height: 3.9, consumption: 25, tunnel: 'D' });
+ assert.equal(normalizeRequest({ origin: 'A Coruña', destination: 'Vigo', height: '7' }).ok, false);
+ assert.equal(normalizeRequest({ origin: 'A Coruña', destination: 'Vigo', vehicle: '__proto__' }).value.vehicle, 'trailer');
+ const p = hereVehicleParams({ vehicle: 'trailer', height: 4, tunnel: 'C' });
+ assert.equal(p['vehicle[height]'], '400');
+ assert.equal(p['vehicle[grossWeight]'], '40000');
+ assert.equal(p['vehicle[tunnelCategory]'], 'C');
+ assert.equal(hereVehicleParams({ vehicle: 'trailer', height: 4, tunnel: '' })['vehicle[tunnelCategory]'], undefined);
+});
+
+test('decodifica el trazado de HERE (ejemplo de la documentación)', () => {
+ const pts = decodeFlexPolyline('BFoz5xJ67i1B1B7PzIhaxL7Y');
+ assert.equal(pts.length, 4);
+ assert.deepEqual(pts[0].map((v) => Math.round(v * 1e5) / 1e5), [50.10228, 8.69821]);
+ assert.throws(() => decodeFlexPolyline(''));
+});
+
+test('encuentra lo que está cerca de la ruta y en qué kilómetro', () => {
+ const cum = cumulativeKm(line);
+ assert.ok(Math.abs(cum.at(-1) - 426.6) < 2, `largo ${cum.at(-1)}`);
+ const items = [
+  { id: 'cerca', lat: 40.009, lng: -3 },   // ~1 km al norte, a mitad de camino
+  { id: 'lejos', lat: 40.05, lng: -3 },    // ~5,5 km
+  { id: 'fuera', lat: 41, lng: 3 },
+  { id: 'roto', lat: NaN, lng: 0 },
+ ];
+ const near = placesNearRoute(line, items, 2, cum);
+ assert.deepEqual(near.map((x) => x.id), ['cerca']);
+ assert.ok(Math.abs(near[0].offKm - 1) < 0.05);
+ assert.ok(Math.abs(near[0].atKm - cum.at(-1) / 5) < 1);
+ assert.ok(simplifyByDistance(line, 20).length < line.length);
+});
+
+test('lee los precios del Ministerio con coma decimal', () => {
+ const r = parseMinistryStations({ Fecha: '09/12/2026 10:15:00', ListaEESSPrecio: [
+  { 'Rótulo': 'EJEMPLO', 'Dirección': 'AUTOVIA A-3 KM 100', Municipio: 'Ejemplo', Horario: 'L-D: 24H', Latitud: '40,123456', 'Longitud (WGS84)': '-3,654321', 'Precio Gasoleo A': '1,289', 'Precio Adblue': '' },
+  { 'Rótulo': 'SIN GASOLEO', Latitud: '40,1', 'Longitud (WGS84)': '-3,6', 'Precio Gasoleo A': '' },
+ ] });
+ assert.equal(r.date, '09/12/2026 10:15:00');
+ assert.equal(r.stations.length, 1);
+ assert.deepEqual(r.stations[0], { n: 'EJEMPLO', d: 'AUTOVIA A-3 KM 100, Ejemplo', h: 'L-D: 24H', lat: 40.12346, lng: -3.65432, p: 1.289, b: null });
+});
+
+test('resume las paradas de OpenStreetMap', () => {
+ const stops = compactOverpass({ elements: [
+  { type: 'node', lat: 40, lon: -3, tags: { highway: 'services', name: 'Área Ejemplo', shower: 'yes' } },
+  { type: 'way', center: { lat: 40.1, lon: -3.1 }, tags: { amenity: 'parking', hgv: 'designated', fee: 'no' } },
+  { type: 'node', lat: 40.2, lon: -3.2, tags: { amenity: 'restaurant', name: 'Restaurante Ejemplo' } },
+  { type: 'node', lat: 40.2, lon: -3.2, tags: { amenity: 'restaurant', name: 'Duplicado' } },
+  { type: 'node', lat: 40.3, lon: -3.3, tags: { shop: 'bakery' } },
+ ] });
+ assert.deepEqual(stops.map((s) => s.k), ['s', 'p', 'f']);
+ assert.deepEqual(stops[0].x, ['duchas']);
+ assert.deepEqual(stops[1].x, ['gratis']);
+});
+
+test('pausa de 45 min en la última área antes de 4 h 30 de conducción', () => {
+ // 400 km en 5 h 20 min (75 km/h). Límite de pausa a 337,5 km; ventana de búsqueda desde 262,5 km.
+ const stops = [{ k: 's', atKm: 200 }, { k: 'r', atKm: 300 }, { k: 'p', atKm: 330 }, { k: 'f', atKm: 335 }, { k: 's', atKm: 345 }];
+ const plan = planBreaks(400, 320, stops);
+ assert.equal(plan.length, 1);
+ assert.equal(plan[0].type, 'break');
+ assert.equal(plan[0].stop.atKm, 330);
+ assert.equal(plan[0].driveMin, 264);
+ const t = timeline(new Date('2026-12-10T07:00:00Z'), 320, plan);
+ assert.equal(fmtDayTime(t.items[0].at), '10/12/2026 12:24');
+ assert.equal(fmtDayTime(t.arrival, new Date('2026-12-10T07:00:00Z')), '14:05');
+});
+
+test('sin área conocida, la pausa se marca en el límite', () => {
+ const plan = planBreaks(400, 320, []);
+ assert.equal(plan[0].stop, null);
+ assert.equal(plan[0].driveMin, 270);
+});
+
+test('viaje largo: pausa, descanso diario de 11 h y vuelta a empezar', () => {
+ // 1.200 km en 15 h (80 km/h), sin áreas.
+ const plan = planBreaks(1200, 900, []);
+ assert.deepEqual(plan.map((p) => [p.type, p.driveMin]), [['break', 270], ['rest', 540], ['break', 810]]);
+ const t = timeline(new Date('2026-12-10T07:00:00Z'), 900, plan);
+ assert.equal(t.stoppedMin, 45 + 660 + 45);
+ assert.equal(fmtDayTime(t.arrival, new Date('2026-12-10T07:00:00Z')), '11/12/2026 11:30');
+ // Un viaje corto no lleva pausas.
+ assert.deepEqual(planBreaks(200, 150, []), []);
+});
+
+test('formato español', () => {
+ assert.equal(fmtKm(1210.4), '1.210 km');
+ assert.equal(fmtDuration(325), '5 h 25 min');
+ assert.equal(fmtDuration(45), '45 min');
+ assert.equal(fmtPrice(1.289), '1,289 €/l');
+ assert.equal(fmtEuro(1210), '1.210,00 €');
+});
+
+test('la página cita las fuentes y no toca la home', () => {
+ const page = readFileSync(new URL('../src/pages/herramientas/ruta-camion/index.astro', import.meta.url), 'utf8');
+ for (const s of ['© colaboradores de OpenStreetMap', 'Ministerio para la Transición Ecológica', 'Reglamento (CE) 561/2006', 'Turnstile']) assert.ok(page.includes(s), s);
+ const tools = readFileSync(new URL('../src/config/tools.mjs', import.meta.url), 'utf8');
+ assert.ok(tools.includes('/herramientas/ruta-camion/'));
+ const footer = readFileSync(new URL('../src/components/Footer.astro', import.meta.url), 'utf8');
+ assert.ok(!footer.includes('/herramientas/ruta-camion/'), 'El pie sale en la home: no se toca hasta el 20/12');
+});
+
+test('el mapa solo abre la política de seguridad en la página del planificador', () => {
+ const rules = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
+ const base = rules[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
+ assert.ok(!base.includes('openfreemap'));
+ const page = rules.find((r) => r.source === '/herramientas/ruta-camion/(.*)').headers.find((h) => h.key === 'Content-Security-Policy').value;
+ assert.ok(page.includes('https://tiles.openfreemap.org') && page.includes("worker-src 'self' blob:"));
+ for (const directive of base.split('; ')) for (const token of directive.split(' ')) assert.ok(page.split('; ').find((d) => d.split(' ')[0] === directive.split(' ')[0]).split(' ').includes(token), directive);
+});

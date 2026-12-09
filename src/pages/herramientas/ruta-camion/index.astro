@@ -1,127 +1,277 @@
 ---
-// MAQUETA (09/12/2026), sin publicar: planificador de rutas para camiones. Datos de ejemplo, sin cálculo real.
+// Planificador de rutas para camiones (09/12/2026): ruta para camión (HERE), gasóleo del Ministerio y paradas de
+// OpenStreetMap. El cálculo de paradas y pausas está en src/lib/truck-route.mjs.
 import ToolPage from '@components/ToolPage.astro';
+import Turnstile from '@components/Turnstile.astro';
+import { VEHICLES } from '../../../lib/truck-route.mjs';
 export const prerender = true;
 const faqs = [
- { question: '¿La ruta tiene en cuenta la altura y el peso del camión?', answer: 'Sí. Calculamos el recorrido para camión con la altura, el peso y los ejes que indiques, y te avisamos si hay un tramo con limitación.' },
- { question: '¿De dónde salen los precios del gasóleo?', answer: 'De los precios que las gasolineras comunican cada día al Ministerio para la Transición Ecológica. Mostramos la fecha de la última actualización.' },
- { question: '¿Dónde me recomienda hacer la pausa?', answer: 'Antes de llegar a 4 horas y 30 minutos de conducción buscamos áreas de servicio y aparcamientos con sitio para camiones cerca de la ruta, según el Reglamento (CE) 561/2006.' },
+ { question: '¿La ruta tiene en cuenta la altura y el peso del camión?', answer: 'Sí. La ruta se calcula para camión con la altura, el peso, la longitud y los ejes del vehículo que elijas, y te avisamos si algún tramo tiene una limitación.' },
+ { question: '¿De dónde salen los precios del gasóleo?', answer: 'De los precios que las gasolineras comunican al Ministerio para la Transición Ecológica. Los actualizamos varias veces al día y mostramos la fecha de la última lectura.' },
+ { question: '¿Dónde me recomienda hacer la pausa?', answer: 'Buscamos áreas de servicio, áreas de descanso y aparcamientos para camiones cerca de la ruta en la última hora antes de llegar a 4 horas y 30 minutos de conducción, según el Reglamento (CE) 561/2006. Si el viaje pasa de 9 horas de conducción, también te proponemos dónde hacer el descanso diario.' },
+ { question: '¿Sirve para mercancías peligrosas?', answer: 'Si llevas ADR, elige el código de restricción en túneles de tu carga y la ruta evitará los túneles en los que no puedes entrar.' },
  { question: '¿Necesito registrarme?', answer: 'No. La herramienta es gratuita y no pide registro.' },
-];
-const stops = [
- { time: '08:00', km: '0 km', title: 'Salida · Murcia', text: '' },
- { time: '09:50', km: '138 km', title: 'Repostar · gasóleo más barato en la ruta', text: 'Gasolinera A (ejemplo) en la A-30, la más barata de la ruta', tag: 'Gasóleo' },
- { time: '12:25', km: '330 km', title: 'Pausa de 45 min · área de servicio', text: 'Área de ejemplo en la A-3 · aparcamiento de camiones, restaurante y duchas', tag: 'Pausa' },
- { time: '14:10', km: '402 km', title: 'Llegada · Madrid', text: '' },
-];
-const fuel = [
- ['Gasolinera A (ejemplo)', 'A-30, km 138', '0,4 km', '1,289 €/l', 'Sí'],
- ['Gasolinera B (ejemplo)', 'A-31, km 212', '0,1 km', '1,319 €/l', 'Sí'],
- ['Gasolinera C (ejemplo)', 'A-3, km 330', '0,0 km', '1,349 €/l', 'No'],
-];
-const food = [
- ['Área de servicio (ejemplo)', 'A-3, km 330', 'Parking camiones · restaurante · duchas'],
- ['Restaurante de carretera (ejemplo)', 'A-31, km 205', 'Parking camiones · menú del día'],
- ['Área de descanso (ejemplo)', 'A-30, km 96', 'Parking camiones · sin servicios'],
 ];
 ---
 <ToolPage path="/herramientas/ruta-camion/" title="Planificador de rutas para camiones: gasolineras y paradas | Gauna" description="Calcula la ruta para tu camión con altura y peso, y mira dónde repostar el gasóleo más barato, dónde hacer la pausa y dónde comer. Gratis y sin registro." h1="Planificador de rutas para camiones" intro="Pon origen y destino, y te decimos por dónde ir con tu camión, dónde repostar más barato y dónde parar a comer o descansar." appName="Planificador de rutas para camiones" faqs={faqs} faqTitle="Sobre el planificador de rutas.">
- <p class="mock-flag">Maqueta para revisar · datos de ejemplo</p>
  <div class="tool route-tool">
-  <form class="tool-form" novalidate>
+  <form class="tool-form" id="route-form" novalidate>
    <fieldset><legend>Ruta</legend><div class="tool-grid">
-    <label>Origen<input value="Murcia" /></label>
-    <label>Destino<input value="Madrid" /></label>
-    <label class="span2">Pasando por<input placeholder="Un pueblo o ciudad (opcional)" /></label>
-    <label>Salida<input value="10/12/2026 08:00" /></label>
+    <label>Origen<input name="origin" required autocomplete="off" placeholder="Por ejemplo, Murcia" /></label>
+    <label>Destino<input name="destination" required autocomplete="off" placeholder="Por ejemplo, Madrid" /></label>
+    <label class="span2">Pasando por<input name="via" autocomplete="off" placeholder="Un pueblo o ciudad (opcional)" /></label>
+    <label>Salida<input name="departure" type="datetime-local" /></label>
    </div></fieldset>
    <fieldset><legend>Tu camión</legend><div class="tool-grid">
-    <label>Vehículo<select><option>Tráiler 40 t</option><option>Rígido 18 t</option><option>Furgoneta 3,5 t</option></select></label>
-    <label>Altura<input value="4,00 m" /></label>
-    <label>Consumo<input value="32 l/100 km" /><small>Para estimar el gasóleo del viaje.</small></label>
-    <label class="check span2"><input type="checkbox" /> Llevo mercancía peligrosa (ADR)</label>
+    <label>Vehículo<select name="vehicle">{Object.entries(VEHICLES).map(([key, v]) => <option value={key} data-height={v.height} data-consumption={v.consumption}>{v.label}</option>)}</select></label>
+    <label>Altura<input name="height" inputmode="decimal" value="4,00" /><small>En metros.</small></label>
+    <label>Consumo<input name="consumption" inputmode="decimal" value="32" /><small>Litros cada 100 km, para estimar el gasóleo.</small></label>
+    <label>Mercancía peligrosa<select name="tunnel"><option value="">No llevo ADR</option><option value="B">ADR, túneles B</option><option value="C">ADR, túneles C</option><option value="D">ADR, túneles D</option><option value="E">ADR, túneles E</option></select></label>
    </div></fieldset>
-   <button class="button" type="button">Calcular ruta</button>
+   <Turnstile formId="route-form" />
+   <button class="button" type="submit">Calcular ruta</button>
+   <p class="form-error" id="route-error" role="alert" hidden></p>
   </form>
-  <div class="tool-result">
-   <span class="tag">Apta para tu camión</span>
-   <p>Murcia → Madrid por A-30 y A-3</p>
-   <p class="big">402 km</p>
-   <dl>
-    <div><dt>Al volante</dt><dd>5 h 25 min</dd></div>
-    <div><dt>Llegada, con la pausa</dt><dd>14:10</dd></div>
-    <div><dt>Gasóleo estimado</dt><dd>129 l · 166,28 €</dd></div>
-   </dl>
-   <p class="fine">Precio de la gasolinera más barata en ruta. Actualizado hoy.</p>
+  <div class="tool-result" aria-live="polite" id="route-result">
+   <p>Escribe el origen y el destino para ver la ruta, las gasolineras y dónde parar.</p>
   </div>
  </div>
 
- <div class="route-map" aria-label="Mapa de la ruta (ejemplo)">
-  <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet" role="img">
-   <rect width="1000" height="380" fill="var(--soft)"/>
-   <path d="M60 330 C 180 300, 220 240, 330 230 S 520 180, 600 140 S 820 70, 940 50" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
-   <path d="M60 330 C 180 300, 220 240, 330 230 S 520 180, 600 140 S 820 70, 940 50" fill="none" stroke="var(--forest)" stroke-width="5" stroke-linecap="round"/>
-   <g font-family="inherit" font-size="15" fill="var(--ink)">
-    <circle cx="60" cy="330" r="9" fill="var(--forest)"/><text x="78" y="350">Murcia</text>
-    <circle cx="940" cy="50" r="9" fill="var(--forest)"/><text x="860" y="34">Madrid</text>
-    <g transform="translate(330 230)"><circle r="15" fill="#fff" stroke="var(--forest)" stroke-width="2"/><text x="-6" y="5" font-size="13" font-weight="700" fill="var(--forest)">G</text><text x="-40" y="40" font-size="13" fill="var(--muted)">Repostar</text></g>
-    <g transform="translate(470 200)"><circle r="11" fill="#fff" stroke="var(--muted)" stroke-width="1.5"/><text x="-4" y="4" font-size="11" fill="var(--muted)">G</text></g>
-    <g transform="translate(760 95)"><circle r="15" fill="var(--orange)"/><text x="-6" y="5" font-size="13" font-weight="700">P</text><text x="-30" y="-24" font-size="13" fill="var(--muted)">Pausa</text></g>
-    <g transform="translate(560 158)"><circle r="11" fill="#fff" stroke="var(--muted)" stroke-width="1.5"/><text x="-4" y="4" font-size="11" fill="var(--muted)">C</text></g>
-   </g>
-  </svg>
-  <p class="map-legend"><span><b class="dot g">G</b> gasolinera</span><span><b class="dot p">P</b> pausa recomendada</span><span><b class="dot c">C</b> comer</span><span class="attr">Mapa: © colaboradores de OpenStreetMap</span></p>
+ <div id="route-details" hidden>
+  <div class="route-map"><div id="route-map" role="img" aria-label="Mapa de la ruta"></div>
+   <p class="map-legend"><span><b class="dot g">G</b> gasolinera más barata</span><span><b class="dot p">P</b> pausa o descanso</span><span class="attr">Mapa: OpenFreeMap · © colaboradores de OpenStreetMap</span></p>
+  </div>
+  <div class="route-cols">
+   <section class="route-panel"><h2 class="panel-title">Tu viaje, parada a parada</h2><ol class="timeline" id="route-timeline"></ol></section>
+   <section class="route-panel">
+    <h2 class="panel-title">Gasolineras más baratas en la ruta</h2><div id="route-fuel"></div>
+    <h2 class="panel-title second">Dónde parar y comer</h2><ul class="poi-list" id="route-stops"></ul>
+   </section>
+  </div>
+  <p class="tool-note" id="route-sources"></p>
  </div>
-
- <div class="route-cols">
-  <section class="route-panel">
-   <h2 class="panel-title">Tu día, parada a parada</h2>
-   <ol class="timeline">{stops.map((s) => <li><span class="t">{s.time}</span><div><p class="st">{s.title}{s.tag && <span class="pill">{s.tag}</span>}</p><p class="sx">{s.km}{s.text && ` · ${s.text}`}</p></div></li>)}</ol>
-  </section>
-  <section class="route-panel">
-   <h2 class="panel-title">Gasolineras en la ruta</h2>
-   <table class="route-table"><thead><tr><th>Gasolinera</th><th>Dónde</th><th>Desvío</th><th>Gasóleo A</th><th>AdBlue</th></tr></thead>
-    <tbody>{fuel.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table>
-   <h2 class="panel-title second">Dónde parar y comer</h2>
-   <ul class="poi-list">{food.map((r) => <li><p class="st">{r[0]}</p><p class="sx">{r[1]} · {r[2]}</p></li>)}</ul>
-  </section>
- </div>
- <p class="tool-note">Ruta orientativa: comprueba siempre la señalización y las restricciones de la DGT del día. Los precios son los que comunican las gasolineras al Ministerio y pueden cambiar durante el día.</p>
+ <p class="tool-note">Ruta orientativa: comprueba siempre la señalización y las <a href="https://www.dgt.es/conoce-el-estado-del-trafico/restricciones-a-la-circulacion/" rel="noopener">restricciones a la circulación de la DGT</a> del día. Los precios del gasóleo pueden cambiar durante el día y los datos de las paradas pueden no estar completos.</p>
 
  <Fragment slot="explain">
   <h2>Cómo calculamos la ruta</h2>
-  <p>El recorrido se calcula para camión con la altura, el peso y los ejes que indiques. Sobre esa ruta buscamos las gasolineras a menos de 2 km con su precio del gasóleo de hoy, y las áreas de servicio y aparcamientos con sitio para camiones donde hacer la pausa antes de las 4 horas y 30 minutos de conducción.</p>
+  <p>El recorrido se calcula para camión con la altura, el peso, la longitud y los ejes del vehículo. Sobre esa ruta buscamos las gasolineras a menos de 2 km con el precio del gasóleo que comunican al Ministerio, y las áreas de servicio, áreas de descanso y aparcamientos para camiones a menos de 1 km.</p>
+  <p>Las pausas siguen el <a href="/herramientas/tiempos-de-conduccion-y-descanso/">Reglamento (CE) 561/2006</a>: 45 minutos antes de llegar a 4 horas y 30 minutos de conducción, y un descanso de 11 horas al llegar a 9 horas de conducción en el día. Proponemos el último sitio adecuado de la hora anterior a ese límite.</p>
   <h2>Que la ruta salga sola en cada pedido</h2>
-  <p>En <a href="/transgest/">TransGest</a> la ruta para camión, los kilómetros y el gasóleo de cada viaje se calculan al crear el pedido. Si quieres verlo con tus rutas, <a href="/solicitar-demo/">pide una demo</a>.</p>
+  <p>En <a href="/transgest/">TransGest</a> la ruta para camión, los kilómetros y el gasóleo de cada viaje se calculan al crear el pedido. Para saber lo que te cuesta cada kilómetro, usa la <a href="/herramientas/coste-por-kilometro-camion/">calculadora de coste por kilómetro</a>. Si quieres verlo con tus rutas, <a href="/solicitar-demo/">pide una demo</a>.</p>
+  <p class="sources">Fuentes: ruta para camión de HERE; precios de carburantes del Ministerio para la Transición Ecológica (datos abiertos); paradas de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL); mapa de OpenFreeMap.</p>
  </Fragment>
 </ToolPage>
 <style>
- .mock-flag{display:inline-block;font-size:12px;font-weight:650;border:1px dashed var(--orange);border-radius:999px;padding:4px 12px;margin:0 0 16px;color:var(--ink)}
  .route-tool .span2{grid-column:1/-1}
- .route-tool .check input{width:auto}
- .route-tool .opt{font-weight:400;color:var(--muted)}
  .route-tool .button{justify-self:start;border:0;cursor:pointer}
- .route-tool .fine{font-size:12px;margin:0}
+ .route-tool .button[disabled]{opacity:.6;cursor:wait}
+ .form-error{margin:0;color:#a3341f;font-size:14px}
+ :global(.storefront .tool-result .fine){font-size:12px;margin:0}
+ :global(.storefront .tool-result .warn){background:#ffffff14;border-radius:12px;padding:10px 12px;font-size:14px;color:#fff;margin:0}
  .route-map{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
- .route-map svg{display:block;width:100%;height:340px}
+ #route-map{width:100%;height:420px;background:var(--soft)}
  .map-legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0;padding:12px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
  .map-legend .attr{margin-left:auto;font-size:12px}
+ :global(.route-dot){display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;border:2px solid var(--forest,#123f34);color:var(--forest,#123f34);background:#fff;cursor:default}
+ :global(.route-dot.p){background:var(--orange,#eab57c);border-color:var(--orange,#eab57c);color:#14231f}
  .dot{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;margin-right:6px;border:1.5px solid var(--forest);color:var(--forest);background:#fff}
- .dot.p{background:var(--orange);border-color:var(--orange);color:var(--ink)}.dot.c{border-color:var(--muted);color:var(--muted)}
+ .dot.p{background:var(--orange);border-color:var(--orange);color:var(--ink)}
  .route-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:24px}
- .route-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+ .route-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
  .panel-title{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:var(--forest);margin:0 0 14px}
  .panel-title.second{margin-top:26px}
- .timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
- .timeline li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
- .timeline li:first-child{border-top:0}
- .timeline .t{font-weight:650;font-variant-numeric:tabular-nums}
- .st{margin:0;font-weight:600;font-size:15px}.sx{margin:2px 0 0;font-size:13px;color:var(--muted)}
- .pill{font-size:11px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;color:var(--muted)}
- .route-table{width:100%;border-collapse:collapse;font-size:14px}
- .route-table th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
- .route-table td{padding:10px 6px;border-bottom:1px solid var(--line)}
- .route-table td:nth-child(4){font-weight:650;white-space:nowrap}
- .poi-list{list-style:none;margin:0;padding:0}.poi-list li{padding:10px 0;border-bottom:1px solid var(--line)}
- @media (max-width:900px){.route-cols{grid-template-columns:minmax(0,1fr)}.route-map svg{height:auto}.route-table th:nth-child(2),.route-table td:nth-child(2){display:none}.map-legend .attr{margin-left:0}}
+ .timeline{list-style:none;margin:0;padding:0}
+ :global(.timeline li){display:grid;grid-template-columns:auto 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+ :global(.timeline li:first-child){border-top:0}
+ :global(.timeline .t){font-weight:650;font-variant-numeric:tabular-nums;min-width:48px}
+ :global(.route-panel .st){margin:0;font-weight:600;font-size:15px}
+ :global(.route-panel .sx){margin:2px 0 0;font-size:13px;color:var(--muted)}
+ :global(.route-panel .pill){font-size:11px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;color:var(--muted);white-space:nowrap}
+ :global(.route-table){width:100%;border-collapse:collapse;font-size:14px}
+ :global(.route-table th){font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+ :global(.route-table td){padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ :global(.route-table td.fuel-price){font-weight:650;white-space:nowrap}
+ :global(.route-table small){display:block;color:var(--muted);font-size:12px}
+ .poi-list{list-style:none;margin:0;padding:0}
+ :global(.poi-list li){padding:10px 0;border-bottom:1px solid var(--line)}
+ :global(.route-panel .empty){color:var(--muted);font-size:14px;margin:0}
+ .sources{font-size:13px}
+ @media (max-width:900px){.route-cols{grid-template-columns:minmax(0,1fr)}#route-map{height:300px}:global(.route-table .hide-sm){display:none}.map-legend .attr{margin-left:0}}
 </style>
+<script>
+ import 'maplibre-gl/dist/maplibre-gl.css';
+ import {
+  cumulativeKm, placesNearRoute, planBreaks, timeline, STOP_KINDS, toNumber,
+  fmtKm, fmtDuration, fmtEuro, fmtPrice, fmtDayTime as fmtDayTimeTz,
+ } from '../../../lib/truck-route.mjs';
+ const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Madrid';
+ const fmtDayTime = (d: Date, ref?: Date) => fmtDayTimeTz(d, ref, localTz);
+
+ type Station = { n: string; d: string; h: string; lat: number; lng: number; p: number; b: number | null; atKm?: number; offKm?: number };
+ type Stop = { k: string; n: string; lat: number; lng: number; x?: string[]; atKm?: number; offKm?: number };
+ const KIND = STOP_KINDS as Record<string, string>;
+
+ const form = document.getElementById('route-form') as HTMLFormElement;
+ const out = document.getElementById('route-result')!;
+ const errorBox = document.getElementById('route-error')!;
+ const details = document.getElementById('route-details')!;
+ const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+ const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c] as string));
+
+ // Salida por defecto: mañana a las 8:00.
+ const dep = form.elements.namedItem('departure') as HTMLInputElement;
+ const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+ dep.value = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}T08:00`;
+ // Al cambiar de vehículo, altura y consumo de ese vehículo.
+ const vehicle = form.elements.namedItem('vehicle') as HTMLSelectElement;
+ vehicle.addEventListener('change', () => {
+  const o = vehicle.selectedOptions[0];
+  (form.elements.namedItem('height') as HTMLInputElement).value = Number(o.dataset.height).toLocaleString('es-ES', { minimumFractionDigits: 2 });
+  (form.elements.namedItem('consumption') as HTMLInputElement).value = String(o.dataset.consumption);
+ });
+
+ let fuelData: Promise<any> | null = null;
+ let stopData: Promise<any> | null = null;
+ const load = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+ const showError = (msg: string) => { errorBox.textContent = msg; errorBox.hidden = !msg; };
+
+ form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  showError('');
+  const d = new FormData(form);
+  if (!String(d.get('origin') || '').trim() || !String(d.get('destination') || '').trim()) { showError('Escribe el origen y el destino.'); return; }
+  button.disabled = true; button.textContent = 'Calculando…';
+  fuelData ??= load('/api/ruta-camion/gasolineras');
+  stopData ??= load('/api/ruta-camion/paradas');
+  try {
+   const res = await fetch('/api/ruta-camion', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...Object.fromEntries(d), session: sessionStorage.getItem('ruta-camion') || '' }),
+   });
+   const data = await res.json().catch(() => ({}));
+   if (data.session) sessionStorage.setItem('ruta-camion', data.session);
+   if (!res.ok || !data.route) { showError(data.error || 'No hemos podido calcular la ruta. Prueba otra vez.'); return; }
+   const [fuel, stops] = await Promise.all([fuelData, stopData]);
+   render(data.route, fuel, stops, d);
+  } catch {
+   showError('No hemos podido calcular la ruta. Revisa la conexión y prueba otra vez.');
+  } finally {
+   button.disabled = false; button.textContent = 'Calcular ruta';
+  }
+ });
+
+ function render(route: any, fuel: { date: string; stations: Station[] } | null, stopsData: { date: string; stops: Stop[] } | null, d: FormData) {
+  const points: [number, number][] = route.points;
+  const cum = cumulativeKm(points);
+  const scale = route.km / Math.max(1, cum.at(-1)!); // km del trazado simplificado → km reales
+  const near = (items: any[], max: number) => placesNearRoute(points, items, max, cum).map((x: any) => ({ ...x, atKm: x.atKm * scale }));
+  const stations: Station[] = fuel ? near(fuel.stations, 2) : [];
+  const stops: Stop[] = stopsData ? near(stopsData.stops, 1) : [];
+  const cheapest = [...stations].sort((a, b) => a.p - b.p);
+  const best = cheapest[0];
+  const consumption = toNumber(d.get('consumption')) || 32;
+  const litres = Math.round(route.km * consumption / 100);
+  const departure = new Date(String(d.get('departure')) || Date.now());
+  const plan = planBreaks(route.km, route.minutes, stops);
+  const tl = timeline(departure, route.minutes, plan);
+  const fold = (s: string) => s.split(',')[0];
+  const priceDate = fuel?.date ? fuel.date.split(' ')[0] : '';
+
+  out.innerHTML = `<span class="tag">${route.notices.length ? 'Revisa los avisos' : 'Apta para tu camión'}</span>
+   <p>${esc(fold(route.from))} → ${esc(fold(route.to))}${route.roads.length ? ` por ${esc(route.roads.join(' y '))}` : ''}</p>
+   <p class="big">${fmtKm(route.km)}</p>
+   <dl><div><dt>Al volante</dt><dd>${fmtDuration(route.minutes)}</dd></div>
+   <div><dt>Llegada${plan.some((p: any) => p.type === 'rest') ? ', con pausas y descansos' : plan.length ? ', con la pausa' : ''}</dt><dd>${fmtDayTime(tl.arrival, departure)}</dd></div>
+   <div><dt>Gasóleo estimado</dt><dd>${litres.toLocaleString('es-ES')} l${best ? ` · ${fmtEuro(litres * best.p)}` : ''}</dd></div></dl>
+   ${route.notices.map((n: string) => `<p class="warn">${esc(n)}</p>`).join('')}
+   <p class="fine">${best ? `Al precio de surtidor de la gasolinera más barata de la ruta${priceDate ? `, del ${esc(priceDate)}` : ''}.` : 'Los precios del gasóleo no están disponibles ahora mismo.'}</p>`;
+
+  // Parada a parada
+  const items: { km: number; html: string }[] = [
+   { km: -1, html: `<span class="t">${fmtDayTime(departure)}</span><div><p class="st">Salida · ${esc(fold(route.from))}</p></div>` },
+  ];
+  const foodNear = (s: Stop) => stops.filter((f) => f.k === 'f' && f.n && Math.abs(f.atKm! - s.atKm!) < 1.5).slice(0, 2).map((f) => f.n);
+  for (const p of tl.items as any[]) {
+   const s = p.stop as Stop | null;
+   const what = p.type === 'rest' ? 'Descanso diario de 11 h' : 'Pausa de 45 min';
+   const where = s ? `${esc(s.n || KIND[s.k])}${s.n ? ` · ${esc(KIND[s.k].toLowerCase())}` : ''}${s.x?.length ? ` · ${esc(s.x.join(', '))}` : ''}` : 'No conocemos un área para camiones en esa hora: busca un sitio seguro antes de este punto.';
+   const food = s ? foodNear(s) : [];
+   items.push({ km: p.atKm, html: `<span class="t">${fmtDayTime(p.at, departure)}</span><div><p class="st">${what}<span class="pill">${p.type === 'rest' ? 'Descanso' : 'Pausa'}</span></p><p class="sx">${fmtKm(p.atKm)} · ${where}${food.length ? ` · para comer: ${esc(food.join(', '))}` : ''}</p></div>` });
+  }
+  if (best) {
+   const kmPerMin = route.km / Math.max(1, route.minutes);
+   const stopped = (tl.items as any[]).filter((p) => p.atKm < best.atKm!).reduce((t, p) => t + (p.type === 'rest' ? 660 : 45), 0);
+   const at = new Date(departure.getTime() + (best.atKm! / kmPerMin + stopped) * 60000);
+   items.push({ km: best.atKm!, html: `<span class="t">${fmtDayTime(at, departure)}</span><div><p class="st">Repostar · gasóleo más barato<span class="pill">Gasóleo</span></p><p class="sx">${fmtKm(best.atKm!)} · ${esc(best.n)}, ${esc(best.d)}</p></div>` });
+  }
+  items.push({ km: Infinity, html: `<span class="t">${fmtDayTime(tl.arrival, departure)}</span><div><p class="st">Llegada · ${esc(fold(route.to))}</p></div>` });
+  document.getElementById('route-timeline')!.innerHTML = items.sort((a, b) => a.km - b.km).map((i) => `<li>${i.html}</li>`).join('');
+
+  // Gasolineras
+  const top = cheapest.slice(0, 6);
+  const withAdblue = top.some((s) => s.b);
+  const offKm = (n: number) => `${n.toLocaleString('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} km`;
+  document.getElementById('route-fuel')!.innerHTML = top.length
+   ? `<table class="route-table"><thead><tr><th>Gasolinera</th><th>En la ruta</th><th class="hide-sm">Desvío</th><th>Gasóleo A</th>${withAdblue ? '<th class="hide-sm">AdBlue</th>' : ''}</tr></thead><tbody>${top.map((s) => `<tr><td>${esc(s.n)}<small>${esc(s.d)}${s.h ? ` · ${esc(s.h)}` : ''}</small></td><td>${fmtKm(s.atKm!)}</td><td class="hide-sm">${offKm(s.offKm!)}</td><td class="fuel-price">${fmtPrice(s.p)}</td>${withAdblue ? `<td class="hide-sm">${s.b ? fmtPrice(s.b) : '—'}</td>` : ''}</tr>`).join('')}</tbody></table>`
+   : `<p class="empty">${fuel ? 'No hay gasolineras con precio a menos de 2 km de esta ruta.' : 'Los precios del gasóleo no están disponibles ahora mismo.'}</p>`;
+
+  // Paradas: una cada 15 km como mínimo, y los sitios para comer con nombre.
+  const spaced: Stop[] = [];
+  for (const s of stops) {
+   if (s.k === 'f' && !s.n) continue;
+   const last = spaced.filter((x) => x.k !== 'f').at(-1);
+   if (s.k === 'f' || !last || s.atKm! - last.atKm! > 15) spaced.push(s);
+   if (spaced.length >= 12) break;
+  }
+  document.getElementById('route-stops')!.innerHTML = spaced.length
+   ? spaced.map((s) => `<li><p class="st">${esc(s.n || KIND[s.k])}</p><p class="sx">${fmtKm(s.atKm!)}${s.n ? ` · ${esc(KIND[s.k])}` : ''}${s.x?.length ? ` · ${esc(s.x.join(', '))}` : ''}</p></li>`).join('')
+   : `<li><p class="empty">${stopsData ? 'No conocemos áreas para camiones a menos de 1 km de esta ruta.' : 'Las paradas no están disponibles ahora mismo.'}</p></li>`;
+
+  document.getElementById('route-sources')!.textContent = [
+   priceDate ? `Precios del gasóleo: Ministerio para la Transición Ecológica, ${priceDate}.` : '',
+   stopsData?.date ? `Paradas: OpenStreetMap, ${stopsData.date.split('-').reverse().join('/')}.` : '',
+  ].filter(Boolean).join(' ');
+  details.hidden = false;
+  const pauses = (tl.items as any[]).map((p) => p.stop || (() => { const [lat, lng] = pointAt(points, cum, p.atKm / scale); return { lat, lng }; })());
+  drawMap(points, top.slice(0, 3), pauses);
+ }
+
+ function pointAt(points: [number, number][], cum: number[], km: number) {
+  const i = cum.findIndex((c) => c >= km);
+  return points[i < 0 ? points.length - 1 : i];
+ }
+
+ let map: any = null;
+ async function drawMap(points: [number, number][], fuel: Station[], pauses: { lat: number; lng: number }[]) {
+  const { default: maplibregl } = await import('maplibre-gl');
+  const line = { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: points.map(([a, b]) => [b, a]) } };
+  const bounds = new maplibregl.LngLatBounds([points[0][1], points[0][0]], [points[0][1], points[0][0]]);
+  points.forEach(([a, b]) => bounds.extend([b, a]));
+  const forest = getComputedStyle(document.querySelector('.storefront')!).getPropertyValue('--forest').trim() || '#123f34';
+  const setup = () => {
+   if (map.getSource('route')) map.getSource('route').setData(line);
+   else {
+    map.addSource('route', { type: 'geojson', data: line });
+    map.addLayer({ id: 'route-casing', type: 'line', source: 'route', paint: { 'line-color': '#ffffff', 'line-width': 8 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+    map.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': forest, 'line-width': 4.5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+   }
+   document.querySelectorAll('.route-marker').forEach((m) => m.remove());
+   const add = (el: HTMLElement, lat: number, lng: number) => new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
+   const mark = (lat: number, lng: number, cls: string, text: string, title: string) => {
+    const el = document.createElement('span'); el.className = `route-dot route-marker ${cls}`; el.textContent = text; el.title = title; add(el, lat, lng);
+   };
+   for (const [lat, lng] of [points[0], points.at(-1)!]) {
+    const el = document.createElement('span'); el.className = 'route-marker';
+    el.style.cssText = `width:14px;height:14px;border-radius:50%;background:${forest};border:3px solid #fff;box-shadow:0 0 0 1px ${forest}`;
+    add(el, lat, lng);
+   }
+   fuel.forEach((s) => mark(s.lat, s.lng, 'g', 'G', `${s.n} · ${fmtPrice(s.p)}`));
+   pauses.forEach((p) => mark(p.lat, p.lng, 'p', 'P', 'Pausa o descanso'));
+   map.fitBounds(bounds, { padding: 40, duration: 0 });
+  };
+  if (!map) {
+   map = new maplibregl.Map({ container: 'route-map', style: 'https://tiles.openfreemap.org/styles/positron', bounds, fitBoundsOptions: { padding: 40 }, attributionControl: { compact: true }, cooperativeGestures: true });
+   map.on('load', setup);
+  } else setup();
+ }
+</script>

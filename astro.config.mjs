@@ -163,5 +163,7 @@ export default defineConfig({
     // No activar aquí: se contarían las visitas dos veces.
     webAnalytics: { enabled: false },
     includeFiles: ['assets/guides/deca-2026-v2.1-original.pdf'],
+    // Las paradas de OpenStreetMap se piden a Overpass una vez por semana y la consulta puede tardar.
+    maxDuration: 60,
   }),
 });
