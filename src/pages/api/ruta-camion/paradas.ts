@@ -9,5 +9,5 @@ export const GET: APIRoute = async ({ url }) => {
   const data = await loadStops();
   if (!data) return new Response(JSON.stringify({ error: 'Las paradas no están disponibles ahora mismo.', motivo: lastError.stops ?? null }), { status: 503, headers: { 'Content-Type': 'application/json' } });
   const body = url.searchParams.get('tipo') === 'parkings' ? { date: data.date, stops: data.parkings } : { date: data.date, stops: data.stops };
-  return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json; charset=utf-8', ...cdnHeaders(604800) } });
+  return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json; charset=utf-8', ...(data.complete === false ? { 'Vercel-CDN-Cache-Control': 'max-age=900' } : cdnHeaders(604800)) } });
 };

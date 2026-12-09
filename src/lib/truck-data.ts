@@ -22,9 +22,9 @@ area["ISO3166-1"="ES"][admin_level=2]->.es;
 out center tags;`;
 
 type Stations = { date: string; stations: any[] };
-type Stops = { date: string; stops: any[]; parkings: any[] };
+type Stops = { date: string; stops: any[]; parkings: any[]; complete?: boolean };
 let stations: { at: number; value: Stations } | null = null;
-let stops: { at: number; value: Stops } | null = null;
+let stops: { at: number; ttl: number; value: Stops } | null = null;
 let pendingStations: Promise<Stations | null> | null = null;
 let pendingStops: Promise<Stops | null> | null = null;
 /** Último motivo de fallo (sin datos sensibles), para saber por qué una respuesta es 503. */
@@ -56,7 +56,7 @@ export function loadStops(): Promise<Stops | null> {
   // Solo para pruebas en local sin red: datos de ejemplo de un archivo (nunca se define en Vercel).
   const fixture = typeof process !== 'undefined' ? process.env.TRUCK_DATA_FIXTURE : undefined;
   if (fixture) return import('node:fs').then(({ readFileSync }) => { const f = JSON.parse(readFileSync(fixture, 'utf8')); return { date: f.date, stops: f.stops, parkings: enrichStops(f.stops, f.stations) }; });
-  if (stops && Date.now() - stops.at < 7 * 24 * 3600e3) return Promise.resolve(stops.value);
+  if (stops && Date.now() - stops.at < stops.ttl) return Promise.resolve(stops.value);
   pendingStops ??= (async () => {
     try {
       const [res, st] = await Promise.all([
@@ -71,7 +71,8 @@ export function loadStops(): Promise<Stops | null> {
       const list = compactOverpass(await res.json());
       if (list.length < 200) throw new Error('Respuesta incompleta');
       delete lastError.stops;
-      stops = { at: Date.now(), value: { date: new Date().toISOString().slice(0, 10), stops: list, parkings: enrichStops(list, st?.stations ?? []) } };
+      // Sin precios del Ministerio no hay provincia: guardar solo 15 min y volver a intentarlo.
+      stops = { at: Date.now(), ttl: st ? 7 * 24 * 3600e3 : 15 * 60e3, value: { date: new Date().toISOString().slice(0, 10), stops: list, parkings: enrichStops(list, st?.stations ?? []), complete: !!st } };
     } catch (error) {
       lastError.stops = reason(error);
       console.error('[truck-data] Paradas de OpenStreetMap no disponibles:', error);

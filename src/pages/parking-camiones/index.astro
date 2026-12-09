@@ -9,7 +9,7 @@ export const prerender = false;
 const data = await loadStops();
 const parkings = data?.parkings ?? [];
 const count = (code: string) => parkings.filter((s: any) => s.v === code).length;
-if (data) Astro.response.headers.set('Vercel-CDN-Cache-Control', 'max-age=86400, stale-while-revalidate=604800');
+if (data) Astro.response.headers.set('Vercel-CDN-Cache-Control', data.complete === false ? 'max-age=900' : 'max-age=86400, stale-while-revalidate=604800');
 const fmt = (n: number) => n.toLocaleString('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions);
 const updated = data ? data.date.split('-').reverse().join('/') : '';
 const faqs = [
