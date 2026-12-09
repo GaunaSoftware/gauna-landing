@@ -1,0 +1,78 @@
+// Datos compartidos del planificador de rutas y de los parkings para camiones (09/12/2026).
+// - Gasolineras: servicio REST del Ministerio para la Transición Ecológica, como mucho cada 6 horas por instancia.
+// - Paradas: OpenStreetMap vía Overpass, como mucho una vez por semana por instancia; además la CDN de Vercel
+//   guarda las respuestas de /api/ruta-camion/* y de las páginas /parking-camiones/.
+import { parseMinistryStations, compactOverpass, enrichStops } from './truck-route.mjs';
+
+const MINISTRY = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+const OVERPASS = 'https://overpass-api.de/api/interpreter';
+export const OVERPASS_QUERY = `[out:json][timeout:120];
+area["ISO3166-1"="ES"][admin_level=2]->.es;
+(
+  nwr["highway"="services"](area.es);
+  nwr["highway"="rest_area"](area.es);
+  nwr["amenity"="parking"]["hgv"~"^(yes|designated|only)$"](area.es);
+  nwr["amenity"="parking"]["parking"="truck"](area.es);
+)->.stops;
+(
+  nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around.stops:250);
+  nwr["amenity"~"^(restaurant|fast_food|cafe)$"]["hgv"~"^(yes|designated)$"](area.es);
+)->.food;
+(.stops; .food;);
+out center tags;`;
+
+type Stations = { date: string; stations: any[] };
+type Stops = { date: string; stops: any[]; parkings: any[] };
+let stations: { at: number; value: Stations } | null = null;
+let stops: { at: number; value: Stops } | null = null;
+let pendingStations: Promise<Stations | null> | null = null;
+let pendingStops: Promise<Stops | null> | null = null;
+
+export function loadStations(): Promise<Stations | null> {
+  if (stations && Date.now() - stations.at < 6 * 3600e3) return Promise.resolve(stations.value);
+  pendingStations ??= (async () => {
+    try {
+      const res = await fetch(MINISTRY, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(25_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const value = parseMinistryStations(await res.json());
+      if (value.stations.length < 1000) throw new Error('Respuesta incompleta');
+      stations = { at: Date.now(), value };
+    } catch (error) {
+      console.error('[truck-data] Precios del Ministerio no disponibles:', error);
+    } finally { pendingStations = null; }
+    return stations?.value ?? null;
+  })();
+  return pendingStations;
+}
+
+/** stops: paradas y sitios para comer (planificador); parkings: paradas con provincia y municipio (sin comer). */
+export function loadStops(): Promise<Stops | null> {
+  // Solo para pruebas en local sin red: datos de ejemplo de un archivo (nunca se define en Vercel).
+  const fixture = typeof process !== 'undefined' ? process.env.TRUCK_DATA_FIXTURE : undefined;
+  if (fixture) return import('node:fs').then(({ readFileSync }) => { const f = JSON.parse(readFileSync(fixture, 'utf8')); return { date: f.date, stops: f.stops, parkings: enrichStops(f.stops, f.stations) }; });
+  if (stops && Date.now() - stops.at < 7 * 24 * 3600e3) return Promise.resolve(stops.value);
+  pendingStops ??= (async () => {
+    try {
+      const [res, st] = await Promise.all([
+        fetch(OVERPASS, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'gauna.es paradas para camiones (1 consulta por semana)' },
+          body: new URLSearchParams({ data: OVERPASS_QUERY }), signal: AbortSignal.timeout(55_000),
+        }),
+        loadStations(),
+      ]);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const list = compactOverpass(await res.json());
+      if (list.length < 200) throw new Error('Respuesta incompleta');
+      stops = { at: Date.now(), value: { date: new Date().toISOString().slice(0, 10), stops: list, parkings: enrichStops(list, st?.stations ?? []) } };
+    } catch (error) {
+      console.error('[truck-data] Paradas de OpenStreetMap no disponibles:', error);
+    } finally { pendingStops = null; }
+    return stops?.value ?? null;
+  })();
+  return pendingStops;
+}
+
+export const cdnHeaders = (seconds: number) => ({
+  'Vercel-CDN-Cache-Control': `max-age=${seconds}, stale-while-revalidate=${seconds}`,
+});

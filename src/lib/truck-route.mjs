@@ -154,6 +154,7 @@ export function parseMinistryStations(data) {
    h: String(s['Horario'] || '').trim().slice(0, 80),
    lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5,
    p: diesel, b: adblue > 0 ? adblue : null,
+   v: s['IDProvincia'] ? String(s['IDProvincia']).padStart(2, '0') : '', m: String(s['Municipio'] || '').trim().slice(0, 60),
   });
  }
  return {date: String(data?.Fecha || ''), stations: out};
@@ -190,6 +191,52 @@ export function compactOverpass(data) {
  }
  return out;
 }
+
+// ---------- Provincias (códigos INE, los mismos que usa el Ministerio) ----------
+export const PROVINCES = [
+ ['01', 'Álava', 'alava'], ['02', 'Albacete', 'albacete'], ['03', 'Alicante', 'alicante'], ['04', 'Almería', 'almeria'],
+ ['05', 'Ávila', 'avila'], ['06', 'Badajoz', 'badajoz'], ['07', 'Baleares', 'baleares'], ['08', 'Barcelona', 'barcelona'],
+ ['09', 'Burgos', 'burgos'], ['10', 'Cáceres', 'caceres'], ['11', 'Cádiz', 'cadiz'], ['12', 'Castellón', 'castellon'],
+ ['13', 'Ciudad Real', 'ciudad-real'], ['14', 'Córdoba', 'cordoba'], ['15', 'A Coruña', 'a-coruna'], ['16', 'Cuenca', 'cuenca'],
+ ['17', 'Girona', 'girona'], ['18', 'Granada', 'granada'], ['19', 'Guadalajara', 'guadalajara'], ['20', 'Guipúzcoa', 'guipuzcoa'],
+ ['21', 'Huelva', 'huelva'], ['22', 'Huesca', 'huesca'], ['23', 'Jaén', 'jaen'], ['24', 'León', 'leon'], ['25', 'Lleida', 'lleida'],
+ ['26', 'La Rioja', 'la-rioja'], ['27', 'Lugo', 'lugo'], ['28', 'Madrid', 'madrid'], ['29', 'Málaga', 'malaga'], ['30', 'Murcia', 'murcia'],
+ ['31', 'Navarra', 'navarra'], ['32', 'Ourense', 'ourense'], ['33', 'Asturias', 'asturias'], ['34', 'Palencia', 'palencia'],
+ ['35', 'Las Palmas', 'las-palmas'], ['36', 'Pontevedra', 'pontevedra'], ['37', 'Salamanca', 'salamanca'],
+ ['38', 'Santa Cruz de Tenerife', 'santa-cruz-de-tenerife'], ['39', 'Cantabria', 'cantabria'], ['40', 'Segovia', 'segovia'],
+ ['41', 'Sevilla', 'sevilla'], ['42', 'Soria', 'soria'], ['43', 'Tarragona', 'tarragona'], ['44', 'Teruel', 'teruel'],
+ ['45', 'Toledo', 'toledo'], ['46', 'Valencia', 'valencia'], ['47', 'Valladolid', 'valladolid'], ['48', 'Vizcaya', 'vizcaya'],
+ ['49', 'Zamora', 'zamora'], ['50', 'Zaragoza', 'zaragoza'], ['51', 'Ceuta', 'ceuta'], ['52', 'Melilla', 'melilla'],
+].map(([code, name, slug]) => ({code, name, slug}));
+
+/**
+ * A cada parada le pone la provincia y el municipio de la gasolinera más cercana (a menos de ~25 km), y marca
+ * «restaurante cerca» si hay un sitio para comer a menos de 300 m. Las paradas para comer no se devuelven.
+ */
+export function enrichStops(stops, stations = []) {
+ const cell = 0.1;
+ const key = (lat, lng) => `${Math.floor(lat / cell)}:${Math.floor(lng / cell)}`;
+ const index = (items) => { const g = new Map(); for (const it of items) { const k = key(it.lat, it.lng); if (!g.has(k)) g.set(k, []); g.get(k).push(it); } return g; };
+ const near = (g, lat, lng, ring) => { const out = []; const ci = Math.floor(lat / cell), cj = Math.floor(lng / cell); for (let i = -ring; i <= ring; i++) for (let j = -ring; j <= ring; j++) out.push(...(g.get(`${ci + i}:${cj + j}`) || [])); return out; };
+ const st = index(stations);
+ const food = index(stops.filter((s) => s.k === 'f'));
+ return stops.filter((s) => s.k !== 'f').map((s) => {
+  let best = null, bd = Infinity;
+  for (let ring = 1; ring <= 2 && !best; ring++) for (const x of near(st, s.lat, s.lng, ring)) { const d = haversineKm([s.lat, s.lng], [x.lat, x.lng]); if (d < bd) { bd = d; best = x; } }
+  const out = {...s};
+  if (best && bd < 25) { out.v = best.v; out.m = best.m; }
+  if (near(food, s.lat, s.lng, 1).some((f) => haversineKm([s.lat, s.lng], [f.lat, f.lng]) < 0.3)) out.x = [...(s.x || []), 'restaurante cerca'];
+  return out;
+ });
+}
+
+/** Paradas ordenadas por distancia a un punto, como mucho a `maxKm`. */
+export function nearestStops(stops, lat, lng, maxKm = 50, limit = 20) {
+ return stops.map((s) => ({...s, dist: haversineKm([lat, lng], [s.lat, s.lng])})).filter((s) => s.dist <= maxKm).sort((a, b) => a.dist - b.dist).slice(0, limit);
+}
+
+/** Nombre para mostrar: el de OpenStreetMap o, si no tiene, el tipo y el municipio. */
+export const stopName = (s) => s.n || `${STOP_KINDS[s.k] || 'Parada'}${s.m ? ` cerca de ${s.m.charAt(0) + s.m.slice(1).toLowerCase()}` : ''}`;
 
 // ---------- Tiempos de conducción (Reglamento (CE) 561/2006) ----------
 export const RULES = {breakAfter: 270, breakMin: 45, dailyDrive: 540, dailyRest: 660, searchWindow: 60};

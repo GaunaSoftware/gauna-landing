@@ -1,9 +1,11 @@
+import { PROVINCES } from './src/lib/truck-route.mjs';
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import vercel from '@astrojs/vercel';
 import { readdirSync, readFileSync } from 'node:fs';
+const PARKING_PROVINCE_SLUGS = PROVINCES.map((p) => p.slug);
 
 const SITE = 'https://gauna.es';
 
@@ -83,6 +85,9 @@ export default defineConfig({
       },
 
       customPages: [
+        // Parkings para camiones: páginas generadas en el servidor (no salen solas en el sitemap).
+        `${SITE}/parking-camiones/`,
+        ...PARKING_PROVINCE_SLUGS.map((slug) => `${SITE}/parking-camiones/${slug}/`),
         `${SITE}/solicitar-demo/`,
         `${SITE}/contacto/`,
         `${SITE}/software-deca/`,

@@ -48,12 +48,12 @@ test('encuentra lo que está cerca de la ruta y en qué kilómetro', () => {
 
 test('lee los precios del Ministerio con coma decimal', () => {
  const r = parseMinistryStations({ Fecha: '09/12/2026 10:15:00', ListaEESSPrecio: [
-  { 'Rótulo': 'EJEMPLO', 'Dirección': 'AUTOVIA A-3 KM 100', Municipio: 'Ejemplo', Horario: 'L-D: 24H', Latitud: '40,123456', 'Longitud (WGS84)': '-3,654321', 'Precio Gasoleo A': '1,289', 'Precio Adblue': '' },
+  { 'Rótulo': 'EJEMPLO', 'Dirección': 'AUTOVIA A-3 KM 100', Municipio: 'Ejemplo', IDProvincia: '28', Horario: 'L-D: 24H', Latitud: '40,123456', 'Longitud (WGS84)': '-3,654321', 'Precio Gasoleo A': '1,289', 'Precio Adblue': '' },
   { 'Rótulo': 'SIN GASOLEO', Latitud: '40,1', 'Longitud (WGS84)': '-3,6', 'Precio Gasoleo A': '' },
  ] });
  assert.equal(r.date, '09/12/2026 10:15:00');
  assert.equal(r.stations.length, 1);
- assert.deepEqual(r.stations[0], { n: 'EJEMPLO', d: 'AUTOVIA A-3 KM 100, Ejemplo', h: 'L-D: 24H', lat: 40.12346, lng: -3.65432, p: 1.289, b: null });
+ assert.deepEqual(r.stations[0], { n: 'EJEMPLO', d: 'AUTOVIA A-3 KM 100, Ejemplo', h: 'L-D: 24H', lat: 40.12346, lng: -3.65432, p: 1.289, b: null, v: '28', m: 'Ejemplo' });
 });
 
 test('resume las paradas de OpenStreetMap', () => {
@@ -123,4 +123,33 @@ test('el mapa solo abre la política de seguridad en la página del planificador
  const page = rules.find((r) => r.source === '/herramientas/ruta-camion/(.*)').headers.find((h) => h.key === 'Content-Security-Policy').value;
  assert.ok(page.includes('https://tiles.openfreemap.org') && page.includes("worker-src 'self' blob:"));
  for (const directive of base.split('; ')) for (const token of directive.split(' ')) assert.ok(page.split('; ').find((d) => d.split(' ')[0] === directive.split(' ')[0]).split(' ').includes(token), directive);
+});
+
+test('parkings: provincia y municipio de la gasolinera más cercana, comida cerca y orden por distancia', async () => {
+ const { enrichStops, nearestStops, stopName, PROVINCES } = await import('../src/lib/truck-route.mjs');
+ assert.equal(PROVINCES.length, 52);
+ assert.equal(new Set(PROVINCES.map((p) => p.slug)).size, 52);
+ const stations = [{ lat: 38.0, lng: -1.13, v: '30', m: 'MURCIA' }, { lat: 38.35, lng: -0.48, v: '03', m: 'ALICANTE' }];
+ const out = enrichStops([
+  { k: 'p', n: '', lat: 38.01, lng: -1.12 },
+  { k: 's', n: 'Área Ejemplo', lat: 38.34, lng: -0.49 },
+  { k: 'f', n: 'Bar', lat: 38.3412, lng: -0.4901 },
+  { k: 'r', n: '', lat: 43.5, lng: -8.2 },
+ ], stations);
+ assert.equal(out.length, 3, 'Los sitios para comer no son parkings');
+ assert.equal(out[0].v, '30');
+ assert.equal(stopName(out[0]), 'Aparcamiento para camiones cerca de Murcia');
+ assert.deepEqual(out[1].x, ['restaurante cerca']);
+ assert.equal(out[2].v, undefined, 'Sin gasolinera cerca no se adivina la provincia');
+ const near = nearestStops(out, 38.0, -1.13, 100);
+ assert.deepEqual(near.map((s) => s.v), ['30', '03']);
+ assert.ok(near[0].dist < near[1].dist);
+});
+
+test('la ubicación solo se pide en las páginas de parkings', () => {
+ const rules = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
+ assert.ok(rules[0].headers.find((h) => h.key === 'Permissions-Policy').value.includes('geolocation=()'));
+ const pk = rules.find((r) => r.source === '/parking-camiones/(.*)').headers;
+ assert.ok(pk.find((h) => h.key === 'Permissions-Policy').value.includes('geolocation=(self)'));
+ assert.ok(pk.find((h) => h.key === 'Content-Security-Policy').value.includes('https://tiles.openfreemap.org'));
 });
