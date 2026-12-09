@@ -1,0 +1,85 @@
+---
+// Parkings para camiones en España (09/12/2026): buscador «cerca de mí» o por ciudad, mapa y provincias.
+// Datos de OpenStreetMap (src/lib/truck-data.ts). Se genera en el servidor y la CDN guarda la página un día.
+import ToolPage from '@components/ToolPage.astro';
+import ParkingStyles from '@components/ParkingStyles.astro';
+import { loadStops } from '@/lib/truck-data';
+import { PROVINCES } from '@/lib/truck-route.mjs';
+export const prerender = false;
+const data = await loadStops();
+const parkings = data?.parkings ?? [];
+const count = (code: string) => parkings.filter((s: any) => s.v === code).length;
+if (data) Astro.response.headers.set('Vercel-CDN-Cache-Control', data.complete === false ? 'max-age=900' : 'max-age=86400, stale-while-revalidate=604800');
+const fmt = (n: number) => n.toLocaleString('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+const updated = data ? data.date.split('-').reverse().join('/') : '';
+const faqs = [
+ { question: '¿Dónde puede aparcar un camión para el descanso?', answer: 'En aparcamientos y áreas preparadas para vehículos pesados. Fuera de ellas, solo donde la señalización y la ordenanza municipal lo permitan.' },
+ { question: '¿Se puede hacer el descanso semanal en la cabina?', answer: 'El descanso semanal normal (45 horas o más) no se puede hacer en el vehículo: el Reglamento (CE) 561/2006 exige un alojamiento adecuado. Los descansos diarios y los semanales reducidos sí, si el camión está parado y tiene litera.' },
+ { question: '¿Cómo funciona «Cerca de mí»?', answer: 'Tu navegador te pide permiso para usar tu ubicación y ordena los parkings por distancia. La ubicación no se envía a Gauna ni se guarda.' },
+ { question: '¿De dónde salen los datos?', answer: 'De OpenStreetMap, el mapa abierto que mantienen sus colaboradores. Los actualizamos cada semana. No siempre consta si un parking está vigilado o tiene duchas; si falta un dato o un aparcamiento, se puede añadir en OpenStreetMap.' },
+];
+---
+<ToolPage path="/parking-camiones/" title="Parkings para camiones en España: mapa y cerca de mí | Gauna" description="Mapa gratuito de parkings y áreas de descanso para camiones en España: busca cerca de ti o por ciudad, con vigilados, gratuitos y con duchas." h1="Parkings para camiones en España" intro="Aparcamientos y áreas de descanso para camiones en toda España. Busca los que tienes cerca o en una ciudad, o entra en tu provincia." appName="Parkings para camiones en España" faqs={faqs} faqTitle="Sobre aparcar el camión.">
+ <ParkingStyles />
+ <form class="pk-panel pk-search" id="pk-form" novalidate>
+  <label>Buscar cerca de<input name="q" autocomplete="off" placeholder="Una ciudad o un pueblo, por ejemplo Lorca" /></label>
+  <fieldset><legend class="sr-only">Filtros</legend>
+   <label class="chk"><input type="checkbox" name="f" value="vigilado" /> Vigilado</label>
+   <label class="chk"><input type="checkbox" name="f" value="gratis" /> Gratuito</label>
+   <label class="chk"><input type="checkbox" name="f" value="duchas" /> Con duchas</label>
+  </fieldset>
+  <div class="actions"><button class="button" type="submit">Buscar</button><button class="button secondary" type="button" id="pk-near">Cerca de mí</button></div>
+ </form>
+ <p class="pk-msg" id="pk-msg" aria-live="polite">{data ? `${fmt(parkings.length)} sitios para aparcar el camión en España · datos del ${updated}` : 'Los datos de los parkings no están disponibles ahora mismo. Prueba en unos minutos.'}</p>
+ <div class="pk-map"><div id="pk-map" role="img" aria-label="Mapa de parkings para camiones"></div>
+  <p class="legend"><span><b class="pk-dot"></b>aparcamiento o área para camiones</span><span><b class="pk-dot v"></b>vigilado</span><span class="attr">Mapa: OpenFreeMap · © colaboradores de OpenStreetMap</span></p>
+ </div>
+ <div id="pk-results" hidden><h2 class="pk-title" id="pk-results-title">Más cerca</h2><ul class="pk-list pk-panel" id="pk-list"></ul></div>
+ <h2 class="pk-title">Por provincia</h2>
+ <ul class="pk-provs">{PROVINCES.map((p) => <li><a href={`/parking-camiones/${p.slug}/`}>{p.name}</a>{data && <span>{count(p.code)}</span>}</li>)}</ul>
+ <Fragment slot="explain">
+  <h2>Qué encontrarás en cada provincia</h2>
+  <p>Los aparcamientos, áreas de servicio y áreas de descanso con sitio para camiones, si son gratuitos o de pago, si están vigilados y qué servicios tienen, cada uno con su enlace para llegar.</p>
+  <h2>Planifica dónde parar antes de salir</h2>
+  <p>Con el <a href="/herramientas/ruta-camion/">planificador de rutas para camiones</a> ves en qué tramo te toca la pausa y qué áreas hay cerca. En <a href="/transgest/">TransGest</a> tráfico lo tiene en cada viaje.</p>
+ </Fragment>
+</ToolPage>
+<script>
+ import { nearestStops, stopName, STOP_KINDS } from '../../lib/truck-route.mjs';
+ import { parkingMap, directions } from '../../lib/parking-map';
+ const form = document.getElementById('pk-form') as HTMLFormElement;
+ const msg = document.getElementById('pk-msg')!;
+ const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c] as string));
+ const say = (text: string, error = false) => { msg.textContent = text; msg.classList.toggle('error', error); };
+ const all: Promise<any[]> = fetch('/api/ruta-camion/paradas?tipo=parkings').then((r) => (r.ok ? r.json() : null)).then((d) => d?.stops ?? []).catch(() => []);
+ const mapReady = all.then((stops) => parkingMap(document.getElementById('pk-map')!, stops));
+ const filters = () => [...form.querySelectorAll<HTMLInputElement>('input[name=f]:checked')].map((i) => i.value);
+ async function showNear(lat: number, lng: number, label: string) {
+  const f = filters();
+  const stops = (await all).filter((s) => f.every((x) => (s.x || []).includes(x)));
+  const near = nearestStops(stops, lat, lng, 60, 20);
+  const list = document.getElementById('pk-list')!;
+  document.getElementById('pk-results-title')!.textContent = `Más cerca de ${label}`;
+  list.innerHTML = near.length ? near.map((s: any) => `<li><div><p class="st">${esc(stopName(s))}</p><p class="sx"><span class="km">a ${s.dist.toLocaleString('es-ES', { maximumFractionDigits: 1 })} km</span> · ${esc((STOP_KINDS as any)[s.k])}${s.x?.length ? ` · ${esc(s.x.join(', '))}` : ''}</p></div><a class="go" href="${directions(s)}" target="_blank" rel="noopener">Cómo llegar</a></li>`).join('')
+   : `<li><p class="sx">No conocemos parkings para camiones a menos de 60 km${f.length ? ' con esos filtros' : ''}.</p></li>`;
+  document.getElementById('pk-results')!.hidden = false;
+  say(near.length ? `${near.length} sitios a menos de 60 km de ${label}, del más cercano al más lejano.` : '');
+  (await mapReady).show(near.length ? near : stops, [lat, lng]);
+ }
+ form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = String(new FormData(form).get('q') || '').trim();
+  if (q.length < 2) { say('Escribe una ciudad o un pueblo, o pulsa «Cerca de mí».', true); return; }
+  say('Buscando…');
+  const res = await fetch(`/api/ruta-camion/lugar?q=${encodeURIComponent(q)}`).catch(() => null);
+  const d = await res?.json().catch(() => null);
+  if (!res?.ok || !d) { say(d?.error || 'No hemos podido buscar ese lugar.', true); return; }
+  showNear(d.lat, d.lng, d.label.split(',')[0]);
+ });
+ document.getElementById('pk-near')!.addEventListener('click', () => {
+  if (!navigator.geolocation) { say('Tu navegador no permite usar la ubicación. Escribe una ciudad.', true); return; }
+  say('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition((p) => showNear(p.coords.latitude, p.coords.longitude, 'ti'), () => say('No tenemos permiso para usar tu ubicación. Escribe una ciudad o un pueblo.', true), { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+ });
+ form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'f' && !document.getElementById('pk-results')!.hidden) form.requestSubmit(); });
+</script>

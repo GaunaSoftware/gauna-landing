@@ -8,6 +8,7 @@ const navLinks = [
   { href: '/transgest/precios/', label: 'Precios' },
   { href: '/deca-2026/', label: 'Guía DeCA' },
   { href: '/blog/', label: 'Blog' },
+  { href: '/herramientas/', label: 'Herramientas' },
   { href: '/sobre-nosotros/', label: 'Sobre nosotros' },
 ];
 const {product = false, planner = false} = Astro.props;
@@ -22,16 +23,16 @@ const mobileDemo = Astro.url.pathname !== '/';
       <Logo variant="compact" class="h-8 md:h-9 w-auto" />
     </a>
 
-    <nav class="hidden md:flex items-center gap-6 lg:gap-8 flex-1 justify-center" aria-label="Principal">
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-8 flex-1 justify-center" aria-label="Principal">
       {navLinks.map((link) => (
-        <a href={link.href} class="text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors">{link.label}</a>
+        <a href={link.href} class="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors">{link.label}</a>
       ))}
     </nav>
 
     <div class="flex items-center gap-3 flex-shrink-0">
       <a href={CLIENT_PORTAL_URL} class="hidden lg:inline-flex text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors" target="_blank" rel="noopener">Acceso clientes</a>
       <a href="/solicitar-demo/" class:list={[mobileDemo ? 'inline-flex' : 'hidden sm:inline-flex', 'whitespace-nowrap btn-primary text-[13px] sm:text-sm py-2 px-3 sm:px-4 rounded-full']}>Demo gratuita</a>
-      <button type="button" class="md:hidden p-2 -mr-2 text-slate-700" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-toggle">
+      <button type="button" class="lg:hidden p-2 -mr-2 text-slate-700" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-toggle">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -39,7 +40,7 @@ const mobileDemo = Astro.url.pathname !== '/';
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white">
     <nav class="container-g py-4 flex flex-col gap-1" aria-label="Móvil">
       <a href="/" class="py-2.5 text-base font-medium text-slate-900">Inicio</a>
       {navLinks.map((link) => (

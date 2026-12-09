@@ -1,0 +1,47 @@
+---
+// Parkings para camiones de una provincia (09/12/2026). Se genera en el servidor; la CDN guarda la página un día.
+import ToolPage from '@components/ToolPage.astro';
+import ParkingStyles from '@components/ParkingStyles.astro';
+import { loadStops } from '@/lib/truck-data';
+import { PROVINCES, STOP_KINDS, stopName, haversineKm } from '@/lib/truck-route.mjs';
+export const prerender = false;
+const prov = PROVINCES.find((p) => p.slug === Astro.params.provincia);
+if (!prov) return new Response(null, { status: 404 });
+const data = await loadStops();
+if (!data) Astro.response.status = 503;
+else Astro.response.headers.set('Vercel-CDN-Cache-Control', data.complete === false ? 'max-age=900' : 'max-age=86400, stale-while-revalidate=604800');
+const all = data?.parkings ?? [];
+const stops = all.filter((s: any) => s.v === prov.code).sort((a: any, b: any) => stopName(a).localeCompare(stopName(b), 'es'));
+const has = (x: string) => stops.filter((s: any) => (s.x || []).includes(x)).length;
+const centre = (code: string) => { const l = all.filter((s: any) => s.v === code); return l.length ? [l.reduce((t: number, s: any) => t + s.lat, 0) / l.length, l.reduce((t: number, s: any) => t + s.lng, 0) / l.length] : null; };
+const me = centre(prov.code);
+const nearby = me ? PROVINCES.filter((p) => p.code !== prov.code).map((p) => ({ ...p, c: centre(p.code) })).filter((p) => p.c).sort((a, b) => haversineKm(me as any, a.c as any) - haversineKm(me as any, b.c as any)).slice(0, 4) : [];
+const parts = [has('vigilado') && `${has('vigilado')} vigilados`, has('gratis') && `${has('gratis')} gratuitos`, has('duchas') && `${has('duchas')} con duchas`].filter(Boolean) as string[];
+const join = (l: string[]) => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0] || '';
+const intro = !data ? `Parkings y áreas de descanso para camiones en ${prov.name}.` : stops.length
+ ? `${stops.length} ${stops.length === 1 ? 'sitio' : 'sitios'} para aparcar el camión en la provincia de ${prov.name}${parts.length ? `: ${join(parts)}` : ''}.`
+ : `No conocemos parkings para camiones en ${prov.name}. Busca en las provincias de al lado o cerca de tu ubicación.`;
+const directions = (s: any) => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+const faqs = [
+ { question: `¿Cuántos parkings para camiones hay en ${prov.name}?`, answer: data ? `En OpenStreetMap constan ${stops.length} sitios con espacio para camiones en la provincia (aparcamientos, áreas de servicio y áreas de descanso).` : 'Consulta la lista de esta página.' },
+ { question: `¿Hay parkings vigilados para camiones en ${prov.name}?`, answer: has('vigilado') ? `Sí, ${has('vigilado')} constan como vigilados. Comprueba siempre el horario y la tarifa con el propio aparcamiento.` : 'Ninguno consta como vigilado en OpenStreetMap, aunque puede que el dato falte. Pregunta en el propio aparcamiento.' },
+];
+---
+<ToolPage path={`/parking-camiones/${prov.slug}/`} title={`Parkings para camiones en ${prov.name}: mapa y lista | Gauna`} description={`Parkings y áreas de descanso para camiones en la provincia de ${prov.name}: vigilados, gratuitos y con duchas, con mapa y cómo llegar.`} h1={`Parkings para camiones en ${prov.name}`} intro={intro} appName={`Parkings para camiones en ${prov.name}`} faqs={faqs} faqTitle={`Sobre aparcar en ${prov.name}.`}>
+ <ParkingStyles />
+ <p class="pk-crumbs"><a href="/parking-camiones/">Parkings para camiones en España</a> › {prov.name} · <a href="/parking-camiones/#pk-form">Buscar cerca de mí</a></p>
+ {stops.length > 0 && <div class="pk-map"><div id="pk-map" role="img" aria-label={`Mapa de parkings para camiones en ${prov.name}`} data-stops={JSON.stringify(stops.map((s: any) => ({ k: s.k, n: s.n, m: s.m, x: s.x, lat: s.lat, lng: s.lng })))}></div>
+  <p class="legend"><span><b class="pk-dot"></b>aparcamiento o área para camiones</span><span><b class="pk-dot v"></b>vigilado</span><span class="attr">Mapa: OpenFreeMap · © colaboradores de OpenStreetMap</span></p></div>}
+ {stops.length > 0 && <ul class="pk-list pk-panel">{stops.map((s: any) => <li><div><p class="st">{stopName(s)}</p><p class="sx">{STOP_KINDS[s.k as keyof typeof STOP_KINDS]}{s.x?.length ? ` · ${s.x.join(', ')}` : ''}</p></div><a class="go" href={directions(s)} target="_blank" rel="noopener">Cómo llegar</a></li>)}</ul>}
+ {!data && <p class="pk-msg error">Los datos de los parkings no están disponibles ahora mismo. Prueba en unos minutos.</p>}
+ {nearby.length > 0 && <p class="pk-near">Provincias cercanas: {nearby.map((p, i) => <>{i > 0 && ' · '}<a href={`/parking-camiones/${p.slug}/`}>{p.name}</a></>)}</p>}
+ <Fragment slot="explain">
+  <h2>Antes de salir</h2>
+  <p>Con el <a href="/herramientas/ruta-camion/">planificador de rutas para camiones</a> ves en qué tramo te toca la pausa y qué áreas hay cerca. Datos de OpenStreetMap (© colaboradores de OpenStreetMap){data ? `, del ${data.date.split('-').reverse().join('/')}` : ''}. No siempre consta si un parking está vigilado o tiene duchas.</p>
+ </Fragment>
+</ToolPage>
+<script>
+ import { parkingMap } from '../../lib/parking-map';
+ const el = document.getElementById('pk-map');
+ if (el) { const stops = JSON.parse(el.dataset.stops || '[]'); parkingMap(el, stops, { fit: true }); }
+</script>

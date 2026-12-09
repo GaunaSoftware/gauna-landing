@@ -4,7 +4,7 @@ import { FREE_TOOLS } from '../../config/tools.mjs';
 import '@/styles/sales.css';
 export const prerender = true;
 const title = 'Herramientas gratuitas para empresas de transporte | Gauna';
-const description = 'Calculadoras gratis para transportistas: tiempos de conducción y descanso, cláusula de gasóleo, coste por kilómetro, rentabilidad de un porte y palets.';
+const description = 'Calculadoras gratis para transportistas: tiempos de conducción y descanso, cláusula de gasóleo, coste por kilómetro, rentabilidad de un porte, palets, rutas y parkings para camiones.';
 const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: 'https://gauna.es/herramientas/', inLanguage: 'es-ES', hasPart: FREE_TOOLS.map((t) => ({ '@type': 'WebApplication', name: t.title, url: `https://gauna.es${t.href}` })) };
 ---
 <BaseLayout title={title} description={description} canonical="/herramientas/" schema={schema} storefront="product">
