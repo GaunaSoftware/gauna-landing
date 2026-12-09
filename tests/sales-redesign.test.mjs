@@ -303,6 +303,10 @@ test('herramientas: cláusula de gasóleo (RDL 9/2026) y coste por kilómetro', 
  const dated = fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.300', fuelAtTransport: '1.400', preTaxAtTransport: '0.900', contractDate: '2026-11-03', transportDate: '2026-12-02'});
  assert.equal(dated.contractWeek, '2026-11-09'); assert.equal(dated.transportWeek, '2026-12-07'); assert.ok(dated.applies);
  assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.3', fuelAtTransport: '1.4', preTaxAtTransport: '0.9', contractDate: '2026-12-02', transportDate: '2026-11-02'}).datesReversed, true);
+ // Con devolución del gasóleo profesional: (1,300−0,049)/(1,200−0,049) − 1 = 8,69 % (sin ella, 8,33 %).
+ const refund = fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.200', fuelAtTransport: '1.300', preTaxAtTransport: '0.750', professionalRefund: true});
+ assert.equal(refund.G.toFixed(2), '8.69');
+ assert.equal(fuelRevision({vehicle: 'a', price: '1000', fuelAtContract: '1.200', fuelAtTransport: '1.300', preTaxAtTransport: '0.750'}).G.toFixed(2), '8.33');
  const down = fuelRevision({vehicle: 'b', price: '500', fuelAtContract: '1.500', fuelAtTransport: '1.400', preTaxAtTransport: '0.800'});
  assert.ok(down.applies && down.delta < 0 && down.C === 0.2);
  const km = costPerKm({purchase: '130000', residual: '30000', years: '5', driver: '40000', km: '100000', consumption: '30', fuelPrice: '1.2', tyres: '0.04', days: '200', margin: '10'});

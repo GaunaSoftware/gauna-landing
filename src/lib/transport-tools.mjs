@@ -44,7 +44,10 @@ export const RDL_9_2026 = '2026-04-16';
  * G = variación porcentual del precio medio semanal entre la contratación y la realización.
  * Se aplica si |G| ≥ umbral (5 % o el pactado por escrito) o, en transporte continuado, siempre.
  */
-export function fuelRevision({vehicle, price, fuelAtContract, fuelAtTransport, preTaxAtTransport, threshold = 5, continuous = false, contractDate = '', transportDate = ''}) {
+/** Devolución parcial del gasóleo profesional (€/l): la ley manda calcular G sin ella en los vehículos con derecho (7,5 t o más). Las ayudas extraordinarias no cuentan. */
+export const PROFESSIONAL_REFUND = 0.049;
+
+export function fuelRevision({vehicle, price, fuelAtContract, fuelAtTransport, preTaxAtTransport, threshold = 5, continuous = false, contractDate = '', transportDate = '', professionalRefund = false}) {
  // Fechas (opcionales): G compara la semana en que se pactó el precio con la del transporte.
  const contractWeek = fuelWeek(contractDate), transportWeek = fuelWeek(transportDate);
  const dates = {contractWeek, transportWeek, sameWeek: !!contractWeek && contractWeek === transportWeek,
@@ -53,7 +56,9 @@ export function fuelRevision({vehicle, price, fuelAtContract, fuelAtTransport, p
  const limit = Math.min(5, Math.max(0, num(threshold)));
  if (dates.sameWeek || dates.datesReversed) return {ok: true, ...dates, G: 0, C: null, applies: false, delta: 0, newPrice: P > 0 ? P : 0, threshold: 5};
  if (!(P > 0) || !(F0 > 0) || !(F1 > 0) || !(pre > 0) || !FUEL_COEFFICIENTS[vehicle]) return {ok: false, ...dates};
- const G = (F1 - F0) / F0 * 100;
+ const refund = professionalRefund ? PROFESSIONAL_REFUND : 0;
+ if (!(F0 - refund > 0) || !(F1 - refund > 0)) return {ok: false, ...dates};
+ const G = ((F1 - refund) - (F0 - refund)) / (F0 - refund) * 100;
  const C = fuelCoefficient(vehicle, pre);
  const applies = Boolean(continuous) || Math.abs(G) >= (Number.isFinite(limit) ? limit : 5) - 1e-9;
  const delta = applies ? P * C * G / 100 : 0;
