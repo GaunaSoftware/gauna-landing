@@ -61,7 +61,9 @@ const today = new Date().toISOString().slice(0, 10);
 if (stations) writeFileSync(join(dir, 'gasolineras.json'), JSON.stringify(stations));
 if (stops) {
   const prev = read('paradas.json');
-  const fresh = stops !== prev?.stops;
-  writeFileSync(join(dir, 'paradas.json'), JSON.stringify({ date: fresh ? today : prev.date, stops, parkings: enrichStops(stops, stations?.stations ?? []), complete: !!stations }));
+  const isNew = stops !== prev?.stops;
+  // Con precios del Ministerio, solo los parkings de España (los que tienen provincia): las zonas tocan Portugal y Francia.
+  const parkings = enrichStops(stops, stations?.stations ?? []).filter((p) => !stations || p.v);
+  writeFileSync(join(dir, 'paradas.json'), JSON.stringify({ date: isNew ? today : prev.date, stops, parkings, complete: !!stations }));
 }
 console.log(`Gasolineras: ${stations?.stations.length ?? 0} (${stations?.date ?? '-'}); paradas: ${stops?.length ?? 0}`);
