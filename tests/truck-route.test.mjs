@@ -107,13 +107,16 @@ test('formato español', () => {
  assert.equal(fmtEuro(1210), '1.210,00 €');
 });
 
-test('la página cita las fuentes y no toca la home', () => {
+test('la página cita las fuentes y las herramientas salen en el menú y el pie', () => {
  const page = readFileSync(new URL('../src/pages/herramientas/ruta-camion/index.astro', import.meta.url), 'utf8');
  for (const s of ['© colaboradores de OpenStreetMap', 'Ministerio para la Transición Ecológica', 'Reglamento (CE) 561/2006', 'Turnstile']) assert.ok(page.includes(s), s);
  const tools = readFileSync(new URL('../src/config/tools.mjs', import.meta.url), 'utf8');
  assert.ok(tools.includes('/herramientas/ruta-camion/'));
  const footer = readFileSync(new URL('../src/components/Footer.astro', import.meta.url), 'utf8');
- assert.ok(!footer.includes('/herramientas/ruta-camion/'), 'El pie sale en la home: no se toca hasta el 20/12');
+ // Hafssa 09/12: «Herramientas» en el menú y las dos herramientas nuevas en el pie, aunque salgan en la home.
+ assert.ok(footer.includes('/herramientas/ruta-camion/') && footer.includes('/parking-camiones/'));
+ const header = readFileSync(new URL('../src/components/Header.astro', import.meta.url), 'utf8');
+ assert.ok(header.includes("href: '/herramientas/'"));
 });
 
 test('el mapa solo abre la política de seguridad en la página del planificador', () => {
