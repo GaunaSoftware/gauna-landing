@@ -210,10 +210,13 @@ export const PROVINCES = [
 ].map(([code, name, slug]) => ({code, name, slug}));
 
 /**
- * A cada parada le pone la provincia y el municipio de la gasolinera más cercana (a menos de ~25 km), y marca
- * «restaurante cerca» si hay un sitio para comer a menos de 300 m. Las paradas para comer no se devuelven.
+ * A cada parada le pone la provincia y el municipio, y marca «restaurante cerca» si hay un sitio para comer a menos
+ * de 300 m. Las paradas para comer no se devuelven.
+ * Con `locate` (src/lib/spain-geo.mjs, límites del IGN) la provincia y el municipio salen de ahí; si no, de la gasolinera
+ * del Ministerio más cercana (a menos de ~25 km). Desde el 12/12/2026 la web y la copia diaria usan `locate`, porque el
+ * Ministerio da 503 a GitHub Actions y a Vercel y los parkings se quedaban sin provincia (todas a 0).
  */
-export function enrichStops(stops, stations = []) {
+export function enrichStops(stops, stations = [], locate = null) {
  const cell = 0.1;
  const key = (lat, lng) => `${Math.floor(lat / cell)}:${Math.floor(lng / cell)}`;
  const index = (items) => { const g = new Map(); for (const it of items) { const k = key(it.lat, it.lng); if (!g.has(k)) g.set(k, []); g.get(k).push(it); } return g; };
@@ -222,9 +225,11 @@ export function enrichStops(stops, stations = []) {
  const food = index(stops.filter((s) => s.k === 'f'));
  return stops.filter((s) => s.k !== 'f').map((s) => {
   let best = null, bd = Infinity;
-  for (let ring = 1; ring <= 2 && !best; ring++) for (const x of near(st, s.lat, s.lng, ring)) { const d = haversineKm([s.lat, s.lng], [x.lat, x.lng]); if (d < bd) { bd = d; best = x; } }
+  if (!locate) for (let ring = 1; ring <= 2 && !best; ring++) for (const x of near(st, s.lat, s.lng, ring)) { const d = haversineKm([s.lat, s.lng], [x.lat, x.lng]); if (d < bd) { bd = d; best = x; } }
   const out = {...s};
-  if (best && bd < 25) { out.v = best.v; out.m = best.m; }
+  delete out.v; delete out.m;
+  const at = locate?.(s.lat, s.lng);
+  if (at) { out.v = at.v; out.m = at.m; } else if (!locate && best && bd < 25) { out.v = best.v; out.m = best.m; }
   if (near(food, s.lat, s.lng, 1).some((f) => haversineKm([s.lat, s.lng], [f.lat, f.lng]) < 0.3)) out.x = [...(s.x || []), 'restaurante cerca'];
   return out;
  });
@@ -236,7 +241,9 @@ export function nearestStops(stops, lat, lng, maxKm = 50, limit = 20) {
 }
 
 /** Nombre para mostrar: el de OpenStreetMap o, si no tiene, el tipo y el municipio. */
-export const stopName = (s) => s.n || `${STOP_KINDS[s.k] || 'Parada'}${s.m ? ` cerca de ${s.m.charAt(0) + s.m.slice(1).toLowerCase()}` : ''}`;
+// El Ministerio da los municipios en mayúsculas («MURCIA»); los del IGN ya vienen bien escritos («Alcalá de Henares»).
+const town = (m) => (m === m.toUpperCase() ? m.charAt(0) + m.slice(1).toLowerCase() : m);
+export const stopName = (s) => s.n || `${STOP_KINDS[s.k] || 'Parada'}${s.m ? ` cerca de ${town(s.m)}` : ''}`;
 
 // ---------- Tiempos de conducción (Reglamento (CE) 561/2006) ----------
 export const RULES = {breakAfter: 270, breakMin: 45, dailyDrive: 540, dailyRest: 660, searchWindow: 60};
