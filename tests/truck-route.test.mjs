@@ -156,3 +156,29 @@ test('la ubicación solo se pide en las páginas de parkings', () => {
  assert.ok(pk.find((h) => h.key === 'Permissions-Policy').value.includes('geolocation=(self)'));
  assert.ok(pk.find((h) => h.key === 'Content-Security-Policy').value.includes('https://tiles.openfreemap.org'));
 });
+
+test('parkings: provincia y municipio con los límites del IGN, sin depender del Ministerio (fallo del 12/12: todas a 0)', async () => {
+ const { enrichStops, stopName } = await import('../src/lib/truck-route.mjs');
+ const { locate, provinceAt } = await import('../src/lib/spain-geo.mjs');
+ assert.deepEqual(locate(40.4168, -3.7038), { v: '28', m: 'Madrid' });
+ assert.equal(provinceAt(38.878, -6.97), '06', 'Badajoz, junto a la frontera');
+ assert.equal(provinceAt(38.88, -7.16), null, 'Elvas (Portugal) no es de España');
+ assert.equal(provinceAt(42.69, 2.89), null, 'Perpiñán (Francia) no es de España');
+ assert.equal(provinceAt(28.46, -16.25), '38');
+ assert.equal(provinceAt(39.57, 2.65), '07');
+ assert.equal(provinceAt(35.889, -5.32), '51');
+ const out = enrichStops([
+  { k: 'p', n: '', lat: 37.99, lng: -1.13 },
+  { k: 's', n: '', lat: 40.48, lng: -3.36 },
+  { k: 'r', n: '', lat: 38.72, lng: -9.14 },
+ ], [], locate);
+ assert.deepEqual(out.map((s) => s.v), ['30', '28', undefined]);
+ assert.equal(stopName(out[1]), 'Área de servicio cerca de Alcalá de Henares', 'Los nombres del IGN no se pasan a minúsculas');
+});
+
+test('la copia diaria sin provincias no deja las páginas de provincias a 0', async () => {
+ const src = readFileSync(new URL('../src/lib/truck-data.ts', import.meta.url), 'utf8');
+ assert.match(src, /value\.complete === false \|\| !value\.parkings\.some/);
+ const script = readFileSync(new URL('../scripts/datos-camiones.mjs', import.meta.url), 'utf8');
+ assert.match(script, /enrichStops\(stops, \[\], locate\)/);
+});

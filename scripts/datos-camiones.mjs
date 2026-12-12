@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseMinistryStations, compactOverpass, enrichStops } from '../src/lib/truck-route.mjs';
+import { locate } from '../src/lib/spain-geo.mjs';
 import { OVERPASS_TILES, overpassQuery, OVERPASS_SERVERS, MINISTRY_URL } from '../src/lib/truck-sources.mjs';
 
 const dir = process.argv[2] || 'datos-camiones';
@@ -62,8 +63,9 @@ if (stations) writeFileSync(join(dir, 'gasolineras.json'), JSON.stringify(statio
 if (stops) {
   const prev = read('paradas.json');
   const isNew = stops !== prev?.stops;
-  // Con precios del Ministerio, solo los parkings de España (los que tienen provincia): las zonas tocan Portugal y Francia.
-  const parkings = enrichStops(stops, stations?.stations ?? []).filter((p) => !stations || p.v);
-  writeFileSync(join(dir, 'paradas.json'), JSON.stringify({ date: isNew ? today : prev.date, stops, parkings, complete: !!stations }));
+  // Provincia y municipio con los límites del IGN (no dependen del Ministerio). Solo los parkings de España: las zonas
+  // de Overpass tocan Portugal, Francia y Andorra.
+  const parkings = enrichStops(stops, [], locate).filter((p) => p.v);
+  writeFileSync(join(dir, 'paradas.json'), JSON.stringify({ date: isNew ? today : prev.date, stops, parkings, complete: true }));
 }
 console.log(`Gasolineras: ${stations?.stations.length ?? 0} (${stations?.date ?? '-'}); paradas: ${stops?.length ?? 0}`);

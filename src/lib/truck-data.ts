@@ -4,6 +4,7 @@
 // - Paradas: copia diaria de OpenStreetMap en la rama «datos-camiones» (scripts/datos-camiones.mjs). Además la CDN de Vercel guarda /api/ruta-camion/* y las páginas /parking-camiones/.
 import { parseMinistryStations, enrichStops } from './truck-route.mjs';
 import { MINISTRY_URL as MINISTRY, SNAPSHOT_BASE } from './truck-sources.mjs';
+import { locate } from './spain-geo.mjs';
 
 type Stations = { date: string; stations: any[] };
 type Stops = { date: string; stops: any[]; parkings: any[]; complete?: boolean };
@@ -53,14 +54,20 @@ export function loadStations(): Promise<Stations | null> {
 export function loadStops(): Promise<Stops | null> {
   // Solo para pruebas en local sin red: datos de ejemplo de un archivo (nunca se define en Vercel).
   const fixture = typeof process !== 'undefined' ? process.env.TRUCK_DATA_FIXTURE : undefined;
-  if (fixture) return import('node:fs').then(({ readFileSync }) => { const f = JSON.parse(readFileSync(fixture, 'utf8')); return { date: f.date, stops: f.stops, parkings: enrichStops(f.stops, f.stations) }; });
+  if (fixture) return import('node:fs').then(({ readFileSync }) => { const f = JSON.parse(readFileSync(fixture, 'utf8')); return { date: f.date, stops: f.stops, parkings: f.stations ? enrichStops(f.stops, f.stations) : enrichStops(f.stops, [], locate).filter((p: any) => p.v) }; });
   if (stops && Date.now() - stops.at < stops.ttl) return Promise.resolve(stops.value);
   pendingStops ??= (async () => {
     const errors: string[] = [];
     try {
       const value = await snapshot<Stops>('paradas.json', (v) => v?.parkings?.length > 200 && Array.isArray(v?.stops));
-      // La copia se renueva cada día: guardarla 6 h; si salió sin provincias, 15 min.
-      stops = { at: Date.now(), ttl: value.complete === false ? 15 * 60e3 : 6 * 3600e3, value };
+      // Copia sin provincias (hecha cuando la provincia salía del Ministerio y este no respondía): se las pone aquí
+      // con los límites del IGN. Si no, las páginas de provincias salen a 0.
+      if (value.complete === false || !value.parkings.some((p: any) => p.v)) {
+        value.parkings = enrichStops(value.stops, [], locate).filter((p: any) => p.v);
+        value.complete = true;
+      }
+      // La copia se renueva cada día: guardarla 6 h.
+      stops = { at: Date.now(), ttl: 6 * 3600e3, value };
     } catch (error) { errors.push(reason(error)); } finally { pendingStops = null; }
     if (!stops) { lastError.stops = errors.join(' | '); console.error('[truck-data] Paradas:', lastError.stops); } else delete lastError.stops;
     return stops?.value ?? null;
