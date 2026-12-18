@@ -3,22 +3,22 @@
 export const planDetails = {
   autonomo: {
     audience: 'Para autónomos del transporte con hasta 3 vehículos.',
-    features: ['Pedidos, viajes y app del chófer', 'eCMR y escáner de albaranes', '60 DeCA al mes incluidos', 'Facturación con VeriFactu', 'Portal de cliente', 'ADR (mercancías peligrosas)', 'Hasta 3 vehículos y 3 usuarios'],
+    features: ['Pedidos, viajes y app del chófer', 'Colaboradores y subcontratas', 'eCMR y escáner de albaranes', '60 DeCA al mes incluidos', 'Facturación con VeriFactu', 'Portal de cliente', 'ADR (mercancías peligrosas)', 'Hasta 3 vehículos y 3 usuarios'],
     adds: [],
     note: '5 GB de documentación. Sin permanencia ni puesta en marcha. Alta y pago en la web.',
     cta: { label: 'Contratar Autónomo', href: '/transgest/autonomo/' },
   },
   go: {
     audience: 'Para pequeñas empresas que quieren ordenar su operativa.',
-    features: ['Pedidos, tráfico y planificador', 'App del chófer y eCMR, sin pagar por chófer', '100 DeCA al mes incluidos, o ilimitados si los necesitas', 'Facturación con VeriFactu', 'Portal de cliente', 'ADR y EDI con clientes', 'Hojas de ruta y gastos por camión'],
-    adds: ['DeCA ilimitados', 'Colaboradores y subcontratas', 'Comercial y tarifas', 'Grupajes avanzados', 'Tacógrafo', 'Avisos por WhatsApp', 'IA básica'],
+    features: ['Pedidos, tráfico y planificador', 'Colaboradores y subcontratas', 'App del chófer y eCMR, sin pagar por chófer', '100 DeCA al mes incluidos, o ilimitados si los necesitas', 'Facturación con VeriFactu', 'Portal de cliente', 'ADR y EDI con clientes', 'Hojas de ruta y gastos por camión'],
+    adds: ['DeCA ilimitados', 'Portal del colaborador', 'Comercial y tarifas', 'Grupajes avanzados', 'Tacógrafo', 'Avisos por WhatsApp', 'IA básica'],
     note: 'Vehículos y chóferes ilimitados y 5 usuarios de oficina (10 € al mes cada usuario extra).',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=go' },
     storage: 25,
   },
   pro: {
     audience: 'Para empresas que quieren controlar todo el negocio.',
-    features: ['Todo Go, con colaboradores, comercial y grupajes avanzados', '150 DeCA al mes incluidos, o ilimitados si los necesitas', 'Control de incidencias y excepciones', 'KPIs, informes y rentabilidad', 'Facturación avanzada y tesorería'],
+    features: ['Todo Go, con portal del colaborador, comercial y grupajes avanzados', '150 DeCA al mes incluidos, o ilimitados si los necesitas', 'Control de incidencias y excepciones', 'KPIs, informes y rentabilidad', 'Facturación avanzada y tesorería'],
     adds: ['Taller y mantenimiento', 'Almacén', 'Contabilidad', 'Nóminas y personal', 'Tacógrafo', 'Avisos por WhatsApp', 'IA básica', 'DeCA ilimitados'],
     note: 'Vehículos y chóferes ilimitados y 15 usuarios de oficina (10 € al mes cada usuario extra).',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=pro' },
