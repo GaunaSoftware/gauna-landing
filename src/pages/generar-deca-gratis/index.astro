@@ -1,0 +1,175 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Honeypot from '@components/Honeypot.astro';
+import Turnstile from '@components/Turnstile.astro';
+import '@/styles/sales.css';
+
+// «Generar DeCA gratis» (Hafssa, 18/12/2026): alta sin tarjeta del plan gratis de TransGest, que solo
+// sirve para hacer DeCA (20 al mes). La cuenta la crea TransGest y manda el correo para elegir contraseña.
+// La web dice que el DeCA «debe validarse»: aquí no se promete que sea «válido» ni «homologado».
+export const prerender = true;
+
+const pageTitle = 'Generar DeCA gratis: 20 al mes, sin tarjeta | TransGest';
+const pageDescription = 'Crea tu cuenta gratis de TransGest y genera el DeCA en PDF con código QR: datos del cliente, pedido y listo. Hasta 20 DeCA al mes, sin tarjeta.';
+
+const steps = [
+  ['Datos del cliente', 'El cargador: nombre, NIF y domicilio. Se guardan para la próxima vez.'],
+  ['El pedido', 'Puntos de carga y descarga, mercancía, peso, fecha y quién lo lleva: tu camión o un colaborador.'],
+  ['El DeCA se genera solo', 'En cuanto el pedido está completo: descárgalo o envíalo al cliente.'],
+];
+const includes = [
+  '20 DeCA al mes (se reinicia el día 1)',
+  'PDF con código QR; el enlace sigue activo hasta 7 días después del viaje',
+  'Tus DeCA guardados un año en «Mis DeCA»',
+  'Clientes, puntos de carga y descarga y colaboradores guardados',
+  'Viajes subcontratados: el colaborador sale como transportista efectivo',
+  'Envío del DeCA por correo al cliente',
+];
+const faqs = [
+  { q: '¿Qué es el DeCA?', a: 'El documento de control administrativo que acompaña a cada envío de mercancías por carretera. Desde el 5 de octubre de 2026 tiene que ser digital: un PDF generado a partir de los datos, con código QR y enlace.' },
+  { q: '¿Es de verdad gratis?', a: 'Sí: hasta 20 DeCA al mes, sin tarjeta y sin permanencia. Al llegar a 20 puedes esperar al día 1 o pasar a un plan de pago.' },
+  { q: '¿Quién debe revisar los datos?', a: 'Tú. El DeCA recoge lo que rellenas: comprueba cliente, mercancía y matrícula antes de que salga el camión.' },
+  { q: '¿Puedo tener varias cuentas gratis?', a: 'No: una cuenta gratis por NIF.' },
+  { q: '¿Y si necesito más?', a: 'TransGest Autónomo (49 € al mes + IVA) incluye 60 DeCA al mes, pedidos y viajes, facturación con VeriFactu y app del chófer. Conservas tus clientes, puntos y DeCA.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://gauna.es/generar-deca-gratis/#webpage', name: pageTitle, description: pageDescription,
+    url: 'https://gauna.es/generar-deca-gratis/', inLanguage: 'es-ES', isPartOf: { '@id': 'https://gauna.es/#website' }, about: { '@id': 'https://gauna.es/transgest/#software' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': 'https://gauna.es/generar-deca-gratis/#faq',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonical="/generar-deca-gratis/" ogImageAlt="Generar DeCA gratis con TransGest" schema={schema} storefront="product">
+ <div class="storefront deca-free">
+  <section class="wrap deca-free__hero">
+   <div class="deca-free__copy">
+    <p class="eyebrow">Gratis · sin tarjeta · 20 DeCA al mes</p>
+    <h1>Genera tu DeCA gratis en 2 minutos</h1>
+    <p class="lead">Rellena los datos del cliente y del viaje. Cuando el pedido está completo, TransGest crea el documento de control en PDF con código QR, listo para el conductor y para el cliente.</p>
+    <ol class="deca-free__steps">
+     {steps.map(([title, text], i) => <li><span class="number-icon" aria-hidden="true">{i + 1}</span><p><strong>{title}</strong>. {text}</p></li>)}
+    </ol>
+   </div>
+
+   <form id="deca-free-form" class="home-demo-form deca-free__form" novalidate>
+    <div data-step="1">
+     <h2 class="deca-free__form-title">Crea tu cuenta gratis</h2>
+     <p class="deca-free__form-lead">Te llega un correo para elegir tu contraseña.</p>
+     <div class="field-grid">
+      <label class="deca-free__wide"><span>Nombre de tu empresa o tu nombre si eres autónomo</span><input type="text" name="empresa" autocomplete="organization" required maxlength="150" /></label>
+      <label><span>NIF o CIF</span><input type="text" name="nif" required maxlength="20" autocapitalize="characters" spellcheck="false" /></label>
+      <label><span>Correo</span><input type="email" name="email" autocomplete="email" required maxlength="180" /></label>
+      <label class="deca-free__wide"><span>Domicilio fiscal</span><input type="text" name="domicilio" autocomplete="street-address" required maxlength="200" /></label>
+      <label><span>Código postal</span><input type="text" name="cp" autocomplete="postal-code" inputmode="numeric" required maxlength="10" /></label>
+      <label><span>Población</span><input type="text" name="poblacion" autocomplete="address-level2" required maxlength="100" /></label>
+     </div>
+     <p class="form-hint deca-free__hint">El nombre, el NIF y el domicilio salen en el DeCA como transportista.</p>
+     <Honeypot />
+     <Turnstile formId="deca-free-form" />
+     <label class="consent"><input type="checkbox" name="acepta_condiciones" required /> <span>Acepto el <a href="/aviso-legal/">aviso legal</a> y la <a href="/politica-privacidad/">política de privacidad</a>.</span></label>
+     <p class="form-error" role="alert" hidden></p>
+     <button type="submit" class="button full" data-submit>Crear cuenta gratis</button>
+     <p class="deca-free__small">Una cuenta gratis por NIF · sin tarjeta · sin permanencia</p>
+    </div>
+    <div data-done hidden class="form-done" role="status">
+     <p class="form-done-title">Revisa tu correo</p>
+     <p>Si los datos son correctos, en unos minutos te llega un correo para elegir tu contraseña. El enlace caduca en 72 horas. Mira también en la carpeta de spam.</p>
+    </div>
+   </form>
+  </section>
+
+  <section class="wrap deca-free__info">
+   <div>
+    <p class="eyebrow">Qué incluye el plan gratis</p>
+    <ul class="feature-list deca-free__list">{includes.map((item) => <li>{item}</li>)}</ul>
+   </div>
+   <div class="deca-free__more">
+    <p class="eyebrow">Cuando necesites más</p>
+    <p>Pedidos y viajes, facturación con VeriFactu, app del chófer o más de 20 DeCA: pasa a TransGest Autónomo (49 € al mes + IVA) y conservas tus clientes, puntos y DeCA.</p>
+    <a class="button secondary small" href="/transgest/autonomo/">Ver TransGest Autónomo</a>
+   </div>
+  </section>
+
+  <section class="wrap deca-free__faq" id="faq">
+   <p class="eyebrow">Preguntas frecuentes</p>
+   {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+ </div>
+</BaseLayout>
+
+<style>
+ .deca-free__hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start;padding-top:80px;padding-bottom:64px}
+ .deca-free__copy h1{font-size:clamp(40px,5vw,68px)}
+ .deca-free__copy .lead{margin-top:22px}
+ .deca-free__steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:18px}
+ .deca-free__steps li{display:flex;gap:14px;align-items:flex-start}
+ .deca-free__steps p{font-size:15px;line-height:1.6;padding-top:6px}
+ .deca-free__steps strong{color:var(--ink);font-weight:600}
+ .deca-free__form [data-step]{gap:16px}
+ .deca-free__form-title{font-size:26px;letter-spacing:-.035em}
+ .deca-free__form-lead{font-size:14px;margin-top:-10px}
+ .deca-free__wide{grid-column:1/-1}
+ .deca-free__hint{margin-top:-4px}
+ .deca-free__small{font-size:12px;text-align:center}
+ .deca-free__info{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+ .deca-free__list{font-size:15px;gap:12px}
+ .deca-free__more{background:var(--soft);border-radius:20px;padding:28px;display:grid;gap:16px;align-content:start}
+ .deca-free__more .eyebrow{margin-bottom:0}
+ .deca-free__more .button{justify-self:start}
+ .deca-free__faq{padding-top:40px;padding-bottom:80px;max-width:860px}
+ .deca-free__faq details{border-bottom:1px solid var(--line)}
+ .deca-free__faq summary{cursor:pointer;padding:18px 0;font-weight:550;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+ .deca-free__faq summary::after{content:'+';color:var(--muted)}
+ .deca-free__faq details[open] summary::after{content:'−'}
+ .deca-free__faq details p{padding-bottom:18px;line-height:1.7}
+ .deca-free .field-grid input[aria-invalid="true"]{border-color:#9b2c2c}
+ @media (max-width:900px){
+  .deca-free__hero,.deca-free__info{grid-template-columns:1fr;gap:36px}
+  .deca-free__hero{padding-top:40px}
+  .storefront.deca-free .wrap{padding-left:20px;padding-right:20px}
+ }
+</style>
+
+<script>
+ const form = document.querySelector<HTMLFormElement>('#deca-free-form');
+ if (form) {
+  const step = form.querySelector<HTMLElement>('[data-step="1"]')!;
+  const done = form.querySelector<HTMLElement>('[data-done]')!;
+  const error = form.querySelector<HTMLElement>('.form-error')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+  const resetCaptcha = () => {
+   const token = form.querySelector<HTMLInputElement>('input[name="turnstileToken"]'); if (token) token.value = '';
+   const widget = form.querySelector<HTMLElement>('.cf-turnstile');
+   try { if (widget) (window as Window & {turnstile?: {reset: (el: HTMLElement) => void}}).turnstile?.reset(widget); } catch { /* script aún cargando */ }
+  };
+  form.addEventListener('input', (event) => { const target = event.target as HTMLInputElement; target.removeAttribute('aria-invalid'); target.setCustomValidity?.(''); });
+  form.addEventListener('submit', async (event) => {
+   event.preventDefault();
+   if (submit.disabled || !form.reportValidity()) return;
+   const data = new FormData(form);
+   submit.disabled = true; submit.textContent = 'Creando tu cuenta…'; error.hidden = true;
+   try {
+    if (form.querySelector('.cf-turnstile') && !data.get('turnstileToken')) throw new Error('Completa la verificación anti-spam antes de enviar.');
+    const response = await fetch('/api/deca-gratis', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({
+      empresa: data.get('empresa'), nif: data.get('nif'), domicilio: data.get('domicilio'), cp: data.get('cp'), poblacion: data.get('poblacion'),
+      email: data.get('email'), acepta_condiciones: data.get('acepta_condiciones') === 'on',
+      website: data.get('website'), turnstileToken: data.get('turnstileToken'), startedAt: data.get('startedAt'),
+     }),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.success !== true) throw Object.assign(new Error(result?.error || 'No hemos podido crear la cuenta ahora mismo.'), { field: result?.field });
+    step.hidden = true; done.hidden = false; done.focus?.();
+   } catch (err) {
+    const field = (err as {field?: string}).field;
+    const input = field ? form.querySelector<HTMLInputElement>(`[name="${field}"]`) : null;
+    if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+    error.textContent = `${(err instanceof Error ? err.message : 'Error desconocido')}${input ? '' : ' Si sigue fallando, escríbenos a hola@gauna.es.'}`;
+    error.hidden = false;
+    resetCaptcha();
+   } finally { submit.disabled = false; submit.textContent = 'Crear cuenta gratis'; }
+  });
+ }
+</script>
