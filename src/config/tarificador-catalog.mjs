@@ -31,7 +31,7 @@ export const tarificadorCatalog = {
   {id: 'whatsapp', label: 'Avisos por WhatsApp (consumo aparte)', monthly: 2900, plans: ['go', 'pro', 'intelligence']},
   {id: 'ia_basica', label: 'IA básica (preguntas a Trania y lectura de albaranes, 300 operaciones al mes)', monthly: 2900, plans: ['go', 'pro'], autonomoMonthly: 1900},
   {id: 'ia_ilimitada', label: 'IA sin límite para el uso normal de la empresa', monthly: 7900, plans: ['intelligence']},
-  {id: 'colaboradores', label: 'Colaboradores y subcontratas', monthly: 2900, plans: ['go']},
+  {id: 'colaboradores', label: 'Portal del colaborador', monthly: 2900, plans: ['go']},
   {id: 'comercial', label: 'Comercial y tarifas', monthly: 2900, plans: ['go']},
   {id: 'grupajes', label: 'Grupajes avanzados', monthly: 2900, plans: ['go']},
   {id: 'taller', label: 'Taller y mantenimiento', monthly: 3900, plans: ['pro', 'intelligence']},
