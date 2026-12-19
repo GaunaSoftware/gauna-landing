@@ -6,5 +6,6 @@ export const FREE_TOOLS = [
  {href: '/herramientas/rentabilidad-de-un-porte/', title: 'Rentabilidad de un porte', text: 'Si un porte gana o pierde dinero, contando los kilómetros en vacío.'},
  {href: '/herramientas/ruta-camion/', title: 'Planificador de rutas para camiones', text: 'Ruta para tu camión con altura y peso, el gasóleo más barato del camino y dónde hacer la pausa.'},
  {href: '/parking-camiones/', title: 'Parkings para camiones', text: 'Aparcamientos y áreas de descanso para camiones cerca de ti o en cada provincia de España.'},
+ {href: '/generar-deca-gratis/', title: 'Generar DeCA gratis', text: 'Rellena el pedido con tu cliente, la carga y la descarga y el DeCA se genera solo. Hasta 20 al mes; pide un alta gratis, sin tarjeta.'},
  {href: '/herramientas/palets-por-camion/', title: 'Palets por camión', text: 'Cuántos europalets o palets americanos caben en tu tráiler, rígido o furgón.'},
 ];
