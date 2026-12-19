@@ -182,3 +182,37 @@ test('la copia diaria sin provincias no deja las páginas de provincias a 0', as
  const script = readFileSync(new URL('../scripts/datos-camiones.mjs', import.meta.url), 'utf8');
  assert.match(script, /enrichStops\(stops, \[\], locate\)/);
 });
+
+// Respaldo de precios «Gasolina hoy» (19/12/2026): mismo formato que el Ministerio, con marca y fuente.
+import { parseBackupStations, parseCsv, brandOf, priceSource } from '../src/lib/truck-route.mjs';
+test('lee el CSV de respaldo con comillas, marca y fecha en hora de Madrid', () => {
+  const csv = ['# Gasolineras de prueba', '# Fuente: Gasolina hoy · Actualizado: 2026-12-19T07:10:00.2471+00:00',
+    'id_ministerio,rotulo,marca,direccion,municipio,provincia,codigo_ine_provincia,comunidad,latitud,longitud,gasolina_95_eur_l,gasolina_98_eur_l,gasoleo_a_eur_l,gasoleo_premium_eur_l,glp_eur_l,gnc_eur_kg,abierta_24h,ficha,adblue_eur_l',
+    '1,Gasolinera Ejemplo,,"Ctra. Ejemplo km 32,3",Pueblo Uno,Bizkaia,48,País Vasco,43.170560,-2.597560,1.349,1.529,1.599,1.659,,,no,https://x/1/,',
+    '3,Repsol Autovía Ejemplo km. 6,repsol,Autovía Ejemplo km. 6,Pueblo Dos,Álava,01,País Vasco,42.895670,-2.702280,1.545,1.655,1.735,1.785,,,si,https://x/3/,0.999',
+    '4,Sin gasóleo,,Calle,Pueblo,Álava,01,País Vasco,42.8,-2.7,1.5,,,,,,no,https://x/4/,'].join('\n');
+  const r = parseBackupStations(csv);
+  assert.equal(r.f, 'gasolina_hoy');
+  assert.equal(r.date, '19/12/2026 08:10');
+  assert.equal(r.stations.length, 2);
+  assert.equal(r.stations[0].d, 'Ctra. Ejemplo km 32,3, Pueblo Uno');
+  assert.equal(r.stations[0].p, 1.599);
+  assert.equal(r.stations[0].r, undefined);
+  assert.equal(r.stations[1].r, 'repsol');
+  assert.equal(r.stations[1].h, '24H');
+  assert.equal(r.stations[1].v, '01');
+  assert.equal(r.stations[1].b, 0.999);
+  assert.match(priceSource(r.f), /Gasolina hoy/);
+  assert.equal(priceSource('ministerio'), 'Ministerio para la Transición Ecológica');
+});
+test('CSV sin las columnas esperadas no inventa gasolineras', () => {
+  assert.equal(parseBackupStations('a,b\n1,2').stations.length, 0);
+  assert.deepEqual(parseCsv('"a ""b""",c\n1,2'), [['a "b"', 'c'], ['1', '2']]);
+});
+test('marca a partir del rótulo del Ministerio', () => {
+  assert.equal(brandOf('REPSOL'), 'repsol');
+  assert.equal(brandOf('E.S. Cepsa Ejemplo'), 'cepsa');
+  assert.equal(brandOf('BALLENOIL'), 'ballenoil');
+  assert.equal(brandOf('Gasolinera Pueblo'), '');
+  assert.equal(brandOf('BP OIL'), 'bp');
+});

@@ -156,8 +156,81 @@ export function parseMinistryStations(data) {
    p: diesel, b: adblue > 0 ? adblue : null,
    v: s['IDProvincia'] ? String(s['IDProvincia']).padStart(2, '0') : '', m: String(s['Municipio'] || '').trim().slice(0, 60),
   });
+  const brand = brandOf(s['Rótulo']);
+  if (brand) out.at(-1).r = brand;
  }
- return {date: String(data?.Fecha || ''), stations: out};
+ return {date: String(data?.Fecha || ''), stations: out, f: 'ministerio'};
+}
+
+// Marcas (19/12/2026): para que una empresa con acuerdo con una marca vea solo esas gasolineras en la app del chófer.
+// Nombre normalizado en minúsculas, como lo da «Gasolina hoy». Las independientes se quedan sin marca.
+export const BRANDS = ['repsol', 'cepsa', 'moeve', 'bp', 'galp', 'shell', 'ballenoil', 'plenergy', 'petroprix', 'petronor', 'carrefour', 'disa', 'avia', 'q8', 'esclatoil', 'bonarea', 'agla', 'gasexpress', 'valcarce', 'alcampo', 'ham', 'beroil', 'eni', 'campsa', 'meroil', 'tamoil', 'esso', 'eroski', 'staroil', 'easygas'];
+export function brandOf(rotulo) {
+ const words = String(rotulo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+ const joined = words.join('');
+ return BRANDS.find((b) => words.includes(b) || (b.length > 4 && joined.startsWith(b))) || '';
+}
+
+/** Lee un CSV con comillas (RFC 4180). Devuelve filas de celdas. */
+export function parseCsv(text) {
+ const rows = [];
+ let row = [], cell = '', quoted = false;
+ for (let i = 0; i < text.length; i++) {
+  const c = text[i];
+  if (quoted) {
+   if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c;
+  } else if (c === '"') quoted = true;
+  else if (c === ',') { row.push(cell); cell = ''; }
+  else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+  else cell += c;
+ }
+ if (cell || row.length) { row.push(cell); rows.push(row); }
+ return rows;
+}
+
+const madridDate = (iso) => {
+ const d = new Date(iso);
+ if (Number.isNaN(d.getTime())) return '';
+ const parts = Object.fromEntries(new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false}).formatToParts(d).map((p) => [p.type, p.value]));
+ return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
+};
+
+/** Listado de respaldo de «Gasolina hoy» (CSV) con el mismo formato que parseMinistryStations. f: 'gasolina_hoy'. */
+export function parseBackupStations(text) {
+ const lines = String(text || '');
+ const updated = (lines.match(/Actualizado:\s*([0-9T:.\-+]+)/) || [])[1] || '';
+ const rows = parseCsv(lines.split('\n').filter((l) => !l.startsWith('#')).join('\n')).filter((r) => r.length > 5);
+ const head = rows.shift() || [];
+ const col = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+ const need = ['rotulo', 'latitud', 'longitud', 'gasoleo_a_eur_l'];
+ if (need.some((k) => col[k] == null)) return {date: '', stations: [], f: 'gasolina_hoy'};
+ const get = (r, k) => (col[k] == null ? '' : String(r[col[k]] ?? '').trim());
+ const out = [];
+ for (const r of rows) {
+  const diesel = toNumber(get(r, 'gasoleo_a_eur_l'));
+  const lat = toNumber(get(r, 'latitud')), lng = toNumber(get(r, 'longitud'));
+  if (!(diesel > 0) || !lat || !lng || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+  const adblue = toNumber(get(r, 'adblue_eur_l'));
+  const item = {
+   n: get(r, 'rotulo').slice(0, 60) || 'Gasolinera',
+   d: [get(r, 'direccion'), get(r, 'municipio')].filter(Boolean).join(', ').slice(0, 120),
+   h: get(r, 'abierta_24h') === 'si' ? '24H' : '',
+   lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5,
+   p: diesel, b: adblue > 0 ? adblue : null,
+   v: get(r, 'codigo_ine_provincia').padStart(2, '0').replace(/^00$/, ''), m: get(r, 'municipio').slice(0, 60),
+  };
+  const brand = get(r, 'marca').toLowerCase() || brandOf(item.n);
+  if (brand) item.r = brand.slice(0, 30);
+  out.push(item);
+ }
+ return {date: madridDate(updated), stations: out, f: 'gasolina_hoy'};
+}
+
+/** Texto de la fuente del precio para mostrar junto a la fecha. */
+export function priceSource(f) {
+ return f === 'gasolina_hoy'
+  ? 'Gasolina hoy (preciosgasolina.es), con datos del Ministerio para la Transición Ecológica'
+  : 'Ministerio para la Transición Ecológica';
 }
 
 // ---------- Paradas (OpenStreetMap) ----------

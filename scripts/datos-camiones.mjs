@@ -6,9 +6,9 @@
 // lo que no se pueda descargar hoy).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseMinistryStations, compactOverpass, enrichStops } from '../src/lib/truck-route.mjs';
+import { parseMinistryStations, parseBackupStations, compactOverpass, enrichStops } from '../src/lib/truck-route.mjs';
 import { locate } from '../src/lib/spain-geo.mjs';
-import { OVERPASS_TILES, overpassQuery, OVERPASS_SERVERS, MINISTRY_URL } from '../src/lib/truck-sources.mjs';
+import { OVERPASS_TILES, overpassQuery, OVERPASS_SERVERS, MINISTRY_URL, BACKUP_URL } from '../src/lib/truck-sources.mjs';
 
 const dir = process.argv[2] || 'datos-camiones';
 mkdirSync(dir, { recursive: true });
@@ -28,7 +28,15 @@ const stations = await attempt('Ministerio', async () => {
   const value = parseMinistryStations(await res.json());
   if (value.stations.length < 1000) throw new Error('Respuesta incompleta');
   return value;
-}) ?? read('gasolineras.json');
+})
+// Respaldo (19/12/2026): el mismo listado del Ministerio publicado por «Gasolina hoy» (CC BY 4.0), con su fuente.
+?? await attempt('Gasolina hoy', async () => {
+  const res = await fetch(BACKUP_URL, { headers: { 'User-Agent': 'gauna.es planificador de rutas para camiones (1 consulta al día)' }, signal: AbortSignal.timeout(120_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const value = parseBackupStations(await res.text());
+  if (value.stations.length < 1000) throw new Error('Respuesta incompleta');
+  return value;
+}, 2) ?? read('gasolineras.json');
 
 // Una consulta por zona; cada zona prueba los servidores en orden y se reintenta por separado.
 async function tile(bbox) {
@@ -68,4 +76,4 @@ if (stops) {
   const parkings = enrichStops(stops, [], locate).filter((p) => p.v);
   writeFileSync(join(dir, 'paradas.json'), JSON.stringify({ date: isNew ? today : prev.date, stops, parkings, complete: true }));
 }
-console.log(`Gasolineras: ${stations?.stations.length ?? 0} (${stations?.date ?? '-'}); paradas: ${stops?.length ?? 0}`);
+console.log(`Gasolineras: ${stations?.stations.length ?? 0} (${stations?.date ?? '-'}, ${stations?.f ?? '-'}); paradas: ${stops?.length ?? 0}`);
