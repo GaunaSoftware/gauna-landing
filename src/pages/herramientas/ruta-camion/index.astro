@@ -58,7 +58,7 @@ const faqs = [
   <p>Las pausas siguen el <a href="/herramientas/tiempos-de-conduccion-y-descanso/">Reglamento (CE) 561/2006</a>: 45 minutos antes de llegar a 4 horas y 30 minutos de conducción, y un descanso de 11 horas al llegar a 9 horas de conducción en el día. Proponemos el último sitio adecuado de la hora anterior a ese límite.</p>
   <h2>Que la ruta salga sola en cada pedido</h2>
   <p>En <a href="/transgest/">TransGest</a> la ruta para camión, los kilómetros y el gasóleo de cada viaje se calculan al crear el pedido. Para saber lo que te cuesta cada kilómetro, usa la <a href="/herramientas/coste-por-kilometro-camion/">calculadora de coste por kilómetro</a>. Si quieres verlo con tus rutas, <a href="/solicitar-demo/">pide una demo</a>.</p>
-  <p class="sources">Fuentes: ruta para camión de HERE; precios de carburantes del Ministerio para la Transición Ecológica (datos abiertos); paradas de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL); mapa de OpenFreeMap.</p>
+  <p class="sources">Fuentes: ruta para camión de HERE; precios de carburantes del Ministerio para la Transición Ecológica (datos abiertos) y, si su servicio no responde, la copia de <a href="https://preciosgasolina.es/datos/" rel="noopener">Gasolina hoy</a> (CC BY 4.0); paradas de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL); mapa de OpenFreeMap.</p>
  </Fragment>
 </ToolPage>
 <style>
@@ -228,7 +228,7 @@ const faqs = [
    : `<li><p class="empty">${stopsData ? 'No conocemos áreas para camiones a menos de 1 km de esta ruta.' : 'Las paradas no están disponibles ahora mismo.'}</p></li>`;
 
   document.getElementById('route-sources')!.textContent = [
-   priceDate ? `Precios del gasóleo: Ministerio para la Transición Ecológica, ${priceDate}.` : '',
+   priceDate ? `Precios del gasóleo: ${fuel?.f === 'gasolina_hoy' ? 'Gasolina hoy (preciosgasolina.es/datos), con datos del Ministerio para la Transición Ecológica' : 'Ministerio para la Transición Ecológica'}, ${priceDate}.` : '',
    stopsData?.date ? `Paradas: OpenStreetMap, ${stopsData.date.split('-').reverse().join('/')}.` : '',
   ].filter(Boolean).join(' ');
   details.hidden = false;

@@ -2,11 +2,11 @@
 // - Gasolineras: servicio REST del Ministerio para la Transición Ecológica, como mucho cada 6 horas por instancia;
 //   si no responde, la copia diaria de la rama «datos-camiones».
 // - Paradas: copia diaria de OpenStreetMap en la rama «datos-camiones» (scripts/datos-camiones.mjs). Además la CDN de Vercel guarda /api/ruta-camion/* y las páginas /parking-camiones/.
-import { parseMinistryStations, enrichStops } from './truck-route.mjs';
-import { MINISTRY_URL as MINISTRY, SNAPSHOT_BASE } from './truck-sources.mjs';
+import { parseMinistryStations, parseBackupStations, enrichStops } from './truck-route.mjs';
+import { MINISTRY_URL as MINISTRY, SNAPSHOT_BASE, BACKUP_URL } from './truck-sources.mjs';
 import { locate } from './spain-geo.mjs';
 
-type Stations = { date: string; stations: any[] };
+type Stations = { date: string; stations: any[]; f?: string };
 type Stops = { date: string; stops: any[]; parkings: any[]; complete?: boolean };
 let stations: { at: number; ttl: number; value: Stations } | null = null;
 let stops: { at: number; ttl: number; value: Stops } | null = null;
@@ -38,10 +38,20 @@ export function loadStations(): Promise<Stations | null> {
       stations = { at: Date.now(), ttl: 6 * 3600e3, value };
     } catch (error) {
       errors.push(`Ministerio: ${reason(error)}`);
+      // Respaldo (19/12/2026): mismo listado publicado por «Gasolina hoy» (CC BY 4.0); la web dice de dónde viene.
       try {
-        const value = await snapshot<Stations>('gasolineras.json', (v) => v?.stations?.length > 1000);
+        const res = await fetch(BACKUP_URL, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(25_000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const value = parseBackupStations(await res.text());
+        if (value.stations.length < 1000) throw new Error('Respuesta incompleta');
         stations = { at: Date.now(), ttl: 30 * 60e3, value }; // volver a probar el Ministerio en 30 min
-      } catch (error2) { errors.push(reason(error2)); }
+      } catch (error2) {
+        errors.push(`Gasolina hoy: ${reason(error2)}`);
+        try {
+          const value = await snapshot<Stations>('gasolineras.json', (v) => v?.stations?.length > 1000);
+          stations = { at: Date.now(), ttl: 30 * 60e3, value };
+        } catch (error3) { errors.push(reason(error3)); }
+      }
     } finally { pendingStations = null; }
     if (errors.length) { lastError.stations = errors.join(' | '); console.error('[truck-data] Gasolineras:', lastError.stations); } else delete lastError.stations;
     return stations?.value ?? null;

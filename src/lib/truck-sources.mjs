@@ -1,5 +1,10 @@
 // Direcciones de los datos públicos y consulta de Overpass, compartidas por la web y por scripts/datos-camiones.mjs.
 export const MINISTRY_URL = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+// Respaldo de precios (19/12/2026, OK de Hafssa): el servicio del Ministerio da 503 desde el 09/12. «Gasolina hoy» publica
+// cada día el mismo listado del Ministerio en CSV (CC BY 4.0, uso comercial permitido): citar la fuente, la fecha y enlazar
+// BACKUP_INFO_URL. Solo se usa si el Ministerio no responde, y siempre se dice de dónde viene el precio.
+export const BACKUP_URL = 'https://preciosgasolina.es/datos/gasolineras-hoy.csv';
+export const BACKUP_INFO_URL = 'https://preciosgasolina.es/datos/';
 // Servidor principal y réplicas públicas de Overpass: si uno rechaza o falla, se prueba el siguiente.
 export const OVERPASS_SERVERS = [
   'https://overpass-api.de/api/interpreter',
