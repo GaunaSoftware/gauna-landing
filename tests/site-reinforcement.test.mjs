@@ -27,7 +27,8 @@ const unchangedFiles = {
   // Enlace «nuevo DeCA 2026» hacia /deca-2026/ (autorizado el 27/11/2026, PR pendiente de revisión).
   'src/content/blog/que-es-deca-transporte.md': '1f5401630729d2997d38e5054b596848103f2ad5',
   // Enlaces a precios, funciones y calculadora (autorizado el 03/12/2026).
-  'src/content/blog/que-es-un-tms-transporte.md': 'f3d161adc5783822b800a11d91573d78987565b1',
+  // Título SEO «sistema TMS», descripción y enlace a pymes (autorizado el 20/12/2026).
+  'src/content/blog/que-es-un-tms-transporte.md': '0356c9e82fe9b201c6384f6e253a6febca2ef9ed',
   'public/robots.txt': '24d9060d39b0a79c18a063ebd69240bda8f0ade9',
 };
 for (const [file, sha] of Object.entries(unchangedFiles)) {

@@ -27,7 +27,7 @@ Si necesitas una explicación completa, consulta nuestra [guía DeCA 2026](/deca
 
 El eCMR es la carta de porte CMR del transporte internacional emitida por medios electrónicos conforme al protocolo adicional al Convenio CMR. Su función y su marco jurídico no son los del DeCA, así que disponer de un eCMR no resuelve por sí solo el documento de control administrativo español.
 
-La fecha del 5 de octubre de 2026 se refiere al DeCA y no obliga a convertir las cartas de porte CMR en eCMR. Si quieres saber si el eCMR es obligatorio, si basta con firmar un PDF o cómo empezar a usarlo, consulta la [guía completa del e-CMR](/blog/e-cmr-carta-de-porte-electronica/).
+La fecha del 5 de octubre de 2026 se refiere al DeCA y no obliga a convertir las cartas de porte CMR en eCMR. Si quieres saber si el eCMR es obligatorio, si basta con firmar un PDF o cómo empezar a usarlo, consulta la guía del e-CMR enlazada al principio de este artículo.
 
 ## CMR, eCMR y DeCA: comparación rápida
 
