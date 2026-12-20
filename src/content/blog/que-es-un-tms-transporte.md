@@ -1,8 +1,9 @@
 ---
 title: "Qué es un TMS de transporte y para qué sirve"
-description: "Qué es un TMS de transporte, qué funciones debería incluir y cuándo compensa implantar un software de gestión en una empresa de transporte."
+seoTitle: "Qué es un sistema TMS de transporte y para qué sirve"
+description: "Qué es un TMS o sistema de gestión del transporte, qué funciones debe tener y cuándo compensa un software TMS en una empresa de transporte pequeña o mediana."
 pubDate: 2026-09-14
-updatedDate: 2026-12-03
+updatedDate: 2026-12-20
 author: "Gauna"
 category: "gestion"
 tags: ["TMS", "software transporte", "gestión transporte", "empresas de transporte"]
@@ -129,6 +130,8 @@ Durante años, muchos programas de transporte se han asociado a proyectos grande
 Sin embargo, una empresa pequeña también puede beneficiarse de centralizar sus datos. La diferencia está en que necesita una solución proporcionada a su operativa y que no añada más complejidad de la que elimina.
 
 Por eso es importante separar el tamaño de la empresa de la necesidad real de gestión. Una flota pequeña con mucha rotación de servicios puede tener una operativa más exigente que una empresa con más vehículos y rutas muy repetitivas.
+
+Si tu empresa está en ese punto, en la página del [programa de gestión de transporte para pymes](/programa-gestion-transporte-pymes/) explicamos qué incluye TransGest para una flota pequeña o mediana.
 
 ## Software de transporte gratuito: qué revisar antes de elegir
 
