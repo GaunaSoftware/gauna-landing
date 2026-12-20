@@ -3,7 +3,7 @@ title: "e-CMR: la carta de porte electrónica en España"
 seoTitle: "e-CMR o CMR electrónico: la carta de porte electrónica en España (2026)"
 description: "Qué es el e-CMR, si es válido en España, qué exige el protocolo adicional al CMR y cómo empezar a usar la carta de porte electrónica en tu empresa."
 pubDate: 2026-11-19
-updatedDate: 2026-11-23
+updatedDate: 2026-12-20
 author: "Gauna"
 category: "normativa"
 tags: ["e-CMR", "eCMR", "CMR electrónico", "carta de porte", "transporte internacional"]
@@ -33,6 +33,18 @@ Antes de utilizarlo en una ruta concreta conviene comprobar dos cosas:
 
 - **Los países de la operación.** El número de países adheridos al protocolo ha crecido en los últimos años, pero no todos los que aplican el Convenio CMR lo han hecho. Revisa la situación de los países de carga y de entrega en la fuente oficial antes de prescindir del papel.
 - **El acuerdo entre las partes.** El protocolo exige que remitente, transportista y destinatario acuerden los procedimientos para emitir el documento, acceder a él y confirmar la entrega.
+
+## ¿Es obligatorio el e-CMR desde octubre de 2026?
+
+No. La fecha española del **5 de octubre de 2026** se refiere a la digitalización del documento de control administrativo (DeCA) exigible en el transporte público de mercancías por carretera. De ese plazo no se deduce que todas las cartas de porte CMR deban convertirse en e-CMR.
+
+El artículo 2 del protocolo adicional al CMR **permite** utilizar la carta de porte electrónica conforme a sus condiciones; no la impone. Para cada operación internacional hay que comprobar el marco aplicable, los procedimientos acordados entre las partes y cómo se facilita el acceso a la documentación, y separar esa revisión del cumplimiento del DeCA en los transportes a los que este resulte exigible.
+
+## ¿Basta con firmar un PDF para tener un e-CMR?
+
+No. Una firma sobre un archivo no acredita por sí sola todo el procedimiento. Los artículos 3 a 5 del protocolo regulan la autenticación, la integridad, la detección de cambios y los procedimientos que deben acordar las partes, incluido el acceso y la confirmación de la entrega.
+
+Al evaluar un sistema, pide que te muestren quién puede acceder al documento, cómo se certifica, qué ocurre si se corrige un dato y cómo se conservan las indicaciones originales. La comprobación debe abarcar todo el ciclo del documento.
 
 ## Qué debe garantizar un sistema de e-CMR
 

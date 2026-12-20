@@ -1,9 +1,9 @@
 ---
 title: "DeCA y eCMR: diferencias y cuándo se pueden usar juntos"
 seoTitle: "DeCA y eCMR: diferencias y cuándo se pueden usar juntos"
-description: "Qué es el eCMR o CMR electrónico, en qué se diferencia del DeCA y qué comprobar para reutilizar una carta de porte como documento de control en España."
+description: "Diferencias entre el DeCA y el eCMR, cuándo una carta de porte electrónica puede servir como documento de control y qué comprobar para usarlos juntos."
 pubDate: 2026-09-14
-updatedDate: 2026-11-23
+updatedDate: 2026-12-20
 author: "Gauna"
 category: "normativa"
 tags: ["DeCA", "eCMR", "carta de porte", "transporte"]
@@ -23,25 +23,11 @@ Desde el **5 de octubre de 2026**, el documento de control administrativo exigib
 
 Si necesitas una explicación completa, consulta nuestra [guía DeCA 2026](/deca-2026/).
 
-## Qué es el eCMR
+## El eCMR en pocas palabras
 
-El **eCMR, también llamado e-CMR o CMR electrónico**, es la versión electrónica de la carta de porte CMR utilizada en el transporte internacional sujeto al Convenio CMR y su protocolo adicional electrónico.
+El eCMR es la carta de porte CMR del transporte internacional emitida por medios electrónicos conforme al protocolo adicional al Convenio CMR. Su función y su marco jurídico no son los del DeCA, así que disponer de un eCMR no resuelve por sí solo el documento de control administrativo español.
 
-Una carta de porte emitida conforme al protocolo electrónico tiene la misma fuerza probatoria y los mismos efectos que la carta de porte CMR. Una foto o un escaneo, por sí solos, no acreditan que se cumplan sus requisitos de autenticación e integridad.
-
-Su función y marco jurídico no son idénticos a los del DeCA. Por eso no debe asumirse que disponer de cualquier eCMR significa automáticamente haber resuelto todas las obligaciones del documento de control administrativo español.
-
-## ¿Es obligatorio el eCMR desde octubre de 2026?
-
-La fecha española del **5 de octubre de 2026** se refiere a la digitalización del documento de control administrativo exigible. De ese plazo no se deduce que todas las cartas de porte CMR deban convertirse en eCMR.
-
-El artículo 2 del protocolo adicional al CMR permite utilizar la carta de porte electrónica conforme a sus condiciones. Para cada operación internacional hay que comprobar el marco aplicable, los procedimientos acordados entre las partes y cómo se facilita el acceso a la documentación. Conviene separar esa revisión del cumplimiento del DeCA en los transportes a los que este resulte exigible.
-
-## ¿Basta con firmar un PDF para tener un eCMR?
-
-Una firma sobre un archivo no acredita por sí sola todo el procedimiento. Los artículos 3 a 5 del protocolo regulan la autenticación, la integridad, la detección de cambios y los procedimientos que deben acordar las partes, incluido el acceso y la confirmación de la entrega.
-
-Al evaluar un sistema, pide que te muestren quién puede acceder al documento, cómo se certifica, qué ocurre si se corrige un dato y cómo se conservan las indicaciones originales. La comprobación debe abarcar el ciclo del documento.
+La fecha del 5 de octubre de 2026 se refiere al DeCA y no obliga a convertir las cartas de porte CMR en eCMR. Si quieres saber si el eCMR es obligatorio, si basta con firmar un PDF o cómo empezar a usarlo, consulta la guía del e-CMR enlazada al principio de este artículo.
 
 ## CMR, eCMR y DeCA: comparación rápida
 
@@ -104,7 +90,7 @@ Desde un punto de vista operativo, DeCA y eCMR comparten mucha información:
 
 Lo eficiente es que el TMS o sistema de gestión mantenga esos datos una sola vez y genere después el documento que corresponda a cada servicio.
 
-Ese es el enfoque de [TransGest](/transgest/): que el expediente del transporte concentre los datos y la documentación en lugar de obligar a repetir la información en herramientas separadas.
+Ese es el enfoque de [TransGest](/transgest/) y de su [software DeCA](/software-deca/): que el expediente del transporte concentre los datos y la documentación en lugar de obligar a repetir la información en herramientas separadas.
 
 Puedes [solicitar una demo de TransGest](/solicitar-demo/) con un ejemplo anonimizado de tu operativa para revisar el flujo documental y confirmar qué funciones e integraciones están disponibles para tu caso.
 
