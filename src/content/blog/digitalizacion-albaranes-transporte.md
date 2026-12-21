@@ -1,9 +1,9 @@
 ---
 title: "Digitalización de albaranes en transporte: cómo pasar del papel a un flujo digital"
-seoTitle: "Digitalización de albaranes en transporte: guía 2026"
+seoTitle: "Digitalización de albaranes y albaranes digitales en transporte (2026)"
 description: "Cómo digitalizar los albaranes de una empresa de transporte: captura en el móvil, vínculo con el servicio, revisión, archivo y facturación. Con checklist."
 pubDate: 2026-10-18
-updatedDate: 2026-11-23
+updatedDate: 2026-12-21
 author: "Gauna"
 category: "gestion"
 tags: ["digitalización albaranes", "transporte", "gestión documental", "TMS"]
@@ -14,6 +14,8 @@ faq:
     a: "No existe un modelo oficial único de albarán. Lo importante es poder demostrar la entrega: datos completos, firma o confirmación del receptor, fecha y hora, y que el documento no se pueda cambiar después. La carta de porte ([CMR o e-CMR](/blog/e-cmr-carta-de-porte-electronica/)) y el [DeCA](/deca-2026/) tienen sus propias reglas."
   - q: "¿Qué programa sirve para gestionar albaranes digitales?"
     a: "Un TMS con app para el conductor: el conductor firma o fotografía la entrega en el móvil, el albarán se une al viaje y la oficina puede facturar sin esperar al papel. Es lo que planteamos con [TransGest](/transgest/)."
+  - q: "¿Hay una plantilla de albarán digital?"
+    a: "No hay un modelo oficial de albarán digital. Una plantilla útil recoge la referencia del servicio y de la entrega, el número de albarán, el cliente, el destinatario, la fecha de entrega, las observaciones y la firma o confirmación del receptor: son los datos del apartado «Albarán digital de transporte: qué datos vincular al expediente» de esta guía. Con un programa de gestión como [TransGest](/transgest/), el conductor firma o fotografía la entrega en el móvil y el albarán queda unido al viaje."
 ---
 
 La **digitalización de albaranes en transporte** consiste en incorporar el documento de entrega a un proceso en el que queda identificado, vinculado al servicio, revisado y disponible para administración. Una imagen legible puede formar parte de ese proceso, pero guardarla en un teléfono no resuelve por sí sola la gestión documental.
