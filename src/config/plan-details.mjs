@@ -11,7 +11,7 @@ export const planDetails = {
   go: {
     audience: 'Para pequeñas empresas que quieren ordenar su operativa.',
     features: ['Pedidos, tráfico y planificador', 'Colaboradores y subcontratas', 'App del chófer y eCMR, sin pagar por chófer', '100 DeCA al mes incluidos, o ilimitados si los necesitas', 'Facturación con VeriFactu', 'Portal de cliente', 'ADR y EDI con clientes', 'Hojas de ruta y gastos por camión'],
-    adds: ['DeCA ilimitados', 'Portal del colaborador', 'Comercial y tarifas', 'Grupajes avanzados', 'Tacógrafo', 'Avisos por WhatsApp', 'IA básica'],
+    adds: ['DeCA ilimitados', 'Portal del colaborador', 'Comercial y tarifas', 'Grupajes avanzados', 'Almacén', 'Tacógrafo', 'IA básica (con avisos por WhatsApp)'],
     note: 'Vehículos y chóferes ilimitados y 5 usuarios de oficina (10 € al mes cada usuario extra).',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=go' },
     storage: 25,
@@ -19,15 +19,15 @@ export const planDetails = {
   pro: {
     audience: 'Para empresas que quieren controlar todo el negocio.',
     features: ['Todo Go, con portal del colaborador, comercial y grupajes avanzados', '150 DeCA al mes incluidos, o ilimitados si los necesitas', 'Control de incidencias y excepciones', 'KPIs, informes y rentabilidad', 'Facturación avanzada y tesorería'],
-    adds: ['Taller y mantenimiento', 'Almacén', 'Contabilidad', 'Nóminas y personal', 'Tacógrafo', 'Avisos por WhatsApp', 'IA básica', 'DeCA ilimitados'],
+    adds: ['Taller y mantenimiento', 'Almacén', 'Contabilidad', 'Nóminas y personal', 'Tacógrafo', 'IA básica (con avisos por WhatsApp)', 'DeCA ilimitados'],
     note: 'Vehículos y chóferes ilimitados y 15 usuarios de oficina (10 € al mes cada usuario extra).',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=pro' },
     storage: 100,
   },
   intelligence: {
     audience: 'Para ganar tiempo con automatización e inteligencia artificial.',
-    features: ['Todo Pro', '200 DeCA al mes incluidos, o ilimitados si los necesitas', 'Inteligencia artificial: 1.000 operaciones al mes', 'Pedidos y documentos automatizados', 'Revisión trimestral con tu empresa'],
-    adds: ['IA sin límite para el uso normal de tu empresa', 'Taller, almacén, contabilidad y nóminas', 'Tacógrafo', 'Avisos por WhatsApp', 'DeCA ilimitados'],
+    features: ['Todo Pro', '200 DeCA al mes incluidos, o ilimitados si los necesitas', 'Inteligencia artificial: 1.000 operaciones al mes', 'Avisos por WhatsApp incluidos', 'Pedidos y documentos automatizados', 'Revisión trimestral con tu empresa'],
+    adds: ['IA sin límite para el uso normal de tu empresa', 'Taller, almacén, contabilidad y nóminas', 'Tacógrafo', 'DeCA ilimitados'],
     note: 'Vehículos, chóferes y usuarios ilimitados.',
     cta: { label: 'Pedir propuesta', href: '/solicitar-demo/?plan=intelligence' },
     storage: 250,
