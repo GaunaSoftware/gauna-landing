@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import LeadMagnetForm from '@components/LeadMagnetForm.astro';
-import { getCollection } from 'astro:content';
+import { render } from 'astro:content';
+import { getPublishedPosts } from '@/lib/blog';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post },
@@ -14,11 +15,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 
 // 06/12/2026 (auditoría SEO): «Sigue leyendo» con los tres artículos más cercanos
 // (misma categoría y etiquetas compartidas) para que ningún artículo quede sin enlaces internos.
-const relatedPosts = (await getCollection('blog', ({ data }) => !data.draft))
+const relatedPosts = (await getPublishedPosts())
   .filter((other) => other.slug !== post.slug)
   .map((other) => ({
     other,

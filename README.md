@@ -9,7 +9,7 @@ Despliegue: **Vercel**
 
 ## 🚀 Cómo arrancar en local
 
-Necesitas Node.js 20 o superior.
+Necesitas Node.js 22 (22.23.4 o posterior).
 
 ```bash
 # 1. Instalar dependencias

@@ -1,11 +1,11 @@
 // 06/12/2026 (auditoría SEO/GEO): feed RSS del blog para lectores y buscadores con IA.
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog.ts';
 
 export const prerender = true;
 
 export async function GET(context) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  const posts = (await getPublishedPosts())
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   return rss({
     title: 'Blog de Gauna | Software y gestión del transporte',
