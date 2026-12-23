@@ -1,10 +1,11 @@
 import { PROVINCES } from './src/lib/truck-route.mjs';
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import vercel from '@astrojs/vercel';
 import { readdirSync, readFileSync } from 'node:fs';
+import { loadLocalEnv, privateEnvPlugin } from './src/lib/server-env.mjs';
+loadLocalEnv();
 const PARKING_PROVINCE_SLUGS = PROVINCES.map((p) => p.slug);
 
 const SITE = 'https://gauna.es';
@@ -69,13 +70,12 @@ const excludedFromSitemap = new Set([
 
 export default defineConfig({
   site: SITE,
+  // Astro 7 quita por defecto los espacios entre enlaces y botones contiguos y juntaba palabras («Desde99 €»).
+  compressHTML: true,
   security: {allowedDomains},
+  vite: { plugins: [privateEnvPlugin()] },
 
   integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
-
     sitemap({
       filter: (page) => {
         // Checkout and its result are noindex; assets are not HTML landing pages.
