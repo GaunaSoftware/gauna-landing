@@ -34,7 +34,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: '22.16.0'
+          node-version: '22'
       - run: npm install --no-audit --no-fund
       - name: Regression tests (no real email or analytics)
         run: node --test tests/*.test.mjs
