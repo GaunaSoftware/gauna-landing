@@ -20,6 +20,8 @@
 .storefront .tool-explain{max-width:860px}
 .storefront .tool-explain h2{font-size:clamp(28px,3vw,40px);margin:40px 0 14px}
 .storefront .tool-explain p,.storefront .tool-explain li{font-size:16px;line-height:1.7;color:var(--muted)}
+.storefront .tool-explain a:not(.button){color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.storefront .tool-explain .sales-actions{margin:22px 0 28px}
 .storefront .tool-explain table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
 .storefront .tool-explain th,.storefront .tool-explain td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .storefront .formula{font-family:ui-monospace,monospace;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:16px;color:var(--ink)}
