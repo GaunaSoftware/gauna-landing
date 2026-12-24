@@ -897,3 +897,9 @@ body.rd-page .storefront .tg-faq-list{border-top:1px solid var(--rd-line)}
 .storefront.rd .rd-fact-link small{color:#8fb3a3}
 @media (max-width:800px){.storefront.rd .rd-tour-cta-in{grid-template-columns:1fr}.storefront.rd .rd-tour-cta .rd-btn{justify-self:start}}
 .storefront.rd .rd-pricing2{padding-top:0}
+
+/* Home: tarjeta de Planner, el programa de almacén */
+.storefront.rd .rd-almacen-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;background:var(--rd-forest-deep);color:#fff;border-radius:28px;padding:clamp(28px,4.5vw,64px)}
+.storefront.rd .rd-almacen-card h2{color:#fff;font-size:clamp(28px,3vw,40px);margin:28px 0 0}
+.storefront.rd .rd-almacen-copy>p{color:#c4d8ce;margin:16px 0 0}
+@media (max-width:1000px){.storefront.rd .rd-almacen-card{grid-template-columns:minmax(0,1fr)}}

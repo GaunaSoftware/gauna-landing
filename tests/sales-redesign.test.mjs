@@ -61,7 +61,9 @@ test('home sells TransGest: one H1, demo and prices first, no product ecosystem'
 test('navigation: «Precios» instead of a products tab', () => {
  const header = read('src/components/Header.astro');
  assert.match(header, /href: '\/transgest\/precios\/', label: 'Precios'/);
- assert.doesNotMatch(header, /label: 'Planner'/);
+ // 24/12/2026: Hafssa echa en falta Planner en la web; vuelve al menú junto a TransGest y «Precios» se mantiene.
+ assert.match(header, /href: '\/planner\/', label: 'Planner'/);
+ assert.match(read('src/pages/index.astro'), /href="\/planner\/"/);
  for (const file of srcFiles) assert.doesNotMatch(readFileSync(file, 'utf8'), /Otros productos|href="\/#productos"/, file);
 });
 

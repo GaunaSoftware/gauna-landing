@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import MockScreen from '@components/MockScreen.astro';
+import LogoPlanner from '@components/LogoPlanner.astro';
 import DemoBooking from '@components/DemoBooking.astro';
 import HomeDemoForm from '@components/HomeDemoForm.astro';
 import { salesTiers, moneyFrom } from '../config/commerce.mjs';
@@ -231,6 +232,21 @@ const seoSchema = [
     <div><p class="rd-eyebrow">Precios</p><h2 id="rd-price-title">Lo que cuesta, a la vista.</h2></div>
     <dl>{salesTiers.map((tier) => <div><dt>{tier.name}</dt><dd><span class="tg-price-from" aria-hidden={tier.fixed ? 'true' : undefined}>{tier.fixed ? '\u00a0' : 'desde'}</span><span class="tg-price-num">{moneyFrom(tier.from)}</span><small>/mes + IVA</small></dd></div>)}</dl>
     <div class="tg-price-actions"><a class="button" href="/transgest/precios/">Ver precios y comparativa <span aria-hidden="true">→</span></a><p>Cuatro tarifas, sin pagar por vehículo ni por chófer y con la app del chófer incluida. Autónomo se contrata en la web; el resto, con propuesta cerrada.</p></div>
+   </div>
+  </section>
+
+  <section class="rd-wrap rd-almacen" id="planner" aria-labelledby="rd-planner-title">
+   <div class="rd-almacen-card">
+    <div class="rd-almacen-copy">
+     <LogoPlanner theme="dark" />
+     <h2 id="rd-planner-title">¿Lo tuyo es un almacén? Para eso está Planner.</h2>
+     <p>El programa de Gauna para almacenes de materiales de construcción, distribuidores y centros logísticos: qué material tienes, dónde está y qué está reservado. Funciona solo o junto a TransGest.</p>
+     <div class="rd-actions">
+      <a class="rd-btn rd-btn-light" href="/planner/">Ver Planner <span aria-hidden="true">→</span></a>
+      <a class="rd-btn rd-btn-outline" href="/planner/almacen-materiales-construccion/">Almacenes de construcción</a>
+     </div>
+    </div>
+    <MockScreen screen="planner-obra-stock" />
    </div>
   </section>
 

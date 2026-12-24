@@ -80,6 +80,7 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 2. Problemas en pestañas, cada uno con su captura.
 3. Mapa del programa por tarifas (todas / desde Go / Pro y Pro Intelligence) + tarjeta de IA.
 4. Precios (`<PricingTiers />`).
-5. Por qué Gauna + los cuatro pasos para empezar.
-6. Demo con formulario.
-7. Preguntas frecuentes con enlaces a guías.
+5. Tarjeta de Planner: el otro programa de Gauna, para almacenes (24/12/2026).
+6. Por qué Gauna + los cuatro pasos para empezar.
+7. Demo con formulario.
+8. Preguntas frecuentes con enlaces a guías.
