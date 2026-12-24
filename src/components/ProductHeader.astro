@@ -5,6 +5,7 @@ const {planner = false} = Astro.props;
 const home = planner ? '/planner/' : '/transgest/';
 const links = planner ? [
   {href:'/planner/#funcionalidades',label:'Funcionalidades'},
+  {href:'/planner/almacen-materiales-construccion/',label:'Almacenes de construcción'},
   {href:'/planner/#capturas',label:'Ver Planner'},
   {href:'/planner/#precios',label:'Precio'},
   {href:'/herramientas/',label:'Herramientas'},
@@ -26,7 +27,7 @@ const links = planner ? [
     </nav>
     <div class="flex items-center gap-3">
       <a href={CLIENT_PORTAL_URL} target="_blank" rel="noopener" class="hidden lg:inline-flex text-sm text-slate-600">Acceso clientes</a>
-      <a href="/solicitar-demo/" class="btn-primary text-xs md:text-sm py-2 px-4 rounded-full">Solicitar demo</a>
+      <a href={planner ? '/planner/solicitar-demo/' : '/solicitar-demo/'} class="btn-primary text-xs md:text-sm py-2 px-4 rounded-full">Solicitar demo</a>
       <button type="button" id="product-menu-toggle" class="md:hidden p-2" aria-label="Abrir menú" aria-expanded="false" aria-controls="product-mobile-menu">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>

@@ -10,6 +10,8 @@ import deca from './mocks/deca-demo.html?raw';
 import chofer from './mocks/app-chofer.html?raw';
 import plannerStock from './mocks/planner-stock.html?raw';
 import plannerCargas from './mocks/planner-cargas.html?raw';
+import plannerObraPedido from './mocks/planner-obra-pedido.html?raw';
+import plannerObraStock from './mocks/planner-obra-stock.html?raw';
 
 const screens: Record<string, { html: string; title: string; product?: string }> = {
   pedidos: { html: pedidos, title: 'Pedidos y tráfico' },
@@ -21,6 +23,8 @@ const screens: Record<string, { html: string; title: string; product?: string }>
   'app-chofer': { html: chofer, title: 'App del chófer' },
   'planner-stock': { html: plannerStock, title: 'Stock y reservas', product: 'Planner' },
   'planner-cargas': { html: plannerCargas, title: 'Cargas y muelles', product: 'Planner' },
+  'planner-obra-pedido': { html: plannerObraPedido, title: 'Pedido de una obra', product: 'Planner' },
+  'planner-obra-stock': { html: plannerObraStock, title: 'Stock por ubicación', product: 'Planner' },
 };
 
 interface Props { screen: keyof typeof screens | string; label?: string; bare?: boolean; class?: string; }
