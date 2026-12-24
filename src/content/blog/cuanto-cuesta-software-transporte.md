@@ -1,8 +1,9 @@
 ---
 title: "Cuánto cuesta un software de transporte y qué comparar antes de contratarlo"
-seoTitle: "Cuánto cuesta un software de transporte y qué comparar"
-description: "Qué costes revisar al contratar un software de transporte o TMS: licencia, implantación, usuarios, integraciones, soporte y costes variables."
+seoTitle: "Precio de un software TMS de transporte: cuánto cuesta"
+description: "Cuánto cuesta un software TMS de transporte: precios de partida, implantación, usuarios, integraciones y qué comparar antes de contratar."
 pubDate: 2026-09-25
+updatedDate: 2026-12-24
 author: "Gauna"
 category: "gestion"
 tags: ["software transporte", "TMS transporte", "programa gestión transporte", "empresas de transporte"]
@@ -123,6 +124,15 @@ Un sistema más barato que no resuelve esas tareas puede aportar menos valor que
 No existe una cifra única.
 
 El precio adecuado depende del alcance que necesite la empresa, las integraciones, la implantación y el nivel de gestión.
+
+Como referencia, estos son los precios de partida de TransGest, sin IVA:
+
+- **Autónomo:** 49 €/mes, precio cerrado, hasta 3 vehículos.
+- **Go:** desde 99 €/mes.
+- **Pro:** desde 179 €/mes.
+- **Pro Intelligence:** desde 249 €/mes.
+
+En Go, Pro y Pro Intelligence no se paga por vehículo y solo se añaden los módulos que se usan. Puedes ver qué incluye cada plan en la [página de precios de TransGest](/transgest/precios/).
 
 La comparación útil no es simplemente:
 
