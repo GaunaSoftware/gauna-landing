@@ -13,20 +13,25 @@ interface Props {
   path: string; title: string; description: string; eyebrow: string; h1: string; lead: string;
   points: string[]; sectionsTitle: string; sections: Section[]; planNote: string;
   faqs: Faq[]; related: Related[]; screen?: string;
+  /** Planner es un producto aparte: cambia la cabecera, los enlaces y los datos estructurados. */
+  product?: 'transgest' | 'planner'; closingTitle?: string;
 }
-const { path, title, description, eyebrow, h1, lead, points, sectionsTitle, sections, planNote, faqs, related, screen } = Astro.props;
+const { path, title, description, eyebrow, h1, lead, points, sectionsTitle, sections, planNote, faqs, related, screen, product = 'transgest', closingTitle = 'Míralo con tus propios servicios.' } = Astro.props;
+const planner = product === 'planner';
+const productUrl = planner ? 'https://gauna.es/planner/' : 'https://gauna.es/transgest/';
+const demoHref = planner ? '/planner/solicitar-demo/' : '/solicitar-demo/';
 const url = `https://gauna.es${path}`;
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'es-ES', isPartOf: { '@id': 'https://gauna.es/#website' }, about: { '@id': 'https://gauna.es/transgest/#software' } },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'es-ES', isPartOf: { '@id': 'https://gauna.es/#website' }, about: { '@id': `${productUrl}#software` } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://gauna.es/' },
-    { '@type': 'ListItem', position: 2, name: 'TransGest', item: 'https://gauna.es/transgest/' },
+    { '@type': 'ListItem', position: 2, name: planner ? 'Planner' : 'TransGest', item: productUrl },
     { '@type': 'ListItem', position: 3, name: eyebrow, item: url },
   ] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
 ];
 ---
-<BaseLayout title={title} description={description} canonical={path} schema={schema} storefront="product">
+<BaseLayout title={title} description={description} canonical={path} schema={schema} storefront={planner ? 'planner' : 'product'}>
  <div class="storefront sales feature-page">
   <section class="sales-hero wrap">
    <div class="sales-hero-copy">
@@ -34,8 +39,8 @@ const schema = [
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     <div class="sales-actions">
-     <a class="button" href="/solicitar-demo/">Pedir demo gratuita <span aria-hidden="true">→</span></a>
-     <a class="button secondary" href="/transgest/precios/">Ver precios</a>
+     <a class="button" href={demoHref}>Pedir demo gratuita <span aria-hidden="true">→</span></a>
+     <a class="button secondary" href={planner ? '/planner/' : '/transgest/precios/'}>{planner ? 'Conocer Planner' : 'Ver precios'}</a>
     </div>
     <ul class="hero-checks">{points.map((point) => <li>{point}</li>)}</ul>
    </div>
@@ -45,8 +50,10 @@ const schema = [
   <section class="section">
    <div class="section-heading"><p class="eyebrow">Cómo funciona</p><h2>{sectionsTitle}</h2></div>
    <div class="extras-grid feature-grid">{sections.map((section) => <article><h3>{section.title}</h3><p>{section.text}</p></article>)}</div>
-   <p class="extras-note">{planNote} <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</p>
+   <p class="extras-note">{planNote}{!planner && <> <a href="/transgest/precios/#comparativa">Ver qué incluye cada tarifa</a>.</>}</p>
   </section>
+
+  <slot />
 
   <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo que más nos preguntan.</h2></div>{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
 
@@ -57,11 +64,12 @@ const schema = [
 
   <section class="closing-cta">
    <div class="wrap">
-    <h2>Míralo con tus propios servicios.</h2>
+    <h2>{closingTitle}</h2>
     <p>Una demo gratuita y sin compromiso, con casos parecidos a los de tu empresa.</p>
     <div class="sales-actions">
-     <a class="button light" href="/solicitar-demo/">Pedir demo gratuita <span aria-hidden="true">→</span></a>
-     <DemoBooking class="button outline-light" label="Reservar en el calendario" />
+     <a class="button light" href={demoHref}>Pedir demo gratuita <span aria-hidden="true">→</span></a>
+     {/* El calendario es solo de la demo de TransGest. */}
+     {!planner && <DemoBooking class="button outline-light" label="Reservar en el calendario" />}
     </div>
    </div>
   </section>

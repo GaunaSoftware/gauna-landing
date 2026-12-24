@@ -8,7 +8,7 @@ if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(base))throw new Error('Browser fixtures r
 await mkdir('test-output/storefront',{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined});
 // Sin pago online, /transgest/contratar/ redirige a la demo: se comprueba aparte.
-const routes=['/','/transgest/','/transgest/precios/','/planner/','/solicitar-demo/','/deca-2026/','/software-deca/','/blog/que-es-deca-transporte/',...(onlinePayments?['/transgest/contratar/']:[])];
+const routes=['/','/transgest/','/transgest/precios/','/planner/','/planner/almacen-materiales-construccion/','/planner/solicitar-demo/','/solicitar-demo/','/deca-2026/','/software-deca/','/blog/que-es-deca-transporte/',...(onlinePayments?['/transgest/contratar/']:[])];
 try{
  for(const width of [1440,390,360]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
@@ -101,7 +101,7 @@ try{
     assert.equal(await page.locator('header a[aria-label="Planner, inicio"]').count(),1);
     assert.equal(await page.locator('header a[href="/transgest/precios/"]').count(),0);
     assert.equal(await page.locator('#precios a[href="/transgest/contratar/?plan=planner"]').count(),onlinePayments?1:0);
-    assert.equal(await page.locator('#precios a[href="/solicitar-demo/"]').count(),1);
+    assert.equal(await page.locator('#precios a[href="/planner/solicitar-demo/"]').count(),1,'La demo de Planner pide los datos del almacén');
     assert.equal((await page.locator('#precios').textContent()).includes(money(65900)),publicPrices);
     assert.equal((await page.locator('#precios').textContent()).includes(money(672180)),publicPrices);
     assert.equal(await page.locator('.planner-mocks .tg-mock').count(),2,'Planner se enseña con pantallas redibujadas');

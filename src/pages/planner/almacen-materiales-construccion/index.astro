@@ -1,0 +1,57 @@
+---
+// 23/12/2026 (Hafssa): Planner para almacenes de materiales de construcción, su público principal.
+// Solo funciones que ya están en producción según el mapa de funciones (planner.ventas.*, planner.almacen.*,
+// planner.compras.*, planner.operario.*). No se anuncian: venta en mostrador, app de comerciales o de clientes,
+// traspasos automáticos entre almacenes, tono y calibre ni roturas. Sin versiones ni precios hasta que se decidan.
+import FeaturePage from '@components/FeaturePage.astro';
+import MockScreen from '@components/MockScreen.astro';
+export const prerender = true;
+---
+<FeaturePage
+ product="planner"
+ path="/planner/almacen-materiales-construccion/"
+ title="Programa para almacenes de materiales de construcción | Planner"
+ description="Planner organiza tu almacén de materiales de construcción: pedidos por palés, sacos, metros o toneladas, precio por cliente y obra, albaranes y stock por ubicación."
+ eyebrow="Almacenes de construcción"
+ h1="Programa para almacenes de materiales de construcción"
+ lead="Vende por palés, sacos, metros o toneladas en el mismo pedido. Planner aplica el precio de cada obra, hace el albarán y te dice dónde está el material y cuánto queda."
+ points={['Precio por cliente y por obra', 'Stock por ubicación', 'Inventario con el móvil']}
+ screen="planner-obra-pedido"
+ sectionsTitle="Del presupuesto al camión, sin rehacer cuentas."
+ sections={[
+  { title: 'Palés, sacos, metros y big bags', text: 'Escribe dos palés de piedra y el pedido calcula los metros. Cada artículo se vende como tú decidas: suelto, por palés o solo en palés cerrados.' },
+  { title: 'Un precio para cada obra', text: 'Guarda el precio o el descuento de cada cliente y, si hace falta, el de cada obra. El pedido lo aplica solo y puedes cambiarlo a mano.' },
+  { title: 'Presupuesto, pedido y albarán', text: 'El presupuesto pasa a pedido con los mismos precios. El albarán sale valorado o sin valorar, con copias para cliente, chófer y almacén.' },
+  { title: 'Aviso cuando falta material', text: 'Al guardar el pedido, Planner mira el stock libre. Si no llega, decides si envías lo que hay o esperas a tenerlo todo.' },
+  { title: 'Compras en palés enteros', text: 'La reposición mira lo que has vendido y propone qué pedir a cada proveedor. Tú revisas el pedido y lo envías.' },
+  { title: 'Palés con fianza', text: 'Los palés se cobran aparte del material o llevan fianza, y al devolverlos ves la fianza que hay que abonar.' },
+ ]}
+ planNote="Algunas funciones dependen de la versión de Planner. En la demo las vemos con artículos parecidos a los tuyos."
+ closingTitle="Míralo con tus propios materiales."
+ faqs={[
+  { question: '¿Puedo vender piedra o cerámica solo por palés completos?', answer: 'Sí. En la ficha de cada artículo eliges si se vende suelto, por palés o solo en palés cerrados. Si lo que pide el cliente no completa un palé, Planner propone los palés enteros más cercanos al preparar la carga.' },
+  { question: '¿Sirve para arena, grava y otros materiales a granel?', answer: 'Sí. Los artículos pueden ir en toneladas, metros cúbicos o metros cuadrados, y en envases como big bag, saco, paquete o cubo. La cantidad se escribe en el pedido: Planner no se conecta a una báscula.' },
+  { question: '¿Puedo tener un precio distinto para cada obra?', answer: 'Sí. Primero se aplica el precio de la obra, después el del cliente y, si no hay ninguno, el precio de venta del artículo.' },
+  { question: '¿Qué necesito para controlar el almacén con el móvil?', answer: 'Un móvil con cámara y las etiquetas que imprime Planner para ubicaciones y artículos, con código QR o de barras. También puedes usar una pistola lectora.' },
+  { question: '¿Puedo empezar con mi lista de artículos en Excel?', answer: 'Sí. Cargas el Excel y ves qué pasará con cada artículo antes de guardarlo. Después haces el inventario inicial con el móvil y la oficina lo da por bueno.' },
+  { question: '¿Cuánto cuesta?', answer: 'Te preparamos una propuesta según tu almacén y tu forma de trabajar. Pide una demo gratuita y te la explicamos.' },
+ ]}
+ related={[
+  { href: '/planner/', label: 'Planner, gestión de almacén' },
+  { href: '/herramientas/palets-por-camion/', label: 'Cuántos palés caben en un camión' },
+  { href: '/contacto/', label: 'Hablar con nosotros' },
+ ]}
+>
+ <section class="section flow-section planner-yard">
+  <div>
+   <p class="eyebrow">En el almacén y en la explanada</p>
+   <h2>Cada palé, en un sitio que se encuentra.</h2>
+   <ol class="flow-list">
+    <li><b>1</b><div><h3>Dibuja tu almacén</h3><p>Coloca estanterías, zonas de acopio en el suelo y muelles sobre un plano.</p></div></li>
+    <li><b>2</b><div><h3>Pega las etiquetas</h3><p>En hoja adhesiva normal o en etiqueta grande para material a la intemperie.</p></div></li>
+    <li><b>3</b><div><h3>Lee con el móvil</h3><p>Quien está en el almacén recibe, mueve y cuenta material con la cámara.</p></div></li>
+   </ol>
+  </div>
+  <figure class="sales-hero-media"><MockScreen screen="planner-obra-stock" /></figure>
+ </section>
+</FeaturePage>

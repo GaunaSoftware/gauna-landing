@@ -46,6 +46,8 @@ const seoUpdatedPages = new Map([
   ['/transgest/precios/', '2026-12-03'],
   ['/programa-gestion-transporte-pymes/', '2026-12-06'],
   ['/software-gestion-flotas/', '2026-12-06'],
+  ['/planner/', '2026-12-23'],
+  ['/planner/almacen-materiales-construccion/', '2026-12-23'],
   ['/software-transporte-grupaje/', '2026-12-06'],
   ['/software-transporte-frigorifico/', '2026-12-06'],
 ]);
