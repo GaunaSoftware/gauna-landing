@@ -1,0 +1,10 @@
+---
+// Logo de Planner elegido por Hafssa el 23/12/2026 (P inclinada de franjas). Sin versión: el de Go, Pro y Max va dentro del programa.
+export interface Props { theme?: 'light' | 'dark'; class?: string; }
+const { theme = 'light', class: className = '' } = Astro.props;
+const src = theme === 'dark' ? '/media/planner/planner-logo-oscuro.svg' : '/media/planner/planner-logo.svg';
+---
+<img src={src} width="366" height="96" alt="Planner by Gauna" class:list={['planner-logo', className]} loading="eager" decoding="async" />
+<style>
+  .planner-logo{display:block;height:36px;width:auto;max-width:100%}
+</style>
