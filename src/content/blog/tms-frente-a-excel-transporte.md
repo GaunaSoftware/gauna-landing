@@ -3,6 +3,7 @@ title: "TMS frente a Excel: cuándo deja de bastar la hoja de cálculo en una em
 seoTitle: "TMS frente a Excel en transporte: comparativa y cuándo cambiar"
 description: "Comparativa entre gestionar el transporte con Excel y con un TMS: qué hace bien cada uno, las señales de que el Excel se ha quedado corto y cómo dar el paso sin parar la operativa."
 pubDate: 2026-12-06
+updatedDate: 2026-12-25
 author: "Gauna"
 category: "gestion"
 tags: ["TMS", "Excel", "software transporte", "programa gestión transporte", "pymes de transporte"]
@@ -15,6 +16,8 @@ faq:
     a: "No deberías. Antes de elegir, pregunta cómo se cargan los clientes, vehículos y conductores que ya tienes y cómo podrás exportar tus datos si algún día cambias de programa."
   - q: "¿Cuánto cuesta pasar de Excel a un TMS?"
     a: "Depende de la cuota, la puesta en marcha y los módulos. En nuestra guía sobre [cuánto cuesta un software de transporte](/blog/cuanto-cuesta-software-transporte/) explicamos qué comparar."
+  - q: "¿Qué software TMS debería comparar una empresa de transporte de mercancías?"
+    a: "Los que cubran el servicio de principio a fin: pedido, asignación, app del conductor, albarán, coste por viaje y factura. Pide a cada proveedor que lo enseñe con un servicio tuyo y compara también la puesta en marcha y si se paga por vehículo."
 ---
 
 Casi todas las empresas de transporte empiezan con **Excel**. Es rápido, todo el mundo lo sabe usar y no cuesta nada más. El problema no es Excel: es lo que pasa cuando la empresa crece y la hoja de cálculo se convierte en el programa de gestión de todo el negocio.
@@ -69,6 +72,18 @@ La cuota de Excel es casi cero, pero el trabajo no:
 - **Dependencia** de la persona que sabe cómo funciona el archivo.
 
 Antes de decidir, haz la cuenta con tus números: cuántas horas a la semana se van en teclear, buscar y cuadrar, y cuántos portes se quedaron sin facturar el último trimestre. Si quieres comparar precios de programas, mira qué entra en cada propuesta en nuestra guía sobre [cuánto cuesta un software de transporte](/blog/cuanto-cuesta-software-transporte/).
+
+## Qué software TMS comparar si transportas mercancías
+
+Más que una lista de nombres, compara cómo resuelve cada programa un servicio tuyo. Pide a cada proveedor que te enseñe esto en la demo:
+
+- **El servicio completo.** Del pedido a la factura, sin volver a teclear los datos.
+- **El coste y el margen de cada viaje.** Por cliente, viaje y vehículo, no solo la facturación total.
+- **La factura al cliente.** Que salga del servicio terminado y con VeriFactu.
+- **La app del conductor.** Qué ve, qué marca y cómo llega el albarán firmado a la oficina.
+- **Lo que pagas en total.** Cuota, puesta en marcha y módulos, y si el precio sube con cada camión.
+
+Si quieres hacer la prueba con TransGest, [solicita una demo](/solicitar-demo/) y trae un servicio real de tu empresa.
 
 ## Cómo pasar de Excel a un TMS sin parar la operativa
 
