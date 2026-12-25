@@ -43,25 +43,28 @@ test('the pricing component takes every amount from the config', () => {
  for (const id of ['go', 'pro', 'intelligence']) assert.ok(details.includes(`/solicitar-demo/?plan=${id}`));
 });
 
-test('home sells TransGest: one H1, demo and prices first, no product ecosystem', () => {
+test('home: los dos programas al entrar y ningún precio (Hafssa 24/12/2026)', () => {
+ // Sustituye a la home solo de TransGest con precios (03/12 y 06/12/2026): cada programa enseña su precio en su página.
  const home = read('src/pages/index.astro');
  assert.equal((home.match(/<h1\b/g) || []).length, 1);
- // 06/12/2026, cambio aprobado por Manuel: la home ya no repite las tarjetas de tarifas; muestra las
- // cuatro cifras «desde» y lleva a la página de precios y al recorrido de /transgest/.
- assert.match(home, /class="tg-price-band"/);
- assert.match(home, /salesTiers\.map\(\(tier\)/);
- assert.match(home, /href="\/transgest\/precios\/"/);
+ for (const href of ['/transgest/', '/transgest/precios/', '/planner/', '/planner/#precios']) assert.ok(home.includes(`'${href}'`), href);
+ assert.doesNotMatch(home, /salesTiers|moneyFrom|AggregateOffer|\d\s*€/);
  assert.match(home, /href="\/transgest\/#como-funciona"/);
  assert.match(home, /href="\/solicitar-demo\/"/);
- assert.match(home, /href="#precios"/);
- assert.match(home, /'@type': 'AggregateOffer'/);
+ assert.match(home, /href="\/planner\/solicitar-demo\/"/);
+ assert.match(read('src/pages/transgest/precios.astro'), /PricingTiers/);
+ assert.match(read('src/pages/planner/index.astro'), /id="precios"/);
  assert.doesNotMatch(home, /ecosistema|MarGest|AirGest|StorefrontContent/i);
 });
 
-test('navigation: «Precios» instead of a products tab', () => {
+test('navigation: TransGest and Planner; prices live inside each product', () => {
  const header = read('src/components/Header.astro');
- assert.match(header, /href: '\/transgest\/precios\/', label: 'Precios'/);
- assert.doesNotMatch(header, /label: 'Planner'/);
+ assert.match(header, /href: '\/transgest\/', label: 'TransGest'/);
+ assert.match(header, /href: '\/planner\/', label: 'Planner'/);
+ assert.doesNotMatch(header, /label: 'Precios'/);
+ const product = read('src/components/ProductHeader.astro');
+ assert.match(product, /href:'\/transgest\/precios\/',label:'Precios'/);
+ assert.match(product, /href:'\/planner\/#precios',label:'Precio'/);
  for (const file of srcFiles) assert.doesNotMatch(readFileSync(file, 'utf8'), /Otros productos|href="\/#productos"/, file);
 });
 

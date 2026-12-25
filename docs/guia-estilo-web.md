@@ -76,10 +76,11 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 
 ## Estructura de la home
 
-1. Portada oscura asimétrica: texto, dos botones y tres datos (desde, vehículos, app) + mesa de tráfico con un DeCA superpuesto.
-2. Problemas en pestañas, cada uno con su captura.
-3. Mapa del programa por tarifas (todas / desde Go / Pro y Pro Intelligence) + tarjeta de IA.
-4. Precios (`<PricingTiers />`).
-5. Por qué Gauna + los cuatro pasos para empezar.
-6. Demo con formulario.
-7. Preguntas frecuentes con enlaces a guías.
+1. Portada oscura con los dos programas: titular y dos tarjetas iguales, TransGest y Planner, cada una con su pantalla y enlaces a su página y a su precio (24/12/2026).
+2. Problemas en pestañas, cada uno con su captura (TransGest).
+3. Mapa del programa por tarifas (todas / desde Go / Pro y Pro Intelligence) + tarjeta de IA (TransGest).
+4. Por qué Gauna + los cuatro pasos para empezar.
+5. Demo con formulario y enlace a la demo de Planner.
+6. Preguntas frecuentes con enlaces a guías.
+
+La home y el menú general no enseñan precios: cada programa enseña el suyo en su página.

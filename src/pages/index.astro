@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import MockScreen from '@components/MockScreen.astro';
+import LogoPlanner from '@components/LogoPlanner.astro';
+import LogoTransGest from '@components/LogoTransGest.astro';
 import DemoBooking from '@components/DemoBooking.astro';
 import HomeDemoForm from '@components/HomeDemoForm.astro';
-import { salesTiers, moneyFrom } from '../config/commerce.mjs';
 import '@/styles/sales.css';
 import '@/styles/redesign.css';
 
@@ -11,17 +12,16 @@ import '@/styles/redesign.css';
 // 06/12/2026 (propuesta de rediseño v2): la home vende y deriva; el recorrido por dentro vive en /transgest/
 // y el detalle de tarifas en /transgest/precios/. Cada idea aparece una vez: sin franja de datos, sin rejilla de
 // funciones, sin «cómo funciona» ni guía DeCA repetidos (están en /transgest/ y en las páginas DeCA).
+// 24/12/2026 (Hafssa): la portada presenta los dos programas, TransGest y Planner, y no enseña precios;
+// cada programa enseña el suyo en su página.
 export const prerender = true;
 
-const lowest = moneyFrom(salesTiers[0].from);
 const pageTitle = 'Software de gestión de transporte | TransGest de Gauna';
-const pageDescription = `TransGest reúne pedidos, tráfico, app del chófer, DeCA, eCMR y facturación en un solo programa para empresas de transporte. Desde ${lowest}/mes + IVA.`;
+const pageDescription = 'TransGest reúne pedidos, tráfico, app del chófer, DeCA, eCMR y facturación para empresas de transporte. Planner lleva el stock, los pedidos y las cargas de tu almacén.';
 
-const proofs = [
-  ['Vehículos ilimitados', 'No pagas por camión ni por chófer: la app del chófer va incluida.'],
-  ['DeCA, eCMR y VeriFactu', 'La documentación del servicio sale del mismo programa.'],
-  ['Atención en castellano', 'Hablas con quien hace el programa, no con un centro de llamadas.'],
-  [`Desde ${lowest}/mes`, 'Cuatro tarifas, del autónomo a la empresa con varias oficinas.'],
+const products = [
+  { id: 'transgest', name: 'TransGest', kicker: 'Para empresas de transporte', text: 'Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados.', screen: 'mesa-nueva', href: '/transgest/', prices: '/transgest/precios/' },
+  { id: 'planner', name: 'Planner', kicker: 'Para almacenes', text: 'Qué material tienes, dónde está y qué está reservado. Para materiales de construcción, distribución y centros logísticos.', screen: 'planner-obra-stock', href: '/planner/', prices: '/planner/#precios' },
 ];
 
 const problems = [
@@ -77,9 +77,8 @@ const onboarding = [
 
 const faqs = [
   { question: '¿Qué es TransGest?', answer: 'TransGest es un software de gestión para empresas de transporte (un TMS) creado por Gauna Software. Reúne pedidos, tráfico, app del chófer, documentación (DeCA, eCMR, albaranes), facturación con VeriFactu, portal de cliente y análisis de rentabilidad en un solo programa en la nube.' },
-  { question: '¿Cuánto cuesta TransGest?', answer: `Autónomo cuesta ${lowest} al mes + IVA. Go parte de ${moneyFrom(salesTiers[1].from)}, Pro de ${moneyFrom(salesTiers[2].from)} y Pro Intelligence de ${moneyFrom(salesTiers[3].from)}, al mes + IVA. Empiezas por la base y añades solo los módulos que uses; aunque los añadas todos, cada plan tiene un precio tope. Con pago anual, la suscripción tiene un 10 % de descuento.` },
-  { question: '¿Se paga por usuario o por vehículo?', answer: 'Por vehículo, no: en Go, Pro y Pro Intelligence los vehículos y los chóferes son ilimitados. Go incluye 5 usuarios de oficina y Pro 15; cada usuario extra cuesta 10 € al mes. Pro Intelligence tiene usuarios ilimitados. Los chóferes no cuentan como usuarios. Autónomo llega hasta 3 vehículos y 3 usuarios.' },
-  { question: '¿Sirve para autónomos?', answer: `Sí. TransGest Autónomo cuesta ${lowest} al mes + IVA, se contrata en la web sin demo y sin coste de puesta en marcha, y no tiene permanencia.` },
+  { question: '¿Qué es Planner?', answer: 'Planner es el programa de Gauna para almacenes de materiales de construcción, distribuidores y centros logísticos: stock por ubicación, pedidos, albaranes, compras y cargas. Funciona solo o junto a TransGest.' },
+  { question: '¿Sirve para autónomos?', answer: 'Sí. TransGest Autónomo se contrata en la web sin demo y sin coste de puesta en marcha, y no tiene permanencia. Llega hasta 3 vehículos y 3 usuarios.' },
   { question: '¿Incluye app para los chóferes?', answer: 'Sí. Los chóferes reciben los servicios en el móvil, adjuntan documentos y fotos, registran gastos y firman la entrega. La oficina lo ve al momento.' },
   { question: '¿TransGest hace el DeCA y el eCMR?', answer: 'Sí. El DeCA y la carta de porte electrónica (eCMR) se generan a partir de los datos del servicio y quedan guardados en su expediente.' },
   { question: '¿Cómo es la puesta en marcha?', answer: 'Revisamos tu operativa, configuramos el programa, cargamos tus datos de partida y formamos al equipo. Las condiciones se concretan en la propuesta; la implantación se paga una sola vez, al empezar.' },
@@ -128,14 +127,6 @@ const seoSchema = [
     description: 'Software de gestión para empresas de transporte: pedidos, tráfico, app del chófer, DeCA, eCMR, facturación con VeriFactu, portal de cliente y rentabilidad.',
     inLanguage: 'es-ES',
     creator: { '@id': 'https://gauna.es/#organization' },
-    offers: {
-      '@type': 'AggregateOffer',
-      url: 'https://gauna.es/transgest/precios/',
-      priceCurrency: 'EUR',
-      lowPrice: (salesTiers[0].from / 100).toFixed(2),
-      offerCount: salesTiers.length,
-      availability: 'https://schema.org/InStock',
-    },
     audience: { '@type': 'Audience', audienceType: 'Empresas de transporte por carretera' },
   },
   {
@@ -154,32 +145,29 @@ const seoSchema = [
 <BaseLayout title={pageTitle} description={pageDescription} canonical="/" ogImageAlt="TransGest, software de gestión para empresas de transporte" schema={seoSchema} storefront="corporate" redesign>
  <div class="storefront sales rd rd-home" data-page="home">
 
-  <section class="rd-hero2" aria-labelledby="rd-hero-title">
-   <div class="rd-wrap rd-hero2-grid">
-    <div class="rd-hero2-copy" data-enter>
-     <p class="rd-kicker"><span translate="no">TransGest</span> · software de transporte de Gauna</p>
-     <h1 id="rd-hero-title">Software de gestión para empresas de <em>transporte</em></h1>
-     <p class="rd-lead">Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Menos teléfono, menos papel y sabiendo lo que deja cada viaje.</p>
-     <div class="rd-actions">
-      <a class="rd-btn rd-btn-light" href="#demo">Pedir demo gratuita <span aria-hidden="true">→</span></a>
-      <a class="rd-btn rd-btn-outline" href="/transgest/#como-funciona">Descubre cómo funciona</a>
-     </div>
-     <dl class="rd-hero2-facts">
-      <div><dt>Desde</dt><dd><a class="rd-fact-link" href="#precios">{lowest}<small>/mes + IVA</small></a></dd></div>
-      <div><dt>Vehículos</dt><dd>Ilimitados</dd></div>
-      <div><dt>App del chófer</dt><dd>Incluida</dd></div>
-     </dl>
+  <section class="rd-hero2 rd-duo" aria-labelledby="rd-hero-title">
+   <div class="rd-wrap rd-duo-in">
+    <div class="rd-duo-head" data-enter>
+     <h1 id="rd-hero-title">Software de gestión para empresas de <em>transporte</em> y <em>almacenes</em></h1>
+     <p class="rd-lead">Dos programas de Gauna: uno para mover la mercancía y otro para guardarla. Úsalos por separado o juntos.</p>
     </div>
-    <div class="rd-hero2-visual" data-enter aria-hidden="true">
-     <MockScreen screen="mesa-nueva" class="rd-hero2-main" />
-     <figure class="rd-hero2-doc"><MockScreen screen="deca-demo" bare /><figcaption>DeCA · listo para inspección</figcaption></figure>
+    <div class="rd-duo-grid" id="programas" data-enter>
+     {products.map((product) => <article class="rd-duo-card">
+      <div class="rd-duo-copy">
+       {product.id === 'planner' ? <LogoPlanner /> : <LogoTransGest class="rd-duo-logo" />}
+       <h2>{product.kicker}</h2>
+       <p>{product.text}</p>
+       <div class="rd-duo-actions"><a class="rd-btn" href={product.href}>Ver {product.name} <span aria-hidden="true">→</span></a><a class="rd-link" href={product.prices} aria-label={`Precio de ${product.name}`}>Precio</a></div>
+      </div>
+      <div class="rd-duo-shot"><MockScreen screen={product.screen} bare /></div>
+     </article>)}
     </div>
    </div>
   </section>
 
   <section class="rd-section rd-wrap rd-pains" id="problemas" aria-labelledby="rd-pains-title">
    <div class="rd-pains-head">
-    <p class="rd-eyebrow">El día a día</p>
+    <p class="rd-eyebrow">TransGest · El día a día</p>
     <h2 id="rd-pains-title">Donde se pierden horas y dinero sin que nadie lo vea.</h2>
    </div>
    <div class="rd-tabs" data-tabs>
@@ -206,7 +194,7 @@ const seoSchema = [
 
   <section class="rd-section rd-wrap rd-map" id="funciones" aria-labelledby="rd-map-title">
    <div class="rd-map-head">
-    <div><p class="rd-eyebrow">El programa</p><h2 id="rd-map-title">Un solo programa, de la carga a la factura.</h2></div>
+    <div><p class="rd-eyebrow">TransGest por dentro</p><h2 id="rd-map-title">Un solo programa, de la carga a la factura.</h2></div>
     <p>Lo esencial va en todas las tarifas; lo demás lo añades cuando lo necesitas. <a class="rd-link" href="/transgest/">Ver TransGest por dentro <span aria-hidden="true">→</span></a></p>
    </div>
    <div class="rd-bento">
@@ -223,14 +211,6 @@ const seoSchema = [
      </ul>
      <a class="rd-link" href="/blog/ia-transporte-como-prepararse/">Cómo prepararse para la IA en el transporte <span aria-hidden="true">↗</span></a>
     </article>
-   </div>
-  </section>
-
-  <section class="rd-section rd-wrap rd-pricing2" id="precios" aria-labelledby="rd-price-title">
-   <div class="tg-price-band">
-    <div><p class="rd-eyebrow">Precios</p><h2 id="rd-price-title">Lo que cuesta, a la vista.</h2></div>
-    <dl>{salesTiers.map((tier) => <div><dt>{tier.name}</dt><dd><span class="tg-price-from" aria-hidden={tier.fixed ? 'true' : undefined}>{tier.fixed ? '\u00a0' : 'desde'}</span><span class="tg-price-num">{moneyFrom(tier.from)}</span><small>/mes + IVA</small></dd></div>)}</dl>
-    <div class="tg-price-actions"><a class="button" href="/transgest/precios/">Ver precios y comparativa <span aria-hidden="true">→</span></a><p>Cuatro tarifas, sin pagar por vehículo ni por chófer y con la app del chófer incluida. Autónomo se contrata en la web; el resto, con propuesta cerrada.</p></div>
    </div>
   </section>
 
@@ -252,6 +232,7 @@ const seoSchema = [
      <p>Cuéntanos cuántos vehículos tenéis y te enseñamos TransGest con servicios parecidos a los tuyos. Sin compromiso.</p>
      <ul class="rd-facts"><li>Con tus propios ejemplos</li><li>Precio cerrado por escrito</li><li>Atención en castellano</li></ul>
      <p class="rd-demo-alt">¿Prefieres elegir tú el momento? <DemoBooking class="rd-link" label="Reserva en el calendario" /> o llama al <a class="rd-link" href="tel:+34624067213">624&nbsp;067&nbsp;213</a>.</p>
+     <p class="rd-demo-alt">¿Lo tuyo es un almacén? <a class="rd-link" href="/planner/solicitar-demo/">Pide la demo de Planner</a>.</p>
     </div>
     <HomeDemoForm />
    </div>

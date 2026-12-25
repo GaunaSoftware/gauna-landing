@@ -5,7 +5,7 @@ import { CLIENT_PORTAL_URL } from '../config/public-site.mjs';
 
 const navLinks = [
   { href: '/transgest/', label: 'TransGest' },
-  { href: '/transgest/precios/', label: 'Precios' },
+  { href: '/planner/', label: 'Planner' },
   { href: '/deca-2026/', label: 'Guía DeCA' },
   { href: '/blog/', label: 'Blog' },
   { href: '/herramientas/', label: 'Herramientas' },
@@ -18,12 +18,12 @@ const mobileDemo = Astro.url.pathname !== '/';
 
 {product ? <ProductHeader planner={planner} /> : <>
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
-  <div class="container-g flex items-center justify-between h-16 md:h-20 gap-6">
+  <div class="container-g flex items-center justify-between h-16 md:h-20 gap-4 xl:gap-6">
     <a href="/" class="flex items-center flex-shrink-0" aria-label="Inicio">
       <Logo variant="compact" class="h-8 md:h-9 w-auto" />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-5 xl:gap-8 flex-1 justify-center" aria-label="Principal">
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-8 flex-1 justify-center" aria-label="Principal">
       {navLinks.map((link) => (
         <a href={link.href} class="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-teal-700 transition-colors">{link.label}</a>
       ))}
