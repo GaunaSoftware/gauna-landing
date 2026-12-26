@@ -864,6 +864,8 @@ body.rd-page .storefront .tg-cap:hover strong{color:var(--rd-forest)}
 
 /* Pro Intelligence: banda verde a todo lo ancho */
 body.rd-page .storefront .intelligence-section{border-radius:0;border-image:conic-gradient(var(--rd-forest) 0 0) fill 0//0 100vw;padding:clamp(56px,7vw,96px) 0;margin-block:clamp(24px,4vw,48px) 0}
+body.rd-page .storefront .tg-tour:has(+.intelligence-section){margin-bottom:0}
+body.rd-page .storefront .tg-tour+.intelligence-section{margin-top:0}
 body.rd-page .storefront .intelligence-section+.onboarding-block{border-top:0}
 
 /* DeCA y preguntas frecuentes: dos columnas, sin cajas */
