@@ -11,7 +11,7 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const page = read('src/pages/tms-con-ia/index.astro');
 
 test('página propia: título, descripción y enlaces que existen', () => {
-  assert.match(page, /title="TMS con IA para empresas de transporte \| TransGest"/);
+  assert.match(page, /title="TMS potenciado con IA: software de transporte \| TransGest"/);
   const description = page.match(/description="([^"]+)"/)[1];
   assert.ok(description.length >= 110 && description.length <= 170, `descripción de ${description.length} caracteres`);
   for (const [, href] of page.matchAll(/href: '([^']+)'/g)) {

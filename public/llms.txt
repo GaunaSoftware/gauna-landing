@@ -16,7 +16,7 @@ Datos clave:
 - [Software ADR](https://gauna.es/software-adr/): mercancías peligrosas.
 - [Facturación con VeriFactu](https://gauna.es/facturacion-verifactu-transporte/): facturas y cobros desde el servicio.
 - [Nóminas de conductores](https://gauna.es/nominas-transporte/): nóminas con dietas por viaje.
-- [TMS con IA](https://gauna.es/tms-con-ia/): qué hace la inteligencia artificial de TransGest, qué revisa siempre una persona y en qué tarifas está.
+- [TMS potenciado con IA](https://gauna.es/tms-con-ia/): qué hace la inteligencia artificial de TransGest, qué revisa siempre una persona y en qué tarifas está.
 - [Programa de gestión de transporte para pymes](https://gauna.es/programa-gestion-transporte-pymes/): TransGest para pequeñas y medianas empresas de transporte.
 - [Software de gestión de flotas](https://gauna.es/software-gestion-flotas/): vehículos, vencimientos, GPS (Movildata, 4GFlota, Geotab), gastos, taller y rentabilidad por camión.
 - [Transporte de grupaje](https://gauna.es/software-transporte-grupaje/): varios envíos en un viaje e intercambio de cargas con colaboradores.

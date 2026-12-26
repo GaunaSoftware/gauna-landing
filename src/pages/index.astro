@@ -17,10 +17,10 @@ import '@/styles/redesign.css';
 export const prerender = true;
 
 const pageTitle = 'Software de gestión de transporte con IA | TransGest';
-const pageDescription = 'TransGest reúne pedidos, tráfico, app del chófer, DeCA y facturación, con una IA que te ayuda en la oficina. Planner lleva el stock y las cargas de tu almacén.';
+const pageDescription = 'TransGest reúne pedidos, tráfico, app del chófer, DeCA y facturación, potenciado con IA para que dediques más tiempo a crecer. Planner lleva el stock y las cargas de tu almacén.';
 
 const products = [
-  { id: 'transgest', name: 'TransGest', kicker: 'Para empresas de transporte', text: 'Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Con Trania, una IA a la que preguntas por tus viajes.', screen: 'mesa-nueva', href: '/transgest/', prices: '/transgest/precios/' },
+  { id: 'transgest', name: 'TransGest', kicker: 'Para empresas de transporte', text: 'Del pedido a la factura sin teclear dos veces: tráfico, app del chófer, DeCA, eCMR y facturación conectados. Potenciado con IA para quitarte papeleo.', screen: 'mesa-nueva', href: '/transgest/', prices: '/transgest/precios/' },
   { id: 'planner', name: 'Planner', kicker: 'Para almacenes', text: 'Qué material tienes, dónde está y qué está reservado. Para materiales de construcción, distribución y centros logísticos.', screen: 'planner-obra-stock', href: '/planner/', prices: '/planner/#precios' },
 ];
 
@@ -203,7 +203,7 @@ const seoSchema = [
       <ul>{group.items.map(([label, href, tag]) => <li>{href ? <a href={href}>{label}</a> : <span>{label}</span>}{tag && <em>{tag}</em>}</li>)}</ul>
      </article>)}
     <article class="rd-bento-card is-ai" id="inteligencia-artificial">
-     <header><p class="rd-eyebrow">Pro Intelligence</p><h3>Inteligencia artificial para el trabajo que nadie quiere hacer.</h3></header>
+     <header><p class="rd-eyebrow">Pro Intelligence</p><h3>La IA se ocupa del papeleo. Tú, de hacer crecer la empresa.</h3></header>
      <ul class="rd-ai-mini">
       <li><strong>Menos pedidos a mano.</strong> Los que llegan por escrito se preparan solos para que solo los revises.</li>
       <li><strong>Menos papeleo.</strong> Los documentos del servicio se leen y se ordenan sin copiar datos.</li>
