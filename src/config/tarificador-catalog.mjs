@@ -38,6 +38,8 @@ export const tarificadorCatalog = {
   {id: 'almacen', label: 'Almacén y palets', monthly: 3900, plans: ['go', 'pro', 'intelligence']},
   {id: 'contabilidad', label: 'Contabilidad', monthly: 3900, plans: ['pro', 'intelligence']},
   {id: 'nominas', label: 'Nóminas y personal', monthly: 4900, plans: ['pro', 'intelligence']},
+  // Fichajes (25/12/2026): módulo extra desde Go; Autónomo no lo tiene.
+  {id: 'fichajes', label: 'Fichajes (control horario de la oficina, también en tablet con nombre y PIN)', monthly: 2900, plans: ['go', 'pro', 'intelligence']},
   {id: 'rutas', label: 'Optimización de rutas', monthly: 5900, plans: ['pro', 'intelligence'], soon: true},
  ],
  plans: [

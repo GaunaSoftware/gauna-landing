@@ -162,6 +162,17 @@ test('tarificador 04/12/2026: el plan completo hace de tope', () => {
  assert.equal(few.subscription.monthly, 17900 + 4900 + 3900);
 });
 
+test('tarificador 25/12/2026: Fichajes, módulo extra de 29 € en Go, Pro y Pro Intelligence; Autónomo no lo tiene', () => {
+ for (const [plan, base] of [['go', 9900], ['pro', 17900], ['intelligence', 24900]]) {
+  const q = quote(catalog, {plan, modules: ['fichajes']});
+  assert.deepEqual(q.modules.map((m) => m.id), ['fichajes'], plan);
+  assert.equal(q.subscription.monthly, base + 2900, plan);
+ }
+ const autonomo = quote(catalog, {plan: 'autonomo', modules: ['fichajes']});
+ assert.equal(autonomo.modules.length, 0);
+ assert.equal(autonomo.subscription.monthly, 4900);
+});
+
 test('tarificador 04/12/2026: usuarios, almacenamiento y estimación de crecimiento', () => {
  assert.deepEqual(catalog.plans.map((p) => [p.id, p.includedUsers, p.storageIncludedGb]), [['autonomo', 3, 5], ['go', 5, 25], ['pro', 15, 100], ['intelligence', null, 250]]);
  assert.equal(catalog.extras.storage.monthly, 4900);
