@@ -1,14 +1,27 @@
 # Guía de estilo de gauna.es (rediseño 12/2026)
 
 Lenguaje visual aprobado por Manuel el 06/12/2026 para toda la web pública.
-El código vive en `src/styles/redesign.css` (cargado en `BaseLayout`, activo en todas las páginas; `redesign={false}` lo desactiva), en la escala `slate` y las fuentes de `tailwind.config` y en los componentes de `global.css`. La home y precios usan además las clases `.rd-*` (contenedor `<div class="storefront … rd">`); el resto de páginas heredan la paleta por las variables de `.storefront`.
+El código vive en `src/styles/redesign.css` (cargado en `BaseLayout`, activo en todas las páginas; `redesign={false}` lo desactiva), en la paleta propia y la fuente de `tailwind.config` y en los componentes de `global.css`. La home y precios usan además las clases `.rd-*` (contenedor `<div class="storefront … rd">`); el resto de páginas heredan la paleta por las variables de `.storefront`.
 
 ## Idea general
 
 - Elegante, limpio y comercial, pero **no tipo presentación**: nada de una diapositiva por pantalla con titular centrado.
 - **Cada idea una sola vez en toda la web.** La home vende y deriva; el recorrido por dentro está en `/transgest/`, el detalle de tarifas en `/transgest/precios/` y el DeCA en sus propias páginas.
-- Composición variada: portada asimétrica, bloques a dos columnas con titular fijo a un lado, pestañas y rejillas tipo *bento*. Solo los precios van centrados.
+- Composición variada: portada asimétrica, bloques a dos columnas, pestañas, listas por filas, un ejemplo o una pantalla. Dos secciones seguidas no repiten la misma forma. Sin rejillas *bento* ni tres columnas iguales. Solo los precios van centrados.
 - El producto se enseña con capturas reales dentro de una ventana del programa, siempre con la etiqueta «Datos demo».
+
+## Lo que no se usa (pedido por Hafssa el 27/12/2026)
+
+- Etiqueta pequeña encima de un título que ya se entiende.
+- Flecha al final de los enlaces. Solo se queda «← Volver» cuando de verdad vuelve.
+- Degradados ni halos de luz detrás de la portada; palabra del titular en otro color.
+- Pasos 1, 2, 3 en cajas iguales: se cuenta en prosa, con un ejemplo o con la pantalla.
+- Preguntas frecuentes en acordeón: la respuesta va a la vista y, si se puede, donde aparece la duda.
+- Datos separados por puntos medios: se escribe la frase.
+- Letra monoespaciada, y colores de fábrica de Tailwind (`slate`, `teal`, `amber`…).
+- Pie en columnas de enlaces.
+
+En Tailwind: `bosque` (verdes), `ambar`, `tinta` (grises y texto), `bosque-hondo` y `error`.
 
 ## Colores
 
@@ -21,7 +34,7 @@ Los verdes principales son de la marca y no se cambian. Los secundarios pueden a
 | `--rd-teal` | `#0f766e` | Puntos y detalles secundarios |
 | `--rd-mint` | `#dcebe3` | Fondos suaves (tarjeta ancha del mapa, demo, chips «Datos demo») |
 | `--rd-amber` | `#c8891f` | Acento: etiqueta «Recomendado», botón de Pro Intelligence, foco del teclado |
-| `#f1c56f` | dorado claro | Palabra destacada del titular y etiquetas sobre fondo oscuro |
+| `#f1c56f` | dorado claro | Enlaces sobre fondo oscuro |
 | `--rd-amber-soft` | `#f4e6c9` | Etiquetas «módulo» |
 | `--rd-bg` | `#f7f9f8` | Fondo de página: blanco con un toque de verde (sin sepia ni papel cálido) |
 | `--rd-surface` | `#ffffff` | Tarjetas y paneles |
@@ -34,24 +47,24 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 
 ## Tipografía
 
-- **Onest** (variable) para titulares y texto. Titulares en peso 500 con interletraje negativo (−0,04 em a −0,05 em).
-- **JetBrains Mono** para cifras pequeñas, números de paso, etiquetas superiores (*eyebrow*) y datos de la ventana del programa. Siempre en mayúsculas pequeñas de 11–12 px con +0,04 em.
+- **Onest** (variable) para titulares y texto. Titulares en peso 500 con interletraje según el tamaño: −0,022 em los más grandes, −0,012 em los pequeños y nada en el texto.
+- Una sola familia en toda la web. Las etiquetas pequeñas, de 13 px o más y en minúscula normal.
 - Tamaños: H1 hasta 72–80 px; H2 hasta 48 px en la home (58 px en precios); H3 20–24 px; texto 16–17 px; entradilla 17–19 px.
 - Cifras con `font-variant-numeric: tabular-nums`. Formato español: `49 €`, `1.210,00 €`, DD/MM/AAAA.
 - Titulares con `text-wrap: balance` y párrafos con `text-wrap: pretty`. Mayúscula solo al principio de la frase (no *Title Case*).
 
 ## Componentes
 
-- **Botones**: píldora de 48 px de alto. Principal en tinta `--rd-ink` (verde al pasar el ratón); secundario con borde fino; sobre fondo oscuro, blanco o con borde translúcido. Máximo dos botones por bloque.
-- **Enlaces**: verde principal, con subrayado que se dibuja al pasar el ratón; flecha `→` (interno) o `↗` (otra página o recurso).
-- **Ventana del programa**: barra con tres puntos, ruta en mono («TransGest / Mesa de tráfico») y chip «Datos demo»; esquinas de 16 px y sombra verde suave.
+- **Botones**: 48 px de alto y esquinas de 8 px, como en el programa. Principal en tinta `--rd-ink` (verde al pasar el ratón); secundario con borde fino; sobre fondo oscuro, blanco. Un botón por bloque; la segunda opción es un enlace subrayado.
+- **Enlaces**: verde principal, siempre subrayados y sin flecha.
+- **Ventana del programa**: barra con tres puntos, ruta («TransGest / Mesa de tráfico») y chip «Datos demo»; esquinas de 16 px y sombra verde suave.
 - **Tarjetas**: blancas, borde fino `--rd-line`, radio 20 px, sin cajas grises rellenas.
-- **Chips**: píldoras con borde casi invisible; las de módulo llevan la etiqueta dorada en mono.
-- **Listas numeradas**: número en mono o número grande fino (`.rd-big-num`) y filas separadas por líneas, sin cajas.
+- **Etiquetas de estado**: lo único con forma de píldora («Ejemplo», «módulo», «Recomendado»).
+- **Listas**: filas separadas por líneas finas (`.filas`), sin números ni cajas.
 - **Pestañas**: lista a la izquierda con línea verde bajo la activa y panel con captura a la derecha; en móvil se deslizan en horizontal. Sin JavaScript se ven todos los paneles.
-- **Preguntas frecuentes**: `details` con `+` en mono que gira a `×`.
-- **Cabecera**: translúcida con desenfoque; solo «Acceso clientes» y «Demo gratuita» (el teléfono está en el pie y en WhatsApp).
-- **Pie**: fondo tinta, títulos de columna en mono.
+- **Preguntas frecuentes**: pregunta y respuesta a la vista (`.duda`); se conserva el JSON-LD.
+- **Cabecera**: TransGest y Planner junto al logotipo, más grandes, y el resto detrás de una línea; a la derecha solo «Acceso clientes» y «Demo gratuita» (el teléfono está en el pie y en WhatsApp).
+- **Pie**: fondo tinta, enlaces en filas por grupo. No se quita ninguno: Google los usa.
 
 ## Movimiento
 
@@ -72,15 +85,15 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 - Portada con el logotipo, la H1 y la frase de modelo de precio.
 - **Recorrido interactivo** (`src/lib/product-tour.mjs`): seis pantallas **redibujadas en HTML** (pedidos, mesa de tráfico, dashboard, finanzas, informes y DeCA), simplificadas y con datos de ejemplo, para no enseñar el programa real al 100 %. Puntos numerados anclados a cada elemento (`data-target` → `data-anchor`), leyenda debajo, pequeñas animaciones (un pedido cambia de estado, una carga entra en la mesa, las barras crecen) y reproducción automática opcional (7 s por pantalla, se para al tocar algo y no arranca con «reducir movimiento»).
 - Pro Intelligence se enseña con una bandeja IA dibujada, marcada como ejemplo ilustrativo.
-- Capacidades en tarjetas que llevan a su pantalla del recorrido, Pro Intelligence, cómo empezamos, banda compacta de precios (el detalle está en /transgest/precios/), DeCA y preguntas frecuentes.
+- Capacidades en filas que llevan a su pantalla del recorrido, Pro Intelligence, cómo empezamos, banda compacta de precios (el detalle está en /transgest/precios/), DeCA y preguntas frecuentes.
 
 ## Estructura de la home
 
 1. Portada oscura con los dos programas: titular y dos tarjetas iguales, TransGest y Planner, cada una con su pantalla y enlaces a su página y a su precio (24/12/2026).
 2. Problemas en pestañas, cada uno con su captura (TransGest).
-3. Mapa del programa por tarifas (todas / desde Go / Pro y Pro Intelligence) + tarjeta de IA (TransGest).
-4. Por qué Gauna + los cuatro pasos para empezar.
+3. Mapa del programa por tarifas (todas / desde Go / Pro y Pro Intelligence) con las dudas de cada tarifa, y la IA contada con un correo que acaba en pedido (TransGest).
+4. Por qué Gauna + cómo se empieza, en prosa, con sus dudas.
 5. Demo con formulario y enlace a la demo de Planner.
-6. Preguntas frecuentes con enlaces a guías.
+6. Enlaces a guías en una frase. Las preguntas frecuentes van repartidas por la página.
 
 La home y el menú general no enseñan precios: cada programa enseña el suyo en su página.

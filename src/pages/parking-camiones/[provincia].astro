@@ -29,12 +29,12 @@ const faqs = [
 ---
 <ToolPage path={`/parking-camiones/${prov.slug}/`} title={`Parkings para camiones en ${prov.name}: mapa y lista | Gauna`} description={`Parkings y áreas de descanso para camiones en la provincia de ${prov.name}: vigilados, gratuitos y con duchas, con mapa y cómo llegar.`} h1={`Parkings para camiones en ${prov.name}`} intro={intro} appName={`Parkings para camiones en ${prov.name}`} faqs={faqs} faqTitle={`Sobre aparcar en ${prov.name}.`}>
  <ParkingStyles />
- <p class="pk-crumbs"><a href="/parking-camiones/">Parkings para camiones en España</a> › {prov.name} · <a href="/parking-camiones/#pk-form">Buscar cerca de mí</a></p>
+ <p class="pk-crumbs"><a href="/parking-camiones/">Parkings para camiones en España</a> › {prov.name}. <a href="/parking-camiones/#pk-form">Buscar cerca de mí</a></p>
  {stops.length > 0 && <div class="pk-map"><div id="pk-map" role="img" aria-label={`Mapa de parkings para camiones en ${prov.name}`} data-stops={JSON.stringify(stops.map((s: any) => ({ k: s.k, n: s.n, m: s.m, x: s.x, lat: s.lat, lng: s.lng })))}></div>
-  <p class="legend"><span><b class="pk-dot"></b>aparcamiento o área para camiones</span><span><b class="pk-dot v"></b>vigilado</span><span class="attr">Mapa: OpenFreeMap · © colaboradores de OpenStreetMap</span></p></div>}
- {stops.length > 0 && <ul class="pk-list pk-panel">{stops.map((s: any) => <li><div><p class="st">{stopName(s)}</p><p class="sx">{STOP_KINDS[s.k as keyof typeof STOP_KINDS]}{s.x?.length ? ` · ${s.x.join(', ')}` : ''}</p></div><a class="go" href={directions(s)} target="_blank" rel="noopener">Cómo llegar</a></li>)}</ul>}
+  <p class="legend"><span><b class="pk-dot"></b>aparcamiento o área para camiones</span><span><b class="pk-dot v"></b>vigilado</span><span class="attr">Mapa: OpenFreeMap, © colaboradores de OpenStreetMap</span></p></div>}
+ {stops.length > 0 && <ul class="pk-list pk-panel">{stops.map((s: any) => <li><div><p class="st">{stopName(s)}</p><p class="sx">{STOP_KINDS[s.k as keyof typeof STOP_KINDS]}{s.x?.length ? `, ${s.x.join(', ')}` : ''}</p></div><a class="go" href={directions(s)} target="_blank" rel="noopener">Cómo llegar</a></li>)}</ul>}
  {!data && <p class="pk-msg error">Los datos de los parkings no están disponibles ahora mismo. Prueba en unos minutos.</p>}
- {nearby.length > 0 && <p class="pk-near">Provincias cercanas: {nearby.map((p, i) => <>{i > 0 && ' · '}<a href={`/parking-camiones/${p.slug}/`}>{p.name}</a></>)}</p>}
+ {nearby.length > 0 && <p class="pk-near">Provincias cercanas: {nearby.map((p, i) => <>{i > 0 && ', '}<a href={`/parking-camiones/${p.slug}/`}>{p.name}</a></>)}</p>}
  <Fragment slot="explain">
   <h2>Antes de salir</h2>
   <p>Con el <a href="/herramientas/ruta-camion/">planificador de rutas para camiones</a> ves en qué tramo te toca la pausa y qué áreas hay cerca. Datos de OpenStreetMap (© colaboradores de OpenStreetMap){data ? `, del ${data.date.split('-').reverse().join('/')}` : ''}. No siempre consta si un parking está vigilado o tiene duchas.</p>

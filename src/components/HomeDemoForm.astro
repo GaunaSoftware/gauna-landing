@@ -6,7 +6,7 @@ import Turnstile from './Turnstile.astro';
 ---
 <form id="home-demo-form" class="home-demo-form" novalidate>
  <div data-step="1">
-  <p class="form-step">Paso 1 de 2 · Tu flota</p>
+  <p class="form-step">Paso 1 de 2: tu flota</p>
   <fieldset>
    <legend>¿Cuántos vehículos tenéis?</legend>
    <div class="choice-grid">
@@ -19,10 +19,10 @@ import Turnstile from './Turnstile.astro';
     {['Lo antes posible', 'En 1 a 3 meses', 'Solo estoy mirando'].map((value, index) => <label class="choice"><input type="radio" name="when" value={value} checked={index === 0} /><span>{value}</span></label>)}
    </div>
   </fieldset>
-  <button type="button" class="button full" data-next>Siguiente <span aria-hidden="true">→</span></button>
+  <button type="button" class="button full" data-next>Siguiente</button>
  </div>
  <div data-step="2" hidden>
-  <p class="form-step">Paso 2 de 2 · Tus datos</p>
+  <p class="form-step">Paso 2 de 2: tus datos</p>
   <div class="field-grid">
    <label><span>Nombre y apellidos *</span><input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
    <label><span>Empresa *</span><input type="text" name="company" autocomplete="organization" required maxlength="120" /></label>

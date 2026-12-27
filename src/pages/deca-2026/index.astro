@@ -1,4 +1,5 @@
 ---
+import MockScreen from '@components/MockScreen.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import DeCALeadForm from '@components/DeCALeadForm.astro';
 
@@ -99,100 +100,89 @@ const schema = [
   ogImageAlt="Guía DeCA 2026 para empresas de transporte"
   schema={schema}
 >
-  <section class="relative overflow-hidden pt-16 md:pt-24 pb-16 md:pb-20 border-b border-slate-100">
-    <div class="absolute inset-0 bg-gradient-to-br from-teal-50/50 via-white to-amber-50/40 pointer-events-none"></div>
+  <section class="relative overflow-hidden pt-16 md:pt-24 pb-16 md:pb-20 border-b border-tinta-100">
     <div class="container-g relative">
       <div class="max-w-4xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-amber-200 rounded-full shadow-sm text-sm font-medium text-amber-900">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          Obligatorio en formato digital desde el 5 de octubre de 2026
-        </div>
 
-        <h1 class="text-display-sm md:text-display-md lg:text-display-lg font-medium text-slate-900 leading-[1.05] mt-7">
-          Nuevo DeCA 2026:
-          <span class="text-teal-700">lo que cambia para el transporte</span>
+        <h1 class="text-display-sm md:text-display-md lg:text-display-lg font-medium text-tinta-900 leading-[1.05] mt-7">
+          Nuevo DeCA 2026: lo que cambia para el transporte
         </h1>
 
-        <p class="text-lg md:text-xl text-slate-600 mt-6 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-lg md:text-xl text-tinta-600 mt-6 max-w-3xl mx-auto leading-relaxed">
           Una guía práctica del Documento electrónico de Control Administrativo: requisitos del PDF,
-          QR, acceso en carretera, datos obligatorios y puntos que debe cubrir el software.
+          QR, acceso en carretera, datos obligatorios y puntos que debe cubrir el software. Es obligatorio en formato digital desde el 5 de octubre de 2026.
         </p>
 
-        <div class="mt-7 text-sm text-slate-500">
-          Actualizado el <time datetime="2026-10-18">18 de octubre de 2026</time> · Basado en normativa oficial del BOE
+        <div class="mt-7 text-sm text-tinta-500">
+          Actualizado el <time datetime="2026-10-18">18 de octubre de 2026</time>, basado en normativa oficial del BOE
         </div>
 
-        <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+        <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-6 items-center justify-center">
           <a href="#resumen" class="btn-primary">Ver lo esencial</a>
-          <a href="/software-deca/" class="btn-secondary">Ver software DeCA</a>
+          <a href="/software-deca/" class="btn-texto">Ver software DeCA</a>
         </div>
-        <p class="mt-5 text-sm text-slate-600">¿Solo necesitas el DeCA? <a href="/generar-deca-gratis/" class="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800">Genera el DeCA gratis, hasta 20 al mes</a>.</p>
+        <p class="mt-5 text-sm text-tinta-600">¿Solo necesitas el DeCA? <a href="/generar-deca-gratis/" class="font-medium text-bosque-700 underline underline-offset-4 hover:text-bosque-800">Genera el DeCA gratis, hasta 20 al mes</a>.</p>
       </div>
     </div>
   </section>
 
-  <section id="resumen" class="scroll-mt-24 py-14 md:py-18 bg-slate-50">
+  <section id="resumen" class="scroll-mt-24 py-14 md:py-18 bg-tinta-50">
     <div class="container-g">
       <div class="max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-[.72fr_1.28fr] gap-6 items-stretch">
-          <div class="rounded-2xl bg-slate-950 text-white p-7 md:p-9 flex flex-col justify-between">
-            <div>
-              <span class="text-xs uppercase tracking-widest text-teal-300 font-medium">Fecha clave</span>
-              <div class="text-4xl md:text-5xl font-medium mt-4">05.10.2026</div>
-              <p class="text-slate-300 mt-5 leading-relaxed">
-                Desde esa fecha, el documento de control administrativo deberá ser necesariamente digital cuando resulte exigible.
-              </p>
-            </div>
-            <p class="text-xs text-slate-500 mt-8">Ley 9/2025, de Movilidad Sostenible</p>
+        <div class="grid grid-cols-1 lg:grid-cols-[.72fr_1.28fr] gap-10 lg:gap-16 items-start">
+          <div>
+            <p class="text-display-sm font-medium leading-tight text-tinta-900">Desde el 05/10/2026</p>
+            <p class="text-tinta-600 mt-4 leading-relaxed">
+              Desde esa fecha, el documento de control administrativo deberá ser necesariamente digital cuando resulte exigible. Lo dice la Ley 9/2025, de Movilidad Sostenible.
+            </p>
           </div>
 
-          <div class="rounded-2xl bg-white border border-slate-200 p-7 md:p-9">
-            <span class="eyebrow">DeCA en un minuto</span>
-            <h2 class="text-2xl md:text-3xl font-medium text-slate-900 mt-3">No basta con guardar el documento como PDF.</h2>
-            <p class="text-slate-600 mt-4 leading-relaxed">
-              La <a href="/blog/resolucion-deca-5-junio-2026/" class="text-teal-700 underline underline-offset-4 hover:text-teal-800">Resolución de 5 de junio de 2026</a> exige que el DeCA nazca de datos estructurados, quede trazado y pueda descargarse directamente durante una inspección.
+          <div>
+            <h2 class="text-2xl md:text-3xl font-medium text-tinta-900">No basta con guardar el documento como PDF.</h2>
+            <p class="text-tinta-600 mt-4 leading-relaxed">
+              La <a href="/blog/resolucion-deca-5-junio-2026/" class="text-bosque-700 underline underline-offset-4 hover:text-bosque-800">Resolución de 5 de junio de 2026</a> exige que el DeCA nazca de datos estructurados, quede trazado y pueda descargarse directamente durante una inspección.
             </p>
-            <p class="text-slate-600 mt-3 leading-relaxed">
+            <p class="text-tinta-600 mt-3 leading-relaxed">
               Los justificantes de entrega escaneados siguen su propio circuito, distinto del DeCA: lo explicamos en la guía de
-              <a href="/blog/digitalizacion-albaranes-transporte/" class="text-teal-700 underline underline-offset-4 hover:text-teal-800">digitalización de albaranes</a>.
+              <a href="/blog/digitalizacion-albaranes-transporte/" class="text-bosque-700 underline underline-offset-4 hover:text-bosque-800">digitalización de albaranes</a>.
             </p>
-            <p class="text-slate-600 mt-3 leading-relaxed">
+            <p class="text-tinta-600 mt-3 leading-relaxed">
               Si quieres prepararlo con los datos que ya tienes de cada servicio, mira cómo lo hace nuestro
-              <a href="/software-deca/" class="text-teal-700 underline underline-offset-4 hover:text-teal-800">software DeCA</a>.
+              <a href="/software-deca/" class="text-bosque-700 underline underline-offset-4 hover:text-bosque-800">software DeCA</a>.
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7">
-              <div class="border-t border-slate-200 pt-4">
-                <div class="font-medium text-slate-900">PDF nativo · máximo 5 MB</div>
-                <p class="text-sm text-slate-600 mt-1">No son válidos los documentos escaneados.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mt-8">
+              <div>
+                <div class="font-medium text-tinta-900">PDF nativo de 5 MB como máximo</div>
+                <p class="text-sm text-tinta-600 mt-1">No son válidos los documentos escaneados.</p>
               </div>
-              <div class="border-t border-slate-200 pt-4">
-                <div class="font-medium text-slate-900">QR + URL única</div>
-                <p class="text-sm text-slate-600 mt-1">Cada documento debe poder identificarse individualmente.</p>
+              <div>
+                <div class="font-medium text-tinta-900">QR y URL única</div>
+                <p class="text-sm text-tinta-600 mt-1">Cada documento debe poder identificarse individualmente.</p>
               </div>
-              <div class="border-t border-slate-200 pt-4">
-                <div class="font-medium text-slate-900">HTTPS + descarga directa</div>
-                <p class="text-sm text-slate-600 mt-1">Sin login, botones ni pasos intermedios.</p>
+              <div>
+                <div class="font-medium text-tinta-900">HTTPS y descarga directa</div>
+                <p class="text-sm text-tinta-600 mt-1">Sin login, botones ni pasos intermedios.</p>
               </div>
-              <div class="border-t border-slate-200 pt-4">
-                <div class="font-medium text-slate-900">Conservación mínima: 1 año</div>
-                <p class="text-sm text-slate-600 mt-1">Cargador y transportista deben poder conservar o descargar el fichero.</p>
+              <div>
+                <div class="font-medium text-tinta-900">Conservación mínima: 1 año</div>
+                <p class="text-sm text-tinta-600 mt-1">Cargador y transportista deben poder conservar o descargar el fichero.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-6 md:p-7">
+        <div class="mt-12 border-t border-tinta-200 pt-10">
           <div class="grid grid-cols-1 md:grid-cols-[.85fr_1.15fr] gap-5 md:gap-8 items-start">
             <div>
-              <div class="font-medium text-slate-900">¿A quién afecta?</div>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              <div class="font-medium text-tinta-900">¿A quién afecta?</div>
+              <p class="text-sm text-tinta-600 mt-2 leading-relaxed">
                 Principalmente al cargador contractual y al transportista efectivo en los transportes públicos de mercancías por carretera en los que resulte exigible el documento de control.
               </p>
             </div>
             <div>
-              <div class="font-medium text-slate-900">Ámbito</div>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              <div class="font-medium text-tinta-900">Ámbito</div>
+              <p class="text-sm text-tinta-600 mt-2 leading-relaxed">
                 La Resolución se refiere a transportes interiores e incluye el cabotaje realizado en España. Los transportes internacionales utilizan los documentos previstos en los convenios aplicables.
               </p>
             </div>
@@ -204,62 +194,44 @@ const schema = [
 
   <section class="py-16 md:py-24 bg-white">
     <div class="container-g">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-5xl mx-auto">
         <div class="max-w-2xl">
-          <span class="eyebrow">En carretera</span>
-          <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">Cómo funciona el DeCA durante un servicio.</h2>
-          <p class="text-lg text-slate-600 mt-5 leading-relaxed">
+          <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">Cómo funciona el DeCA durante un servicio.</h2>
+          <p class="text-lg text-tinta-600 mt-5 leading-relaxed">
             El documento debe estar generado antes del inicio efectivo del transporte y quedar disponible para el conductor y para una posible inspección.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-10">
-          {[
-            ['01', 'Se genera', 'El software transforma los datos conocidos del servicio en el PDF antes de iniciar el transporte.'],
-            ['02', 'Se almacena', 'El fichero queda en un repositorio y recibe una URL única y específica.'],
-            ['03', 'Llega al conductor', 'El conductor dispone del DeCA o de su QR en formato electrónico o impreso.'],
-            ['04', 'Se inspecciona', 'El agente invoca la URL y descarga directamente el PDF mediante HTTPS.'],
-          ].map(([n, title, text]) => (
-            <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
-              <div class="text-xs font-mono text-teal-700">{n}</div>
-              <h3 class="text-lg font-medium text-slate-900 mt-3">{title}</h3>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{text}</p>
-            </article>
-          ))}
-        </div>
-
-        <div class="mt-8 rounded-2xl border border-teal-100 bg-teal-50 p-6 md:p-7">
-          <p class="text-teal-950 font-medium">Una inspección debería ser así de sencilla:</p>
-          <p class="text-teal-900 mt-2 text-lg">QR → URL HTTPS → descarga directa del PDF.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 items-start mt-10">
+          <div class="space-y-5 text-lg leading-relaxed text-tinta-700">
+            <p><strong class="font-semibold text-tinta-900">Se genera.</strong> El software transforma los datos conocidos del servicio en el PDF antes de iniciar el transporte.</p>
+            <p><strong class="font-semibold text-tinta-900">Se almacena.</strong> El fichero queda en un repositorio y recibe una URL única y específica.</p>
+            <p><strong class="font-semibold text-tinta-900">Llega al conductor.</strong> El conductor dispone del DeCA o de su QR en formato electrónico o impreso.</p>
+            <p><strong class="font-semibold text-tinta-900">Se inspecciona.</strong> El agente invoca la URL y descarga directamente el PDF mediante HTTPS.</p>
+            <p>Una inspección debería ser así de sencilla: el agente lee el QR, se abre la URL HTTPS y se descarga el PDF.</p>
+          </div>
+          <MockScreen screen="deca-demo" />
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-16 md:py-24 bg-slate-50 border-y border-slate-100">
+  <section class="py-16 md:py-24 bg-tinta-50 border-y border-tinta-100">
     <div class="container-g">
       <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-16 items-start">
         <div>
-          <span class="eyebrow">Datos obligatorios</span>
-          <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">Qué información debe contener el documento.</h2>
-          <p class="text-lg text-slate-600 mt-5 leading-relaxed">
+          <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">Qué información debe contener el documento.</h2>
+          <p class="text-lg text-tinta-600 mt-5 leading-relaxed">
             El artículo 6 de la Orden FOM/2861/2012 establece ocho grupos de datos esenciales. El sistema que genere el DeCA debe contemplarlos en su base de datos.
           </p>
-          <p class="text-sm text-slate-500 mt-5 leading-relaxed">
+          <p class="text-sm text-tinta-500 mt-5 leading-relaxed">
             El cargador contractual y el transportista efectivo son los sujetos obligados a formalizar el documento, con responsabilidades distintas sobre la exactitud de determinados datos.
           </p>
         </div>
 
-        <div class="rounded-2xl bg-white border border-slate-200 p-6 md:p-8">
-          <ol class="space-y-4">
-            {requiredData.map((item, index) => (
-              <li class="flex gap-3 text-slate-700">
-                <span class="w-6 h-6 flex-shrink-0 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center text-xs font-medium">{index + 1}</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ul class="divide-y divide-tinta-200 text-lg text-tinta-700">
+          {requiredData.map((item) => <li class="py-3 first:pt-0">{item}</li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -268,58 +240,62 @@ const schema = [
     <div class="container-g">
       <div class="max-w-5xl mx-auto">
         <div class="max-w-3xl mx-auto text-center">
-          <span class="eyebrow">Tres dudas importantes</span>
-          <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">Firma, cambios durante el viaje y eFTI.</h2>
+          <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">Firma, cambios durante el viaje y eFTI.</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
-          <article class="rounded-2xl border border-slate-200 p-6">
-            <h3 class="text-lg font-medium text-slate-900">¿Hay que firmarlo?</h3>
-            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+        <div class="filas mt-10">
+          <article>
+            <h3>¿Hay que firmarlo?</h3>
+            <div>
+            <p>
               La firma no es obligatoria para la validez administrativa del DeCA. Si además se usa con finalidad contractual y se firma, se exige como mínimo firma electrónica avanzada.
             </p>
-            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-              Consulta las <a href="/blog/deca-ecmr-diferencias/" class="text-teal-700 underline underline-offset-4 hover:text-teal-800">diferencias entre DeCA y eCMR</a> para ampliar esta cuestión.
+            <p>
+              Consulta las <a href="/blog/deca-ecmr-diferencias/" class="text-bosque-700 underline underline-offset-4 hover:text-bosque-800">diferencias entre DeCA y eCMR</a> para ampliar esta cuestión.
             </p>
+            </div>
           </article>
 
-          <article class="rounded-2xl border border-slate-200 p-6">
-            <h3 class="text-lg font-medium text-slate-900">¿Y si cambia un dato?</h3>
-            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          <article>
+            <h3>¿Y si cambia un dato?</h3>
+            <div>
+            <p>
               Puede actualizarse el PDF conservando los datos anteriores o generarse un nuevo fichero con nueva URL y QR. En ambos casos debe mantenerse la trazabilidad y llegar la versión actualizada al conductor.
             </p>
+            </div>
           </article>
 
-          <article class="rounded-2xl border border-slate-200 p-6">
-            <h3 class="text-lg font-medium text-slate-900">¿Qué pasa con eFTI?</h3>
-            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          <article>
+            <h3>¿Qué pasa con eFTI?</h3>
+            <div>
+            <p>
               La Resolución prevé que, cuando los datos se gestionen y presenten mediante el esquema eFTI y sus normas de desarrollo, no sea necesario utilizar este mecanismo de PDF, URL y QR.
             </p>
+            </div>
           </article>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-16 md:py-24 bg-slate-50">
+  <section class="py-16 md:py-24 bg-tinta-50">
     <div class="container-g">
-      <div class="max-w-5xl mx-auto rounded-3xl bg-slate-950 text-white p-8 md:p-12">
+      <div class="max-w-5xl mx-auto rounded-2xl bg-bosque-hondo text-white p-8 md:p-12">
         <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
           <div>
-            <span class="text-xs uppercase tracking-widest text-teal-300 font-medium">Software DeCA</span>
             <h2 class="text-3xl md:text-4xl font-medium mt-4 leading-tight">El objetivo no debería ser rellenar otro documento a mano.</h2>
-            <p class="text-slate-300 mt-5 leading-relaxed">
+            <p class="text-tinta-100 mt-5 leading-relaxed">
               Si el sistema ya conoce el servicio, cliente, transportista, origen, destino, mercancía y vehículo,
               la gestión del DeCA debería apoyarse en esos mismos datos y quedar vinculada a la operación.
-              Es el enfoque de nuestro <a href="/software-deca/" class="text-teal-300 underline underline-offset-4 hover:text-teal-200">software DeCA</a>.
+              Es el enfoque de nuestro <a href="/software-deca/" class="text-white underline underline-offset-4 hover:text-bosque-200">software DeCA</a>.
             </p>
-            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
               <a href="/software-deca/" class="btn-accent">Ver software DeCA</a>
-              <a href="/transgest/" class="btn-secondary bg-slate-900 text-white border-slate-700 hover:bg-slate-800">Conocer TransGest</a>
+              <a href="/transgest/" class="btn-texto is-claro">Conocer TransGest</a>
             </div>
           </div>
 
-          <div class="space-y-3">
+          <ul class="space-y-4 text-lg text-tinta-100">
             {[
               'Datos estructurados del servicio',
               'Documento vinculado al transporte',
@@ -327,12 +303,9 @@ const schema = [
               'Trazabilidad de las modificaciones',
               'Base preparada para seguir evolucionando hacia eFTI',
             ].map((item) => (
-              <div class="flex items-center gap-3 py-3 border-b border-slate-800 last:border-0 text-slate-200">
-                <span class="text-teal-300">✓</span>
-                <span>{item}</span>
-              </div>
+              <li>{item}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </div>
@@ -352,37 +325,30 @@ const schema = [
     </div>
   </section>
 
-  <section class="py-16 md:py-24 bg-slate-50 border-t border-slate-100">
+  <section class="py-16 md:py-24 bg-tinta-50 border-t border-tinta-100">
     <div class="container-g">
       <div class="max-w-3xl mx-auto">
         <div class="text-center">
-          <span class="eyebrow">Preguntas frecuentes</span>
-          <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">Las dudas que más se repiten.</h2>
+          <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">Las dudas que más se repiten.</h2>
         </div>
 
-        <div id="faq" class="mt-8 space-y-3">
+        <div id="faq" class="dudas mt-8">
           {faqs.map((faq) => (
-            <details class="group rounded-xl border border-slate-200 bg-white">
-              <summary class="cursor-pointer p-5 md:p-6 font-medium text-slate-900 flex items-start justify-between gap-4">
-                <span>{faq.q}</span>
-                <span class="text-slate-400 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-              </summary>
-              <div class="px-5 md:px-6 pb-5 md:pb-6 text-slate-600 leading-relaxed">{faq.a}</div>
-            </details>
+            <div class="duda"><h3>{faq.q}</h3><p>{faq.a}</p></div>
           ))}
         </div>
 
-        <div class="mt-12 pt-8 border-t border-slate-200">
-          <div class="text-sm font-medium text-slate-900">Fuentes oficiales</div>
-          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+        <div class="mt-12 pt-8 border-t border-tinta-200">
+          <div class="text-sm font-medium text-tinta-900">Fuentes oficiales</div>
+          <p class="text-sm text-tinta-500 mt-2 leading-relaxed">
             Guía elaborada a partir de la Resolución de 5 de junio de 2026 (BOE-A-2026-12784), la Ley 9/2025 de Movilidad Sostenible y el texto vigente de la Orden FOM/2861/2012.
           </p>
           <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-12784" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline">Resolución 05/06/2026</a>
-            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-24545" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline">Ley 9/2025</a>
-            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2013-154" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline">Orden FOM/2861/2012</a>
+            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-12784" target="_blank" rel="noopener noreferrer" class="text-bosque-700 hover:underline">Resolución 05/06/2026</a>
+            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-24545" target="_blank" rel="noopener noreferrer" class="text-bosque-700 hover:underline">Ley 9/2025</a>
+            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2013-154" target="_blank" rel="noopener noreferrer" class="text-bosque-700 hover:underline">Orden FOM/2861/2012</a>
           </div>
-          <p class="text-xs text-slate-400 mt-5 leading-relaxed">
+          <p class="text-xs text-tinta-600 mt-5 leading-relaxed">
             Contenido informativo. Para casos particulares debe consultarse el texto oficial vigente y, cuando corresponda, asesoramiento especializado.
           </p>
         </div>

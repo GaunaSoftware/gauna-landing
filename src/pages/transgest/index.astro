@@ -95,7 +95,6 @@ const seoSchema = [
   <section class="product-hero tg-hero wrap" id="producto">
    <div class="tg-hero-grid">
     <div class="tg-hero-title">
-     <p class="product-byline">Software de transporte · by Gauna</p>
      <div class="hero-wordmark"><LogoTransGest variant="hero" theme="dark" /></div>
      <h1>TransGest: software de gestión de transporte para empresas y autónomos</h1>
     </div>
@@ -103,26 +102,26 @@ const seoSchema = [
      <p class="hero-tagline">La gestión profesional del transporte, con un modelo de precio diferente.</p>
      <p>Planifica servicios, vehículos y conductores. Vincula cada transporte con su documentación, facturación y rentabilidad para que tráfico y administración trabajen sobre la misma información.</p>
      <p>Potenciado con IA para que tengas más tiempo para crecer: preguntas por tu operativa y, en Pro Intelligence, los pedidos que llegan por correo entran sin teclearlos y lo dudoso espera tu revisión. <a href="/tms-con-ia/" class="font-medium underline underline-offset-4">Ver qué hace la IA</a>.</p>
-     <div class="actions"><a class="button" href="/transgest/precios/">Ver precios ↗</a><a class="button secondary" href="/solicitar-demo/">Solicitar demo ↗</a></div>
-     <div class="hero-proof"><span>Vehículos ilimitados</span><span>App del chófer incluida</span><span>Creado desde el sector</span></div>
+     <div class="actions"><a class="button" href="/transgest/precios/">Ver precios</a><a class="button secondary" href="/solicitar-demo/">Solicitar demo</a></div>
+     <p class="hero-proof">Con vehículos ilimitados, la app del chófer incluida y creado desde el sector.</p>
      <p class="small-print">Sin precio por número de vehículos. Elige por nivel de gestión, no por tamaño de flota.</p>
     </div>
    </div>
   </section>
   <span id="recorrido"></span>
   <StorefrontContent kind="product" />
-  <p id="planner" class="wrap small-print">Para la operativa de almacén, descubre <a href="/planner/">Planner, otro producto de Gauna ↗</a>.</p>
+  <p id="planner" class="wrap small-print">Para la operativa de almacén, descubre <a href="/planner/">Planner, otro producto de Gauna</a>.</p>
   <section class="section" id="planes">
-   {publicPrices ? <><div class="section-heading"><p class="eyebrow">Precios TransGest</p><h2>Empieza con lo que necesitas.<br /><span class="muted-heading">Evoluciona cuando tu empresa lo pida.</span></h2><p>Cuatro tarifas según el nivel de gestión, no por número de usuarios ni por tamaño de flota.</p></div><div class="plan-summary">{pricedPlans.map(plan => <article class:list={[plan.featured && 'featured']}><p class="eyebrow">{plan.featured ? 'Recomendado' : 'TransGest'}</p><h3>{plan.name}</h3>{publicPrices ? <div class="summary-tariff"><p class="summary-monthly"><strong>{money(plan.tariff.monthly)}</strong> /mes + IVA</p><p>{money(plan.tariff.annual)} /año + IVA · ahorro del 15 %</p><p>Implantación estándar incluida</p><p class="small-print">Precios + IVA</p></div> : null}<p>{plan.description}</p><p>{plan.benefit}</p><a class:list={['button',plan.featured && 'light']} href="/transgest/precios/">Comparar versiones ↗</a></article>)}</div></> : (
+   {publicPrices ? <><div class="section-heading"><h2>Empieza con lo que necesitas.<br />Evoluciona cuando tu empresa lo pida.</h2><p>Cuatro tarifas según el nivel de gestión, no por número de usuarios ni por tamaño de flota.</p></div><div class="plan-summary">{pricedPlans.map(plan => <article class:list={[plan.featured && 'featured']}><h3>{plan.name}</h3>{publicPrices ? <div class="summary-tariff"><p class="summary-monthly"><strong>{money(plan.tariff.monthly)}</strong> /mes + IVA</p><p>{money(plan.tariff.annual)} /año + IVA, un 15 % menos</p><p>Implantación estándar incluida</p><p class="small-print">Precios + IVA</p></div> : null}<p>{plan.description}</p><p>{plan.benefit}</p><a class:list={['button',plan.featured && 'light']} href="/transgest/precios/">Comparar versiones</a></article>)}</div></> : (
     <div class="tg-price-band">
-     <div><p class="eyebrow">Precios TransGest</p><h2>Cuatro tarifas, del autónomo a la empresa con varias oficinas.</h2></div>
+     <div><h2>Cuatro tarifas, del autónomo a la empresa con varias oficinas.</h2></div>
      <dl>{salesTiers.map((tier) => <div><dt>{tier.name}</dt><dd><span class="tg-price-from" aria-hidden={tier.fixed ? 'true' : undefined}>{tier.fixed ? '\u00a0' : 'desde'}</span><span class="tg-price-num">{moneyFrom(tier.from)}</span><small>/mes + IVA</small></dd></div>)}</dl>
-     <div class="tg-price-actions"><a class="button" href="/transgest/precios/">Ver precios y comparativa <span aria-hidden="true">→</span></a><p>Sin pagar por vehículo ni por chófer, y con la app del chófer incluida.</p></div>
+     <div class="tg-price-actions"><a class="button" href="/transgest/precios/">Ver precios y comparativa</a><p>Sin pagar por vehículo ni por chófer, y con la app del chófer incluida.</p></div>
     </div>
    )}
    <p class="small-print">Las integraciones y los trabajos especiales se realizan bajo presupuesto. Los consumos variables de documentos, OCR e IA dependen de la solución contratada.</p>
   </section>
-  <section class="section tg-deca"><div class="resource-callout"><div class="tg-deca-head"><p class="eyebrow">Documentación digital</p><h2>DeCA, al ritmo de la normativa.</h2></div><div class="tg-deca-body"><p>Adaptamos la documentación digital a los cambios normativos del transporte. El DeCA se conecta con cada servicio para mantener la información organizada y trazable. Consulta el ejemplo de demostración y la guía sobre sus requisitos.</p><p>Para organizar los justificantes de entrega, consulta la guía de <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium underline underline-offset-4">digitalización de albaranes en transporte</a>: cómo vincularlos al servicio, revisar los pendientes y dejarlos disponibles para facturación.</p><div class="actions"><a class="button" href="/software-deca/">Ver cómo se prepara el DeCA ↗</a><a class="button secondary" href="/deca-2026/">Guía DeCA 2026 ↗</a></div></div></div></section>
-  <section id="faq" class="section faq-section tg-faq"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo esencial antes de ver una demo.</h2></div><div class="tg-faq-list">{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
+  <section class="section tg-deca"><div class="resource-callout"><div class="tg-deca-head"><h2>DeCA, al ritmo de la normativa.</h2></div><div class="tg-deca-body"><p>Adaptamos la documentación digital a los cambios normativos del transporte. El DeCA se conecta con cada servicio para mantener la información organizada y trazable. Consulta el ejemplo de demostración y la guía sobre sus requisitos.</p><p>Para organizar los justificantes de entrega, consulta la guía de <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium underline underline-offset-4">digitalización de albaranes en transporte</a>: cómo vincularlos al servicio, revisar los pendientes y dejarlos disponibles para facturación.</p><div class="actions"><a class="button" href="/software-deca/">Ver cómo se prepara el DeCA</a><a class="button secondary" href="/deca-2026/">Guía DeCA 2026</a></div></div></div></section>
+  <section id="faq" class="section faq-section tg-faq"><div class="section-heading"><h2>Lo esencial antes de ver una demo.</h2></div><div class="tg-faq-list">{faqs.map(faq => <div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</div></section>
    </div>
 </BaseLayout>

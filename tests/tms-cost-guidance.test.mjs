@@ -56,6 +56,6 @@ test('page identity and existing conversion destinations remain stable', () => {
   assert.ok(source.includes('<PlanComparison plans={plans} />'));
   assert.match(source, /href=\{'\/transgest\/contratar\/\?plan='/);
   assert.match(source, /<a\b[^>]*href="\/solicitar-demo\/"[^>]*>Solicitar una demo<\/a>/);
-  assert.ok(source.includes("plan.highlight ? 'border-white/10 text-white' : 'border-slate-100 text-slate-900'"));
+  assert.ok(source.includes("plan.highlight ? 'border-white/10 text-white' : 'border-tinta-100 text-tinta-900'"));
   assert.equal(guideHref, '/blog/cuanto-cuesta-software-transporte/');
 });

@@ -1,4 +1,5 @@
 ---
+import MockScreen from '@components/MockScreen.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import DeCALeadForm from '@components/DeCALeadForm.astro';
 
@@ -120,30 +121,28 @@ const schema = [
   ogImageAlt="Software DeCA para empresas de transporte con TransGest"
   schema={schema}
 >
-  <section class="relative overflow-hidden pt-16 md:pt-24 pb-16 md:pb-20 border-b border-slate-100">
-    <div class="absolute inset-0 bg-gradient-to-br from-teal-50/60 via-white to-amber-50/40 pointer-events-none"></div>
+  <section class="relative overflow-hidden pt-16 md:pt-24 pb-16 md:pb-20 border-b border-tinta-100">
     <div class="container-g relative">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-full shadow-sm text-sm font-medium text-slate-700">
-          <span class="w-2 h-2 rounded-full bg-teal-600"></span>
-          TransGest + DeCA
-        </div>
-        <p class="mt-4 text-sm text-slate-500">Actualizado el <time datetime="2026-10-18">18 de octubre de 2026</time></p>
+      <div class="max-w-6xl mx-auto grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 items-center">
+       <div>
+        <p class="text-sm text-tinta-500">Actualizado el <time datetime="2026-10-18">18 de octubre de 2026</time></p>
 
-        <h1 class="text-display-sm md:text-display-md lg:text-display-lg font-medium text-slate-900 leading-[1.05] mt-7">
+        <h1 class="text-display-sm md:text-display-md lg:text-display-lg font-medium text-tinta-900 leading-[1.08] mt-4">
           Software DeCA para empresas de transporte
         </h1>
 
-        <p class="text-lg md:text-xl text-slate-600 mt-6 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-lg md:text-xl text-tinta-600 mt-6 max-w-2xl leading-relaxed">
           Centraliza los datos del servicio y revisa la gestión del Documento electrónico de Control Administrativo
           desde el mismo entorno donde trabajas con clientes, vehículos, conductores y documentación.
         </p>
 
-        <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+        <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
           <a href="/solicitar-demo/" class="btn-primary">Solicitar una demo de TransGest</a>
-          <a href="/deca-2026/" class="btn-secondary">Consultar guía DeCA 2026</a>
+          <a href="/deca-2026/" class="btn-texto">Consultar guía DeCA 2026</a>
         </div>
-        <p class="mt-5 text-sm text-slate-600">¿Solo necesitas el DeCA? <a href="/generar-deca-gratis/" class="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800">Genera el DeCA gratis, hasta 20 al mes</a>.</p>
+        <p class="mt-5 text-sm text-tinta-600">¿Solo necesitas el DeCA? <a href="/generar-deca-gratis/" class="font-medium text-bosque-700 underline underline-offset-4 hover:text-bosque-800">Genera el DeCA gratis, hasta 20 al mes</a>.</p>
+       </div>
+       <MockScreen screen="deca-demo" />
       </div>
     </div>
   </section>
@@ -151,60 +150,50 @@ const schema = [
   <section class="py-16 md:py-20 bg-white">
     <div class="container-g">
       <div class="max-w-4xl mx-auto text-center">
-        <span class="eyebrow">Menos trabajo manual</span>
-        <h2 class="text-display-sm md:text-display-md font-medium text-slate-900 mt-3 leading-tight">
+        <h2 class="text-display-sm md:text-display-md font-medium text-tinta-900 mt-3 leading-tight">
           El DeCA no debería convertirse en otro documento que rellenar desde cero.
         </h2>
-        <p class="text-lg text-slate-600 mt-6 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-lg text-tinta-600 mt-6 max-w-3xl mx-auto leading-relaxed">
           Buena parte de la información que necesita el documento ya existe en la operativa diaria. La idea es aprovecharla,
           mantenerla conectada al servicio y evitar que tráfico o administración tengan que duplicar trabajo.
         </p>
-        <p class="text-slate-600 mt-4 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-tinta-600 mt-4 max-w-3xl mx-auto leading-relaxed">
           Lo mismo ocurre con los justificantes de entrega: consulta cómo plantear la
-          <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800">digitalización de albaranes</a>
+          <a href="/blog/digitalizacion-albaranes-transporte/" class="font-medium text-bosque-700 underline underline-offset-4 hover:text-bosque-800">digitalización de albaranes</a>
           para que queden unidos al servicio y listos para facturar.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-12">
-        <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <h3 class="text-lg font-medium text-slate-900">Reutilizar datos</h3>
-          <p class="text-slate-600 mt-3 leading-relaxed">Cliente, origen, destino, mercancía, vehículo y fechas pueden partir del propio servicio de transporte.</p>
+      <div class="filas max-w-4xl mx-auto mt-12">
+        <article>
+          <h3>Reutilizar datos</h3>
+          <p>Cliente, origen, destino, mercancía, vehículo y fechas pueden partir del propio servicio de transporte.</p>
         </article>
-        <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <h3 class="text-lg font-medium text-slate-900">Unir documento y viaje</h3>
-          <p class="text-slate-600 mt-3 leading-relaxed">El DeCA tiene más sentido dentro del expediente del servicio que como un archivo suelto en una carpeta.</p>
+        <article>
+          <h3>Unir documento y viaje</h3>
+          <p>El DeCA tiene más sentido dentro del expediente del servicio que como un archivo suelto en una carpeta.</p>
         </article>
-        <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <h3 class="text-lg font-medium text-slate-900">Mantener trazabilidad</h3>
-          <p class="text-slate-600 mt-3 leading-relaxed">Los cambios, documentos y responsables deben quedar ligados a una operativa que pueda seguirse de principio a fin.</p>
+        <article>
+          <h3>Mantener trazabilidad</h3>
+          <p>Los cambios, documentos y responsables deben quedar ligados a una operativa que pueda seguirse de principio a fin.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="py-16 md:py-20 bg-slate-50 border-y border-slate-100">
+  <section class="py-16 md:py-20 bg-tinta-50 border-y border-tinta-100">
     <div class="container-g">
       <div class="max-w-5xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-14 items-start">
           <div>
-            <span class="eyebrow">El flujo</span>
-            <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">Del servicio al documento, sin romper la operativa.</h2>
-            <p class="text-slate-600 mt-5 leading-relaxed">
+            <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">Del servicio al documento, sin romper la operativa.</h2>
+            <p class="text-tinta-600 mt-5 leading-relaxed">
               Una solución DeCA útil no empieza en el PDF. Empieza en datos fiables y conectados al transporte que se está realizando.
             </p>
           </div>
 
-          <div class="space-y-3">
-            {requiredFlow.map((item, index) => (
-              <article class="bg-white border border-slate-200 rounded-2xl p-6 flex gap-4">
-                <div class="w-8 h-8 rounded-full bg-teal-900 text-white flex-shrink-0 flex items-center justify-center text-sm font-medium">{index + 1}</div>
-                <div>
-                  <h3 class="font-medium text-slate-900">{item.title}</h3>
-                  <p class="text-sm text-slate-600 mt-2 leading-relaxed">{item.text}</p>
-                </div>
-              </article>
-            ))}
+          <div class="space-y-6 text-lg leading-relaxed text-tinta-700">
+            {requiredFlow.map((item) => <p><strong class="font-semibold text-tinta-900">{item.title}.</strong> {item.text}</p>)}
           </div>
         </div>
       </div>
@@ -215,56 +204,51 @@ const schema = [
     <div class="container-g">
       <div class="max-w-5xl mx-auto">
         <div class="max-w-3xl mx-auto text-center">
-          <span class="eyebrow">Requisitos técnicos</span>
-          <h2 class="text-display-sm md:text-display-md font-medium text-slate-900 mt-3 leading-tight">
+          <h2 class="text-display-sm md:text-display-md font-medium text-tinta-900 mt-3 leading-tight">
             No basta con convertir un documento a PDF.
           </h2>
-          <p class="text-lg text-slate-600 mt-6 leading-relaxed">
+          <p class="text-lg text-tinta-600 mt-6 leading-relaxed">
             La Resolución de 5 de junio de 2026 define requisitos concretos que la capa específica de DeCA debe cubrir.
             Estos son cuatro bloques que debes comprobar en el sistema y en tu operativa actual.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-9 mt-12">
           {technicalRequirements.map((item) => (
-            <article class="border border-slate-200 rounded-2xl p-6 md:p-7">
-              <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center mb-4" aria-hidden="true">✓</div>
-              <h3 class="text-lg font-medium text-slate-900">{item.title}</h3>
-              <p class="text-slate-600 mt-2 leading-relaxed">{item.text}</p>
-            </article>
+            <div>
+              <h3 class="text-lg font-medium text-tinta-900">{item.title}</h3>
+              <p class="text-tinta-600 mt-2 leading-relaxed">{item.text}</p>
+            </div>
           ))}
         </div>
 
         <div class="mt-6 text-center">
-          <a href="/deca-2026/" class="text-sm font-medium text-teal-700 hover:text-teal-800">Ver todos los requisitos del DeCA 2026 →</a>
+          <a href="/deca-2026/" class="text-sm font-medium text-bosque-700 underline underline-offset-4 hover:text-bosque-800">Ver todos los requisitos del DeCA 2026</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-16 md:py-20 bg-slate-950 text-white">
+  <section class="py-16 md:py-20 bg-bosque-hondo text-white">
     <div class="container-g">
       <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
-          <span class="inline-block text-xs font-medium tracking-widest uppercase text-teal-300">TransGest</span>
           <h2 class="text-display-sm md:text-display-md font-medium mt-4 leading-tight">La ventaja es que muchos datos ya viven en el TMS.</h2>
-          <p class="text-slate-300 mt-5 leading-relaxed">
+          <p class="text-tinta-100 mt-5 leading-relaxed">
             TransGest centraliza la información operativa del transporte. Eso permite plantear el DeCA como una salida del propio servicio,
             en lugar de como una tarea independiente que obliga a volver a recopilar la información.
           </p>
-          <a href="/transgest/" class="inline-flex mt-7 text-sm font-medium text-teal-300 hover:text-teal-200">Conocer TransGest →</a>
+          <a href="/transgest/" class="inline-flex mt-7 text-sm font-medium text-white underline underline-offset-4 hover:text-ambar-300">Conocer TransGest</a>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 text-sm">
-          {['Cliente / cargador', 'Transportista', 'Origen y destino', 'Mercancía', 'Fecha del servicio', 'Vehículo y matrícula', 'Documentación', 'Observaciones'].map((item) => (
-            <div class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-200">{item}</div>
-          ))}
-        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 text-lg text-tinta-100">
+          {['Cliente / cargador', 'Transportista', 'Origen y destino', 'Mercancía', 'Fecha del servicio', 'Vehículo y matrícula', 'Documentación', 'Observaciones'].map((item) => <li>{item}</li>)}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="demo-deca" class="scroll-mt-24 py-16 md:py-20 bg-slate-50">
+  <section id="demo-deca" class="scroll-mt-24 py-16 md:py-20 bg-tinta-50">
     <div class="container-g">
       <div class="max-w-2xl mx-auto">
         <DeCALeadForm
@@ -283,34 +267,26 @@ const schema = [
     <div class="container-g">
       <div class="max-w-3xl mx-auto">
         <div class="text-center mb-10">
-          <span class="eyebrow">Preguntas frecuentes</span>
-          <h2 class="text-display-sm font-medium text-slate-900 mt-3">Dudas sobre software y DeCA.</h2>
+          <h2 class="text-display-sm font-medium text-tinta-900 mt-3">Dudas sobre software y DeCA.</h2>
         </div>
 
-        <div class="space-y-4">
+        <div class="dudas">
           {faqs.map((faq) => (
-            <details class="group bg-slate-50 border border-slate-200 rounded-2xl">
-              <summary class="cursor-pointer p-5 font-medium text-slate-900 flex items-start justify-between gap-4">
-                <span>{faq.q}</span>
-                <span class="text-slate-400 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-              </summary>
-              <div class="px-5 pb-5 text-slate-600 leading-relaxed">{faq.a}</div>
-            </details>
+            <div class="duda"><h3>{faq.q}</h3><p>{faq.a}</p></div>
           ))}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-20 md:py-24 bg-slate-900 text-white">
+  <section class="py-20 md:py-24 bg-bosque-900 text-white">
     <div class="container-g">
       <div class="max-w-3xl mx-auto text-center">
-        <span class="inline-block text-xs font-medium tracking-widest uppercase text-teal-300">5 de octubre de 2026</span>
         <h2 class="text-display-sm md:text-display-md font-medium mt-4 leading-tight">Revisa tus datos y tu proceso para cumplir la obligación vigente del DeCA.</h2>
-        <p class="text-lg text-slate-300 mt-6 leading-relaxed">Desde el 5 de octubre de 2026, el documento de control exigible debe ser digital. Revisamos contigo el flujo documental y el alcance de TransGest que necesita tu operativa.</p>
-        <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+        <p class="text-lg text-tinta-100 mt-6 leading-relaxed">Desde el 5 de octubre de 2026, el documento de control exigible debe ser digital. Revisamos contigo el flujo documental y el alcance de TransGest que necesita tu operativa.</p>
+        <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-6 items-center justify-center">
           <a href="#demo-deca" class="btn-accent">Consultar mi caso</a>
-          <a href="/deca-2026/" class="btn-secondary bg-slate-800 text-white border-slate-700 hover:bg-slate-700">Leer la guía</a>
+          <a href="/deca-2026/" class="btn-texto is-claro">Leer la guía</a>
         </div>
       </div>
     </div>

@@ -5,19 +5,19 @@
 .commerce-pricing article h2{font-size:32px;margin-top:20px}
 .commerce-pricing article p{margin-top:20px;font-size:14px;line-height:1.65}
 .commerce-pricing article ul{margin-top:24px}
-.commerce-pricing article.bg-teal-900{background:#123f34}
-.commerce-pricing article.bg-teal-900 p{color:#d3e5d8}
+.commerce-pricing article.bg-bosque-900{background:#123f34}
+.commerce-pricing article.bg-bosque-900 p{color:#d3e5d8}
 .commerce-pricing .tariff-details{margin-top:auto;padding-top:24px}
-.commerce-pricing .tariff-details .tariff-monthly{font-size:30px;font-weight:600;letter-spacing:-.04em;color:inherit}
+.commerce-pricing .tariff-details .tariff-monthly{font-size:30px;font-weight:600;color:inherit}
 .commerce-pricing .tariff-monthly span{font-size:14px;font-weight:400;letter-spacing:0}
 .commerce-pricing .tariff-details p{margin-top:12px}
 .commerce-pricing .tariff-details .tariff-tax{font-size:12px}
 .commerce-pricing #coste-transgest p{margin-top:16px}
-.commerce-pricing article>a{border-radius:999px}
+.commerce-pricing article>a{border-radius:8px}
 .commerce-pricing article>a[data-plan]{background:#123f34;color:#fff}
 .commerce-pricing article>a[data-plan]:hover{background:#0e2e25}
-.commerce-pricing article.bg-teal-900>a[data-plan]{background:#ffbd19;color:#101828}
-.commerce-pricing article.bg-teal-900>a[data-plan]:hover{background:#ffd064}
+.commerce-pricing article.bg-bosque-900>a[data-plan]{background:#ffbd19;color:#101828}
+.commerce-pricing article.bg-bosque-900>a[data-plan]:hover{background:#ffd064}
 .checkout-page{max-width:1240px;margin:auto;padding:64px 40px 96px}
 .checkout-page h1{font-size:clamp(40px,5vw,64px);margin:24px 0}
 .checkout-page .checkout-intro{max-width:720px;font-size:18px;margin-bottom:36px}

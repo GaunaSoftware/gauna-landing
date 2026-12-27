@@ -17,24 +17,24 @@ const links = planner ? [
   {href:'/herramientas/',label:'Herramientas'},
 ];
 ---
-<header class="sticky top-0 z-50 bg-white/95 border-b border-slate-100">
+<header class="sticky top-0 z-50 bg-white/95 border-b border-tinta-100">
   <div class="container-g flex items-center justify-between h-20 gap-4">
     <div class="product-brand">
       <a href={home} aria-label={planner?'Planner, inicio':'TransGest, inicio'}>{planner ? <LogoPlanner /> : <LogoTransGest variant="compact" class="product-header-wordmark" />}</a>
       <a class="product-gauna-link" href="/" aria-label="Volver a Gauna">← Gauna</a>
     </div>
-    <nav class={`hidden ${planner?'lg:flex':'md:flex'} gap-5 lg:gap-6 text-sm text-slate-600 whitespace-nowrap`} aria-label={planner?'Planner':'TransGest'}>
+    <nav class={`hidden ${planner?'lg:flex':'md:flex'} flex-1 lg:ml-4 lg:pl-6 lg:border-l lg:border-tinta-300 gap-5 lg:gap-6 text-sm text-tinta-600 whitespace-nowrap`} aria-label={planner?'Planner':'TransGest'}>
       {links.map(link=><a href={link.href}>{link.label}</a>)}
     </nav>
     <div class="flex items-center gap-3">
-      <a href={CLIENT_PORTAL_URL} target="_blank" rel="noopener" class="hidden lg:inline-flex text-sm text-slate-600">Acceso clientes</a>
-      <a href={planner ? '/planner/solicitar-demo/' : '/solicitar-demo/'} class="btn-primary text-xs md:text-sm py-2 px-4 rounded-full">Solicitar demo</a>
+      <a href={CLIENT_PORTAL_URL} target="_blank" rel="noopener" class="hidden lg:inline-flex text-sm text-tinta-600">Acceso clientes</a>
+      <a href={planner ? '/planner/solicitar-demo/' : '/solicitar-demo/'} class="btn-primary text-xs md:text-sm py-2 px-4">Solicitar demo</a>
       <button type="button" id="product-menu-toggle" class={`${planner?'lg:hidden':'md:hidden'} p-2`} aria-label="Abrir menú" aria-expanded="false" aria-controls="product-mobile-menu">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
     </div>
   </div>
-  <nav id="product-mobile-menu" hidden class="container-g product-mobile-menu border-t border-slate-100 py-4" aria-label="Navegación móvil">
+  <nav id="product-mobile-menu" hidden class="container-g product-mobile-menu border-t border-tinta-100 py-4" aria-label="Navegación móvil">
     <div class="flex flex-col gap-4 text-sm">
       <a href="/">Gauna Software</a>{links.map(link=><a href={link.href}>{link.label}</a>)}<a href="/deca-2026/">Guía DeCA</a><a href="/blog/">Blog</a><a href={CLIENT_PORTAL_URL} target="_blank" rel="noopener">Acceso clientes</a>
     </div>

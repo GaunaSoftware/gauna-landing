@@ -104,6 +104,9 @@ const programMap = [
   ] },
 ];
 
+// Dudas que se responden junto a cada tarifa (autónomos, app y DeCA en todas; contabilidad, en la puesta en marcha).
+const mapFaqs = [faqs.slice(2, 5), [], []];
+
 const seoSchema = [
   {
     '@context': 'https://schema.org',
@@ -148,7 +151,7 @@ const seoSchema = [
   <section class="rd-hero2 rd-duo" aria-labelledby="rd-hero-title">
    <div class="rd-wrap rd-duo-in">
     <div class="rd-duo-head" data-enter>
-     <h1 id="rd-hero-title">Software de gestión para empresas de <em>transporte</em> y <em>almacenes</em></h1>
+     <h1 id="rd-hero-title">Software de gestión para empresas de transporte y almacenes</h1>
      <p class="rd-lead">Dos programas de Gauna: uno para mover la mercancía y otro para guardarla. Úsalos por separado o juntos.</p>
     </div>
     <div class="rd-duo-grid" id="programas" data-enter>
@@ -157,7 +160,7 @@ const seoSchema = [
        {product.id === 'planner' ? <LogoPlanner /> : <LogoTransGest class="rd-duo-logo" />}
        <h2>{product.kicker}</h2>
        <p>{product.text}</p>
-       <div class="rd-duo-actions"><a class="rd-btn" href={product.href}>Ver {product.name} <span aria-hidden="true">→</span></a><a class="rd-link" href={product.prices} aria-label={`Precio de ${product.name}`}>Precio</a></div>
+       <div class="rd-duo-actions"><a class="rd-btn" href={product.href}>Ver {product.name}</a><a class="rd-link" href={product.prices} aria-label={`Precio de ${product.name}`}>Precio</a></div>
       </div>
       <div class="rd-duo-shot"><MockScreen screen={product.screen} bare /></div>
      </article>)}
@@ -165,19 +168,23 @@ const seoSchema = [
    </div>
   </section>
 
+  {/* Las preguntas frecuentes se responden donde aparece la duda; el JSON-LD de arriba sigue llevando las siete. */}
+  <section id="faq" class="rd-wrap rd-que-es" aria-label="Qué es cada programa">
+   {faqs.slice(0, 2).map((faq) => <div class="duda"><h2>{faq.question}</h2><p>{faq.answer}</p></div>)}
+  </section>
+
   <section class="rd-section rd-wrap rd-pains" id="problemas" aria-labelledby="rd-pains-title">
    <div class="rd-pains-head">
-    <p class="rd-eyebrow">TransGest · El día a día</p>
     <h2 id="rd-pains-title">Donde se pierden horas y dinero sin que nadie lo vea.</h2>
    </div>
    <div class="rd-tabs" data-tabs>
     <div class="rd-tablist" role="tablist" aria-label="Problemas habituales">
-     {problems.map((item, index) => <button type="button" role="tab" id={`rd-tab-${index}`} aria-controls={`rd-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><span class="rd-num">{String(index + 1).padStart(2, '0')}</span><span>{item.quote}</span></button>)}
+     {problems.map((item, index) => <button type="button" role="tab" id={`rd-tab-${index}`} aria-controls={`rd-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><span>{item.quote}</span></button>)}
     </div>
     <div class="rd-panels">
      {problems.map((item, index) => {
        return <div class="rd-panel" role="tabpanel" id={`rd-panel-${index}`} aria-labelledby={`rd-tab-${index}`} data-active={index === 0 ? 'true' : undefined}>
-        <div class="rd-panel-copy"><h3>{item.quote}</h3><p>{item.text}</p><a class="rd-link" href={item.link}>{item.label} <span aria-hidden="true">→</span></a></div>
+        <div class="rd-panel-copy"><h3>{item.quote}</h3><p>{item.text}</p><a class="rd-link" href={item.link}>{item.label}</a></div>
         <div class:list={['rd-panel-shot', problemScreens[index] === 'deca-demo' && 'is-doc']}><MockScreen screen={problemScreens[index]} bare /></div>
        </div>;
      })}
@@ -187,50 +194,62 @@ const seoSchema = [
 
   <section class="rd-tour-cta" aria-labelledby="rd-tour-cta-title">
    <div class="rd-wrap rd-tour-cta-in">
-    <div><p class="rd-eyebrow">Recorrido interactivo</p><h2 id="rd-tour-cta-title">Descubre cómo funciona TransGest, pantalla a pantalla.</h2><p>Pedidos, mesa de tráfico, dashboard, facturación, informes y DeCA, con datos de ejemplo y sin registrarte.</p></div>
-    <a class="rd-btn rd-btn-light" href="/transgest/#como-funciona">Ver el recorrido <span aria-hidden="true">→</span></a>
+    <div><h2 id="rd-tour-cta-title">Descubre cómo funciona TransGest, pantalla a pantalla.</h2><p>Pedidos, mesa de tráfico, dashboard, facturación, informes y DeCA, con datos de ejemplo y sin registrarte.</p></div>
+    <a class="rd-btn rd-btn-light" href="/transgest/#como-funciona">Ver el recorrido</a>
    </div>
   </section>
 
   <section class="rd-section rd-wrap rd-map" id="funciones" aria-labelledby="rd-map-title">
    <div class="rd-map-head">
-    <div><p class="rd-eyebrow">TransGest por dentro</p><h2 id="rd-map-title">Un solo programa, de la carga a la factura.</h2></div>
-    <p>Lo esencial va en todas las tarifas; lo demás lo añades cuando lo necesitas. <a class="rd-link" href="/transgest/">Ver TransGest por dentro <span aria-hidden="true">→</span></a></p>
+    <div><h2 id="rd-map-title">Un solo programa, de la carga a la factura.</h2></div>
+    <p>Lo esencial va en todas las tarifas; lo demás lo añades cuando lo necesitas. <a class="rd-link" href="/transgest/">Ver TransGest por dentro</a></p>
    </div>
-   <div class="rd-bento">
-    {programMap.map((group, index) => <article class:list={['rd-bento-card', index === 0 && 'is-wide']}>
+   <div class="rd-tarifas">
+    {programMap.map((group, index) => <article class="rd-tarifa">
       <header><h3>{group.title}</h3><p>{group.note}</p></header>
-      <ul>{group.items.map(([label, href, tag]) => <li>{href ? <a href={href}>{label}</a> : <span>{label}</span>}{tag && <em>{tag}</em>}</li>)}</ul>
+      <div>
+       <ul>{group.items.map(([label, href, tag]) => <li>{href ? <a href={href}>{label}</a> : <span>{label}</span>}{tag && <em>{tag}</em>}</li>)}</ul>
+       {mapFaqs[index].length > 0 && <div class="dudas">{mapFaqs[index].map((faq) => <div class="duda"><h4>{faq.question}</h4><p>{faq.answer}</p></div>)}</div>}
+      </div>
      </article>)}
-    <article class="rd-bento-card is-ai" id="inteligencia-artificial">
-     <header><p class="rd-eyebrow">Pro Intelligence</p><h3>La IA se ocupa del papeleo. Tú, de hacer crecer la empresa.</h3></header>
-     <ul class="rd-ai-mini">
-      <li><strong>Menos pedidos a mano.</strong> Los que llegan por escrito se preparan solos para que solo los revises.</li>
-      <li><strong>Menos papeleo.</strong> Los documentos del servicio se leen y se ordenan sin copiar datos.</li>
-      <li><strong>Menos llamadas.</strong> Respuestas rápidas sobre la operativa sin buscar en cinco sitios.</li>
-     </ul>
-     <a class="rd-link" href="/tms-con-ia/">Qué hace la IA de TransGest <span aria-hidden="true">→</span></a>
-    </article>
+   </div>
+  </section>
+
+  <section class="rd-ia" id="inteligencia-artificial" aria-labelledby="rd-ia-title">
+   <div class="rd-wrap rd-ia-in">
+    <div>
+     <h2 id="rd-ia-title">La IA se ocupa del papeleo. Tú, de hacer crecer la empresa.</h2>
+     <p><strong>Menos pedidos a mano.</strong> Los que llegan por escrito se preparan solos para que solo los revises.</p>
+     <p><strong>Menos papeleo.</strong> Los documentos del servicio se leen y se ordenan sin copiar datos.</p>
+     <p><strong>Menos llamadas.</strong> Respuestas rápidas sobre la operativa sin buscar en cinco sitios.</p>
+     <p>La lectura de pedidos por correo va incluida en Pro Intelligence. <a class="rd-link" href="/tms-con-ia/">Qué hace la IA de TransGest</a></p>
+    </div>
+    <figure class="rd-ia-caso">
+     <div class="rd-ia-correo"><p>Llega este correo</p><b>pedidos@cliente-norte.es</b><blockquote>«Carga mañana 8:00 en Burgos, 14 palets a Vitoria»</blockquote></div>
+     <div class="rd-ia-pedido"><p>Y queda este pedido, listo para revisar</p><dl><div><dt>Pedido</dt><dd>PED-1031</dd></div><div><dt>Carga</dt><dd>Burgos, mañana a las 8:00</dd></div><div><dt>Descarga</dt><dd>Vitoria</dd></div><div><dt>Mercancía</dt><dd>14 palets</dd></div></dl></div>
+     <figcaption>Ejemplo con datos inventados.</figcaption>
+    </figure>
    </div>
   </section>
 
   <section class="rd-section rd-wrap rd-start2" id="primer-mes" aria-labelledby="rd-start-title">
    <div class="rd-start2-head">
-    <p class="rd-eyebrow">Por qué Gauna</p>
     <h2 id="rd-start-title">Hecho desde el sector, y contigo desde la demo.</h2>
     <p>{reasons[0][1]} {reasons[3][1]}</p>
-    <a class="rd-link" href="/sobre-nosotros/">Conoce al equipo <span aria-hidden="true">→</span></a>
+    <a class="rd-link" href="/sobre-nosotros/">Conoce al equipo</a>
    </div>
-   <ol class="rd-timeline">{onboarding.map(([title, text], index) => <li><span class="rd-big-num">{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+   <div class="rd-arranque">
+    {onboarding.map(([title, text]) => <p><strong>{title}.</strong> {text}</p>)}
+    <div class="dudas">{[faqs[5], faqs[6]].map((faq) => <div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</div>
+   </div>
   </section>
 
   <section class="rd-demo2" id="demo" aria-labelledby="rd-demo-title">
    <div class="rd-wrap rd-demo">
     <div class="rd-demo-copy">
-     <p class="rd-eyebrow">Demo gratuita</p>
      <h2 id="rd-demo-title">Míralo funcionando con un caso como el tuyo.</h2>
      <p>Cuéntanos cuántos vehículos tenéis y te enseñamos TransGest con servicios parecidos a los tuyos. Sin compromiso.</p>
-     <ul class="rd-facts"><li>Con tus propios ejemplos</li><li>Precio cerrado por escrito</li><li>Atención en castellano</li></ul>
+     <p>Trabajamos con tus propios ejemplos, te damos un precio cerrado por escrito y te atendemos en castellano.</p>
      <p class="rd-demo-alt">¿Prefieres elegir tú el momento? <DemoBooking class="rd-link" label="Reserva en el calendario" /> o llama al <a class="rd-link" href="tel:+34624067213">624&nbsp;067&nbsp;213</a>.</p>
      <p class="rd-demo-alt">¿Lo tuyo es un almacén? <a class="rd-link" href="/planner/solicitar-demo/">Pide la demo de Planner</a>.</p>
     </div>
@@ -238,20 +257,9 @@ const seoSchema = [
    </div>
   </section>
 
-  <section id="faq" class="rd-section rd-wrap rd-faq" aria-labelledby="rd-faq-title">
-   <div class="rd-split-head">
-    <p class="rd-eyebrow">Preguntas frecuentes</p>
-    <h2 id="rd-faq-title">Lo que nos preguntan antes de ver una demo.</h2>
-    <nav class="rd-guides" aria-label="Guías">
-     <p>Guías</p>
-     <a class="rd-link" href="/deca-2026/">DeCA 2026</a>
-     <a class="rd-link" href="/blog/e-cmr-carta-de-porte-electronica/">eCMR o carta de porte electrónica</a>
-     <a class="rd-link" href="/blog/digitalizacion-albaranes-transporte/">Digitalización de albaranes</a>
-     <a class="rd-link" href="/solicitar-demo/">Solicitar demo gratuita</a>
-    </nav>
-   </div>
-   <div class="rd-faq-list">{faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
-  </section>
+  <nav class="rd-wrap rd-guias" aria-label="Guías">
+   <p>¿Prefieres leer antes de hablar? Tenemos guías sobre el <a class="rd-link" href="/deca-2026/">DeCA 2026</a>, el <a class="rd-link" href="/blog/e-cmr-carta-de-porte-electronica/">eCMR o carta de porte electrónica</a> y la <a class="rd-link" href="/blog/digitalizacion-albaranes-transporte/">digitalización de albaranes</a>. Y cuando quieras verlo, puedes <a class="rd-link" href="/solicitar-demo/">solicitar una demo gratuita</a>.</p>
+  </nav>
  </div>
 </BaseLayout>
 

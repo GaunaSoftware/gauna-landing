@@ -30,9 +30,9 @@ const faqs = [
   </fieldset>
   <div class="actions"><button class="button" type="submit">Buscar</button><button class="button secondary" type="button" id="pk-near">Cerca de mí</button></div>
  </form>
- <p class="pk-msg" id="pk-msg" aria-live="polite">{data ? `${fmt(parkings.length)} sitios para aparcar el camión en España · datos del ${updated}` : 'Los datos de los parkings no están disponibles ahora mismo. Prueba en unos minutos.'}</p>
+ <p class="pk-msg" id="pk-msg" aria-live="polite">{data ? `${fmt(parkings.length)} sitios para aparcar el camión en España, con datos del ${updated}` : 'Los datos de los parkings no están disponibles ahora mismo. Prueba en unos minutos.'}</p>
  <div class="pk-map"><div id="pk-map" role="img" aria-label="Mapa de parkings para camiones"></div>
-  <p class="legend"><span><b class="pk-dot"></b>aparcamiento o área para camiones</span><span><b class="pk-dot v"></b>vigilado</span><span class="attr">Mapa: OpenFreeMap · © colaboradores de OpenStreetMap</span></p>
+  <p class="legend"><span><b class="pk-dot"></b>aparcamiento o área para camiones</span><span><b class="pk-dot v"></b>vigilado</span><span class="attr">Mapa: OpenFreeMap, © colaboradores de OpenStreetMap</span></p>
  </div>
  <div id="pk-results" hidden><h2 class="pk-title" id="pk-results-title">Más cerca</h2><ul class="pk-list pk-panel" id="pk-list"></ul></div>
  <h2 class="pk-title">Por provincia</h2>
@@ -63,7 +63,7 @@ const faqs = [
   const near = nearestStops(stops, lat, lng, 60, 20);
   const list = document.getElementById('pk-list')!;
   document.getElementById('pk-results-title')!.textContent = `Más cerca de ${label}`;
-  list.innerHTML = near.length ? near.map((s: any) => `<li><div><p class="st">${esc(stopName(s))}</p><p class="sx"><span class="km">a ${s.dist.toLocaleString('es-ES', { maximumFractionDigits: 1 })} km</span> · ${esc((STOP_KINDS as any)[s.k])}${s.x?.length ? ` · ${esc(s.x.join(', '))}` : ''}</p></div><a class="go" href="${directions(s)}" target="_blank" rel="noopener">Cómo llegar</a></li>`).join('')
+  list.innerHTML = near.length ? near.map((s: any) => `<li><div><p class="st">${esc(stopName(s))}</p><p class="sx"><span class="km">a ${s.dist.toLocaleString('es-ES', { maximumFractionDigits: 1 })} km</span>, ${esc((STOP_KINDS as any)[s.k])}${s.x?.length ? `, ${esc(s.x.join(', '))}` : ''}</p></div><a class="go" href="${directions(s)}" target="_blank" rel="noopener">Cómo llegar</a></li>`).join('')
    : `<li><p class="sx">No conocemos parkings para camiones a menos de 60 km${f.length ? ' con esos filtros' : ''}.</p></li>`;
   document.getElementById('pk-results')!.hidden = false;
   say(near.length ? `${near.length} sitios a menos de 60 km de ${label}, del más cercano al más lejano.` : '');

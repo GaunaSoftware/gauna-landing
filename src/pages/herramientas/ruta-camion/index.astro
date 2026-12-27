@@ -39,7 +39,7 @@ const faqs = [
 
  <div id="route-details" hidden>
   <div class="route-map"><div id="route-map" role="img" aria-label="Mapa de la ruta"></div>
-   <p class="map-legend"><span><b class="dot g">G</b> gasolinera más barata</span><span><b class="dot p">P</b> pausa o descanso</span><span class="attr">Mapa: OpenFreeMap · © colaboradores de OpenStreetMap</span></p>
+   <p class="map-legend"><span><b class="dot g">G</b> gasolinera más barata</span><span><b class="dot p">P</b> pausa o descanso</span><span class="attr">Mapa: OpenFreeMap, © colaboradores de OpenStreetMap</span></p>
   </div>
   <div class="route-cols">
    <section class="route-panel"><h2 class="panel-title">Tu viaje, parada a parada</h2><ol class="timeline" id="route-timeline"></ol></section>
@@ -79,7 +79,7 @@ const faqs = [
  .dot.p{background:var(--orange);border-color:var(--orange);color:var(--ink)}
  .route-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:24px}
  .route-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
- .panel-title{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:var(--forest);margin:0 0 14px}
+ .panel-title{font-size:18px;letter-spacing:0;font-weight:500;color:var(--forest);margin:0 0 14px}
  .panel-title.second{margin-top:26px}
  .timeline{list-style:none;margin:0;padding:0}
  :global(.timeline li){display:grid;grid-template-columns:auto 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -89,7 +89,7 @@ const faqs = [
  :global(.route-panel .sx){margin:2px 0 0;font-size:13px;color:var(--muted)}
  :global(.route-panel .pill){font-size:11px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;color:var(--muted);white-space:nowrap}
  :global(.route-table){width:100%;border-collapse:collapse;font-size:14px}
- :global(.route-table th){font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+ :global(.route-table th){font-size:13px;color:var(--muted);font-weight:600;text-align:left;padding:6px;border-bottom:1px solid var(--line)}
  :global(.route-table td){padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
  :global(.route-table td.fuel-price){font-weight:650;white-space:nowrap}
  :global(.route-table small){display:block;color:var(--muted);font-size:12px}
@@ -179,33 +179,33 @@ const faqs = [
   const priceDate = fuel?.date ? fuel.date.split(' ')[0] : '';
 
   out.innerHTML = `<span class="tag">${route.notices.length ? 'Revisa los avisos' : 'Apta para tu camión'}</span>
-   <p>${esc(fold(route.from))} → ${esc(fold(route.to))}${route.roads.length ? ` por ${esc(route.roads.join(' y '))}` : ''}</p>
+   <p>De ${esc(fold(route.from))} a ${esc(fold(route.to))}${route.roads.length ? ` por ${esc(route.roads.join(' y '))}` : ''}</p>
    <p class="big">${fmtKm(route.km)}</p>
    <dl><div><dt>Al volante</dt><dd>${fmtDuration(route.minutes)}</dd></div>
    <div><dt>Llegada${plan.some((p: any) => p.type === 'rest') ? ', con pausas y descansos' : plan.length ? ', con la pausa' : ''}</dt><dd>${fmtDayTime(tl.arrival, departure)}</dd></div>
-   <div><dt>Gasóleo estimado</dt><dd>${litres.toLocaleString('es-ES')} l${best ? ` · ${fmtEuro(litres * best.p)}` : ''}</dd></div></dl>
+   <div><dt>Gasóleo estimado</dt><dd>${litres.toLocaleString('es-ES')} l${best ? `, ${fmtEuro(litres * best.p)}` : ''}</dd></div></dl>
    ${route.notices.map((n: string) => `<p class="warn">${esc(n)}</p>`).join('')}
    <p class="fine">${best ? `Al precio de surtidor de la gasolinera más barata de la ruta${priceDate ? `, del ${esc(priceDate)}` : ''}.` : 'Los precios del gasóleo no están disponibles ahora mismo.'}</p>`;
 
   // Parada a parada
   const items: { km: number; html: string }[] = [
-   { km: -1, html: `<span class="t">${fmtDayTime(departure)}</span><div><p class="st">Salida · ${esc(fold(route.from))}</p></div>` },
+   { km: -1, html: `<span class="t">${fmtDayTime(departure)}</span><div><p class="st">Salida de ${esc(fold(route.from))}</p></div>` },
   ];
   const foodNear = (s: Stop) => stops.filter((f) => f.k === 'f' && f.n && Math.abs(f.atKm! - s.atKm!) < 1.5).slice(0, 2).map((f) => f.n);
   for (const p of tl.items as any[]) {
    const s = p.stop as Stop | null;
    const what = p.type === 'rest' ? 'Descanso diario de 11 h' : 'Pausa de 45 min';
-   const where = s ? `${esc(s.n || KIND[s.k])}${s.n ? ` · ${esc(KIND[s.k].toLowerCase())}` : ''}${s.x?.length ? ` · ${esc(s.x.join(', '))}` : ''}` : 'No conocemos un área para camiones en esa hora: busca un sitio seguro antes de este punto.';
+   const where = s ? `${esc(s.n || KIND[s.k])}${s.n ? `, ${esc(KIND[s.k].toLowerCase())}` : ''}${s.x?.length ? `, ${esc(s.x.join(', '))}` : ''}` : 'No conocemos un área para camiones en esa hora: busca un sitio seguro antes de este punto.';
    const food = s ? foodNear(s) : [];
-   items.push({ km: p.atKm, html: `<span class="t">${fmtDayTime(p.at, departure)}</span><div><p class="st">${what}<span class="pill">${p.type === 'rest' ? 'Descanso' : 'Pausa'}</span></p><p class="sx">${fmtKm(p.atKm)} · ${where}${food.length ? ` · para comer: ${esc(food.join(', '))}` : ''}</p></div>` });
+   items.push({ km: p.atKm, html: `<span class="t">${fmtDayTime(p.at, departure)}</span><div><p class="st">${what}<span class="pill">${p.type === 'rest' ? 'Descanso' : 'Pausa'}</span></p><p class="sx">${fmtKm(p.atKm)}, ${where}${food.length ? `, para comer: ${esc(food.join(', '))}` : ''}</p></div>` });
   }
   if (best) {
    const kmPerMin = route.km / Math.max(1, route.minutes);
    const stopped = (tl.items as any[]).filter((p) => p.atKm < best.atKm!).reduce((t, p) => t + (p.type === 'rest' ? 660 : 45), 0);
    const at = new Date(departure.getTime() + (best.atKm! / kmPerMin + stopped) * 60000);
-   items.push({ km: best.atKm!, html: `<span class="t">${fmtDayTime(at, departure)}</span><div><p class="st">Repostar · gasóleo más barato<span class="pill">Gasóleo</span></p><p class="sx">${fmtKm(best.atKm!)} · ${esc(best.n)}, ${esc(best.d)}</p></div>` });
+   items.push({ km: best.atKm!, html: `<span class="t">${fmtDayTime(at, departure)}</span><div><p class="st">Repostar el gasóleo más barato<span class="pill">Gasóleo</span></p><p class="sx">${fmtKm(best.atKm!)}, ${esc(best.n)}, ${esc(best.d)}</p></div>` });
   }
-  items.push({ km: Infinity, html: `<span class="t">${fmtDayTime(tl.arrival, departure)}</span><div><p class="st">Llegada · ${esc(fold(route.to))}</p></div>` });
+  items.push({ km: Infinity, html: `<span class="t">${fmtDayTime(tl.arrival, departure)}</span><div><p class="st">Llegada a ${esc(fold(route.to))}</p></div>` });
   document.getElementById('route-timeline')!.innerHTML = items.sort((a, b) => a.km - b.km).map((i) => `<li>${i.html}</li>`).join('');
 
   // Gasolineras
@@ -213,7 +213,7 @@ const faqs = [
   const withAdblue = top.some((s) => s.b);
   const offKm = (n: number) => `${n.toLocaleString('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} km`;
   document.getElementById('route-fuel')!.innerHTML = top.length
-   ? `<table class="route-table"><thead><tr><th>Gasolinera</th><th>En la ruta</th><th class="hide-sm">Desvío</th><th>Gasóleo A</th>${withAdblue ? '<th class="hide-sm">AdBlue</th>' : ''}</tr></thead><tbody>${top.map((s) => `<tr><td>${esc(s.n)}<small>${esc(s.d)}${s.h ? ` · ${esc(s.h)}` : ''}</small></td><td>${fmtKm(s.atKm!)}</td><td class="hide-sm">${offKm(s.offKm!)}</td><td class="fuel-price">${fmtPrice(s.p)}</td>${withAdblue ? `<td class="hide-sm">${s.b ? fmtPrice(s.b) : '—'}</td>` : ''}</tr>`).join('')}</tbody></table>`
+   ? `<table class="route-table"><thead><tr><th>Gasolinera</th><th>En la ruta</th><th class="hide-sm">Desvío</th><th>Gasóleo A</th>${withAdblue ? '<th class="hide-sm">AdBlue</th>' : ''}</tr></thead><tbody>${top.map((s) => `<tr><td>${esc(s.n)}<small>${esc(s.d)}${s.h ? `, ${esc(s.h)}` : ''}</small></td><td>${fmtKm(s.atKm!)}</td><td class="hide-sm">${offKm(s.offKm!)}</td><td class="fuel-price">${fmtPrice(s.p)}</td>${withAdblue ? `<td class="hide-sm">${s.b ? fmtPrice(s.b) : '—'}</td>` : ''}</tr>`).join('')}</tbody></table>`
    : `<p class="empty">${fuel ? 'No hay gasolineras con precio a menos de 2 km de esta ruta.' : 'Los precios del gasóleo no están disponibles ahora mismo.'}</p>`;
 
   // Paradas: una cada 15 km como mínimo, y los sitios para comer con nombre.
@@ -225,7 +225,7 @@ const faqs = [
    if (spaced.length >= 12) break;
   }
   document.getElementById('route-stops')!.innerHTML = spaced.length
-   ? spaced.map((s) => `<li><p class="st">${esc(s.n || KIND[s.k])}</p><p class="sx">${fmtKm(s.atKm!)}${s.n ? ` · ${esc(KIND[s.k])}` : ''}${s.x?.length ? ` · ${esc(s.x.join(', '))}` : ''}</p></li>`).join('')
+   ? spaced.map((s) => `<li><p class="st">${esc(s.n || KIND[s.k])}</p><p class="sx">${fmtKm(s.atKm!)}${s.n ? `, ${esc(KIND[s.k])}` : ''}${s.x?.length ? `, ${esc(s.x.join(', '))}` : ''}</p></li>`).join('')
    : `<li><p class="empty">${stopsData ? 'No conocemos áreas para camiones a menos de 1 km de esta ruta.' : 'Las paradas no están disponibles ahora mismo.'}</p></li>`;
 
   document.getElementById('route-sources')!.textContent = [
@@ -266,7 +266,7 @@ const faqs = [
     el.style.cssText = `width:14px;height:14px;border-radius:50%;background:${forest};border:3px solid #fff;box-shadow:0 0 0 1px ${forest}`;
     add(el, lat, lng);
    }
-   fuel.forEach((s) => mark(s.lat, s.lng, 'g', 'G', `${s.n} · ${fmtPrice(s.p)}`));
+   fuel.forEach((s) => mark(s.lat, s.lng, 'g', 'G', `${s.n}, ${fmtPrice(s.p)}`));
    pauses.forEach((p) => mark(p.lat, p.lng, 'p', 'P', 'Pausa o descanso'));
    map.fitBounds(bounds, { padding: 40, duration: 0 });
   };

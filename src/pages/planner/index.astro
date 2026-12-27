@@ -22,43 +22,35 @@ export const prerender = true;
 <BaseLayout title="Planner | Programa de gestión de almacén (SGA)" description="Programa de gestión de almacén para materiales de construcción, distribuidores y centros logísticos: stock por ubicación, pedidos, albaranes, compras y cargas." canonical="/planner/" storefront="planner" schema={schema}>
   <div class="storefront" data-page="planner">
     <section class="section planner-page">
-      <p class="eyebrow">Planner · Un producto de Gauna</p>
       <h1 class="descriptive-heading">Programa de gestión de almacén para construcción, distribución y logística</h1>
       <p class="lead">Planner te dice qué material tienes, dónde está y qué está reservado. Con pedidos, albaranes, compras y cargas en el mismo programa, y una app para trabajar en el almacén con el móvil.</p>
       <div class="actions planner-start"><a class="button" href={demo}>Solicitar demo gratuita</a><a class="button secondary" href="#precios">{publicPrices ? 'Ver tarifa' : 'Precio y propuesta'}</a></div>
     </section>
-    <section class="section" id="para-quien"><div class="section-heading"><h2>Para quien vive<br /><span class="muted-heading">de su almacén.</span></h2></div>
-      <div class="planner-publics">
-        <article class="is-main"><h3>Almacenes de materiales de construcción</h3><p>Palés, sacos, metros y big bags en el mismo pedido, con el precio de cada cliente y de cada obra. El material de la explanada, tan controlado como el de las estanterías.</p><a class="button light" href="/planner/almacen-materiales-construccion/">Planner para construcción</a></article>
+    <section class="section" id="para-quien"><div class="section-heading"><h2>Para quien vive<br />de su almacén.</h2></div>
+      <div class="planner-publics filas">
+        <article><h3>Almacenes de materiales de construcción</h3><div><p>Palés, sacos, metros y big bags en el mismo pedido, con el precio de cada cliente y de cada obra. El material de la explanada, tan controlado como el de las estanterías.</p><a class="enlace" href="/planner/almacen-materiales-construccion/">Planner para construcción</a></div></article>
         <article><h3>Almacenes y distribuidores</h3><p>Stock por ubicación, lote y caducidad, preparación de pedidos y compras según lo que vendes.</p></article>
         <article><h3>Centros logísticos</h3><p>Avisos de llegada, muelles, citas para transportistas y cobro del almacenaje a cada cliente.</p></article>
       </div>
     </section>
-    <section class="section" id="funcionalidades"><div class="section-heading"><h2>Del pedido<br /><span class="muted-heading">a la salida.</span></h2></div>
-      <div class="extras-grid planner-functions"><article><h3>Stock y ubicaciones</h3><p>Existencias por hueco, zona de suelo, lote y caducidad, con lo reservado aparte.</p></article><article><h3>Plano y etiquetas</h3><p>Dibuja estanterías, acopios y muelles, e imprime etiquetas con código QR o de barras.</p></article><article><h3>App del almacén</h3><p>Recibir, mover y contar mercancía con la cámara del móvil.</p></article><article><h3>Pedidos y albaranes</h3><p>Presupuestos que pasan a pedido, precios por cliente y albaranes valorados o sin valorar.</p></article><article><h3>Compras y reposición</h3><p>Qué conviene pedir a cada proveedor según lo vendido, lo disponible y lo que está por llegar.</p></article><article><h3>Cargas y muelles</h3><p>Preparación de la carga con sus palés y bultos, y organización de los muelles.</p></article></div>
+    <section class="section" id="funcionalidades"><div class="section-heading"><h2>Del pedido<br />a la salida.</h2></div>
+      <div class="planner-functions"><article><h3>Stock y ubicaciones</h3><p>Existencias por hueco, zona de suelo, lote y caducidad, con lo reservado aparte.</p></article><article><h3>Plano y etiquetas</h3><p>Dibuja estanterías, acopios y muelles, e imprime etiquetas con código QR o de barras.</p></article><article><h3>App del almacén</h3><p>Recibir, mover y contar mercancía con la cámara del móvil.</p></article><article><h3>Pedidos y albaranes</h3><p>Presupuestos que pasan a pedido, precios por cliente y albaranes valorados o sin valorar.</p></article><article><h3>Compras y reposición</h3><p>Qué conviene pedir a cada proveedor según lo vendido, lo disponible y lo que está por llegar.</p></article><article><h3>Cargas y muelles</h3><p>Preparación de la carga con sus palés y bultos, y organización de los muelles.</p></article></div>
       <p class="extras-note">Las funciones disponibles dependen de la versión de Planner. En la demo vemos cuáles necesitas.</p>
     </section>
-    <section class="section" id="capturas"><div class="section-heading"><p class="eyebrow">Así se ve Planner</p><h2>Tu almacén.<br /><span class="muted-heading">En una misma vista.</span></h2></div>
+    <section class="section" id="capturas"><div class="section-heading"><h2>Tu almacén.<br />En una misma vista.</h2></div>
       <div class="planner-gallery planner-mocks"><figure><MockScreen screen="planner-stock" /><figcaption>Almacén y stock</figcaption></figure><figure><MockScreen screen="planner-cargas" /><figcaption>Planificación de cargas</figcaption></figure></div>
       <p class="small-print">Pantallas simplificadas con datos de ejemplo.</p>
     </section>
-    <section class="section" id="precios"><div class="resource-callout"><p class="eyebrow">{publicPrices ? 'Tarifa de Planner' : 'Precio de Planner'}</p><h2>{publicPrices ? <>Una tarifa para<br />tu operativa de almacén.</> : <>Un precio a medida<br />de tu operativa de almacén.</>}</h2>{publicPrices ? <div class="planner-tariff"><p><strong>{money(plan.monthly)}</strong> /mes + IVA</p><p>{money(plan.annual)} /año + IVA · 15 % de ahorro</p><p>Implantación estándar incluida</p><p class="small-print">Precios + IVA. El impuesto aplicable se muestra antes de pagar. La suscripción se renueva mensual o anualmente según tu elección.</p></div> : <div class="planner-tariff"><p>Te preparamos una propuesta según tu almacén: qué mercancía mueves, cuántos almacenes tienes y cómo trabajas.</p></div>}<div class="actions">{onlinePayments && <a class="button" href="/transgest/contratar/?plan=planner">Contratar Planner ↗</a>}<a class:list={['button', onlinePayments && 'secondary']} href={demo}>{onlinePayments ? 'Solicitar demo' : 'Pedir propuesta'}</a></div><p class="small-print">La configuración y la formación se concretan según tu operativa. Las integraciones y los trabajos especiales se realizan bajo presupuesto.</p></div>
+    <section class="section" id="precios"><div class="resource-callout"><h2>{publicPrices ? <>Una tarifa para<br />tu operativa de almacén.</> : <>Un precio a medida<br />de tu operativa de almacén.</>}</h2>{publicPrices ? <div class="planner-tariff"><p><strong>{money(plan.monthly)}</strong> /mes + IVA</p><p>{money(plan.annual)} /año + IVA, un 15 % menos</p><p>Implantación estándar incluida</p><p class="small-print">Precios + IVA. El impuesto aplicable se muestra antes de pagar. La suscripción se renueva mensual o anualmente según tu elección.</p></div> : <div class="planner-tariff"><p>Te preparamos una propuesta según tu almacén: qué mercancía mueves, cuántos almacenes tienes y cómo trabajas.</p></div>}<div class="actions">{onlinePayments && <a class="button" href="/transgest/contratar/?plan=planner">Contratar Planner</a>}<a class:list={['button', onlinePayments && 'secondary']} href={demo}>{onlinePayments ? 'Solicitar demo' : 'Pedir propuesta'}</a></div><p class="small-print">La configuración y la formación se concretan según tu operativa. Las integraciones y los trabajos especiales se realizan bajo presupuesto.</p></div>
     </section>
-    <section id="faq" class="section faq-section"><div class="section-heading"><h2>Preguntas frecuentes</h2></div>{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+    <section id="faq" class="section faq-section tg-faq"><div class="section-heading"><h2>Preguntas frecuentes</h2></div><div class="tg-faq-list">{faqs.map(faq=><div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</div></section>
     <StorefrontContent kind="gallery" />
   </div>
 </BaseLayout>
 <style>
+ .planner-functions{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,96px)}
+ .planner-functions h3{font-size:20px}.planner-functions p{margin-top:6px;font-size:16px}
+ @media(max-width:700px){.planner-functions{grid-template-columns:1fr;gap:24px}}
  .planner-page .planner-start{justify-content:flex-start}
- .planner-publics{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
- .planner-publics article{background:var(--rd-surface);border:1px solid var(--rd-line);border-radius:20px;padding:32px}
- .planner-publics h3{font-size:24px}
- .planner-publics p{margin-top:12px}
- .planner-publics .is-main{grid-row:span 2;background:var(--rd-forest-deep);border-color:var(--rd-forest-deep);display:flex;flex-direction:column;align-items:flex-start}
- .planner-publics .is-main h3{color:#fff;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.04em}
- .planner-publics .is-main p{color:#c4d8ce;margin-bottom:32px}
- .planner-publics .is-main .button{margin-top:auto}
- .planner-functions{grid-template-columns:repeat(3,1fr)}
- @media(max-width:1000px){.planner-functions{grid-template-columns:repeat(2,1fr)}}
- @media(max-width:820px){.planner-publics,.planner-functions{grid-template-columns:1fr}.planner-publics article{padding:26px 22px}.planner-publics .is-main .button,.planner-page .planner-start .button{width:100%}}
- .planner-tariff{margin:28px 0}.planner-tariff p{margin:16px 0}.planner-tariff strong{font-size:clamp(36px,5vw,54px);letter-spacing:-.04em}</style>
+ @media(max-width:820px){.planner-page .planner-start .button{width:100%}}
+ .planner-tariff{margin:28px 0}.planner-tariff p{margin:16px 0}.planner-tariff strong{font-size:clamp(36px,5vw,54px);letter-spacing:-.02em}</style>

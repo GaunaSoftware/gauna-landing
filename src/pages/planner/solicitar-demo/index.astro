@@ -29,52 +29,52 @@ const points = [
 
 <BaseLayout title={title} description={description} canonical="/planner/solicitar-demo/" ogImageAlt="Solicitar una demo de Planner" schema={schema} storefront="planner">
  <div class="storefront demo-page">
-  <section id="formulario" class="scroll-mt-24 py-16 md:py-24 bg-slate-50">
+  <section id="formulario" class="scroll-mt-24 py-16 md:py-24 bg-tinta-50">
     <div class="container-g">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-start">
         <div>
-          <h1 class="planner-demo-title text-display-sm font-medium text-slate-900 leading-tight">Mira Planner aplicado a tu almacén</h1>
-          <p class="text-slate-600 mt-5 leading-relaxed">Cuéntanos qué mercancía mueves y cómo trabajas. Preparamos la demo con casos parecidos a los tuyos.</p>
+          <h1 class="planner-demo-title text-display-sm font-medium text-tinta-900 leading-tight">Mira Planner aplicado a tu almacén</h1>
+          <p class="text-tinta-600 mt-5 leading-relaxed">Cuéntanos qué mercancía mueves y cómo trabajas. Preparamos la demo con casos parecidos a los tuyos.</p>
           <div class="mt-8 space-y-5">
-            {points.map(([name, text]) => <div class="flex gap-3"><span class="text-teal-700 mt-0.5" aria-hidden="true">✓</span><div><div class="font-medium text-slate-900">{name}</div><p class="text-sm text-slate-600 mt-1">{text}</p></div></div>)}
+            {points.map(([name, text]) => <div class="flex gap-3"><span class="text-bosque-700 mt-0.5" aria-hidden="true">✓</span><div><div class="font-medium text-tinta-900">{name}</div><p class="text-sm text-tinta-600 mt-1">{text}</p></div></div>)}
           </div>
-          <p class="text-xs text-slate-500 mt-8">Sin compromiso. Tus datos se utilizan únicamente para gestionar la solicitud y contactarte sobre Planner.</p>
+          <p class="text-xs text-tinta-500 mt-8">Sin compromiso. Tus datos se utilizan únicamente para gestionar la solicitud y contactarte sobre Planner.</p>
           <MockScreen screen="planner-obra-stock" class="demo-product-image" />
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        <div class="bg-white rounded-2xl border border-tinta-200 p-6 md:p-8 shadow-sm">
           <div class="mb-7">
-            <h2 class="text-2xl md:text-3xl font-medium text-slate-900">Solicita tu demo gratuita</h2>
-            <p class="text-slate-600 mt-2">Solo necesitamos unos datos para preparar la conversación.</p>
+            <h2 class="text-2xl md:text-3xl font-medium text-tinta-900">Solicita tu demo gratuita</h2>
+            <p class="text-tinta-600 mt-2">Solo necesitamos unos datos para preparar la conversación.</p>
           </div>
 
           <form id="demo-form" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label for="demo-name" class="block text-sm font-medium text-slate-700 mb-1.5">Nombre y apellidos *</label>
-                <input type="text" id="demo-name" name="name" autocomplete="name" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-name" class="block text-sm font-medium text-tinta-700 mb-1.5">Nombre y apellidos *</label>
+                <input type="text" id="demo-name" name="name" autocomplete="name" required class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
               <div>
-                <label for="demo-company" class="block text-sm font-medium text-slate-700 mb-1.5">Empresa *</label>
-                <input type="text" id="demo-company" name="company" autocomplete="organization" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-company" class="block text-sm font-medium text-tinta-700 mb-1.5">Empresa *</label>
+                <input type="text" id="demo-company" name="company" autocomplete="organization" required class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label for="demo-email" class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
-                <input type="email" id="demo-email" name="email" autocomplete="email" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-email" class="block text-sm font-medium text-tinta-700 mb-1.5">Email</label>
+                <input type="email" id="demo-email" name="email" autocomplete="email" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
               <div>
-                <label for="demo-phone" class="block text-sm font-medium text-slate-700 mb-1.5">Teléfono</label>
-                <input type="tel" id="demo-phone" name="phone" autocomplete="tel" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-phone" class="block text-sm font-medium text-tinta-700 mb-1.5">Teléfono</label>
+                <input type="tel" id="demo-phone" name="phone" autocomplete="tel" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
             </div>
-            <p id="demo-contact-hint" class="-mt-2 text-xs text-slate-500">Déjanos al menos un email o un teléfono.</p>
+            <p id="demo-contact-hint" class="-mt-2 text-xs text-tinta-500">Déjanos al menos un email o un teléfono.</p>
 
             <div>
-              <label for="demo-warehouse" class="block text-sm font-medium text-slate-700 mb-1.5">Tipo de almacén *</label>
-              <select id="demo-warehouse" name="profile" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <label for="demo-warehouse" class="block text-sm font-medium text-tinta-700 mb-1.5">Tipo de almacén *</label>
+              <select id="demo-warehouse" name="profile" required class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500">
                 <option value="">Selecciona...</option>
                 <option value="Almacén de materiales de construcción">Materiales de construcción</option>
                 <option value="Almacén o distribuidor">Almacén o distribuidor</option>
@@ -84,8 +84,8 @@ const points = [
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label for="demo-warehouses" class="block text-sm font-medium text-slate-700 mb-1.5">Número de almacenes <span class="font-normal text-slate-400">(opcional)</span></label>
-                <select id="demo-warehouses" name="warehouses" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <label for="demo-warehouses" class="block text-sm font-medium text-tinta-700 mb-1.5">Número de almacenes <span class="font-normal text-tinta-400">(opcional)</span></label>
+                <select id="demo-warehouses" name="warehouses" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500">
                   <option value="">Selecciona...</option>
                   <option value="1">1</option>
                   <option value="2-3">2 o 3</option>
@@ -93,8 +93,8 @@ const points = [
                 </select>
               </div>
               <div>
-                <label for="demo-references" class="block text-sm font-medium text-slate-700 mb-1.5">Artículos distintos <span class="font-normal text-slate-400">(opcional)</span></label>
-                <select id="demo-references" name="references" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <label for="demo-references" class="block text-sm font-medium text-tinta-700 mb-1.5">Artículos distintos <span class="font-normal text-tinta-400">(opcional)</span></label>
+                <select id="demo-references" name="references" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500">
                   <option value="">Selecciona...</option>
                   <option value="Menos de 500">Menos de 500</option>
                   <option value="500-2000">De 500 a 2.000</option>
@@ -106,23 +106,23 @@ const points = [
             <input type="hidden" name="sourcePage" value="" />
 
             <div>
-              <label for="demo-why" class="block text-sm font-medium text-slate-700 mb-1.5">¿Qué te gustaría mejorar? <span class="font-normal text-slate-400">(opcional)</span></label>
-              <textarea id="demo-why" name="why" rows="3" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="Ej.: saber qué hay en cada sitio, hacer albaranes más rápido, controlar palés..."></textarea>
+              <label for="demo-why" class="block text-sm font-medium text-tinta-700 mb-1.5">¿Qué te gustaría mejorar? <span class="font-normal text-tinta-400">(opcional)</span></label>
+              <textarea id="demo-why" name="why" rows="3" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" placeholder="Ej.: saber qué hay en cada sitio, hacer albaranes más rápido, controlar palés..."></textarea>
             </div>
 
             <Honeypot />
             <Turnstile formId="demo-form" />
 
             <div class="flex items-start gap-2">
-              <input type="checkbox" id="demo-consent" name="consent" required class="mt-1 rounded text-teal-600" />
-              <label for="demo-consent" class="text-xs text-slate-500 leading-relaxed">
+              <input type="checkbox" id="demo-consent" name="consent" required class="mt-1 rounded text-bosque-600" />
+              <label for="demo-consent" class="text-xs text-tinta-500 leading-relaxed">
                 Acepto que Gauna trate mis datos para gestionar mi solicitud y contactarme sobre Planner.
-                <a href="/politica-privacidad/" class="underline hover:text-teal-600">Política de privacidad</a>.
+                <a href="/politica-privacidad/" class="underline hover:text-bosque-600">Política de privacidad</a>.
               </label>
             </div>
 
-            <div id="demo-form-error" role="alert" class="hidden p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p class="text-sm text-red-900" data-error-message>Ha ocurrido un error. Intenta de nuevo o escríbenos a hola@gauna.es.</p>
+            <div id="demo-form-error" role="alert" class="hidden p-4 bg-error-fondo border border-error-borde rounded-lg">
+              <p class="text-sm text-error-texto" data-error-message>Ha ocurrido un error. Intenta de nuevo o escríbenos a hola@gauna.es.</p>
             </div>
 
             <button type="submit" class="btn-primary w-full text-base py-4" id="demo-submit-btn">
@@ -131,11 +131,11 @@ const points = [
             </button>
           </form>
 
-          <div id="demo-form-success" role="status" class="hidden p-6 bg-teal-50 border border-teal-200 rounded-xl">
-            <p class="font-medium text-teal-900">Solicitud recibida</p>
-            <p class="text-sm text-teal-800 mt-1">Gracias. Revisaremos tu solicitud y contactaremos contigo por email o teléfono.</p>
+          <div id="demo-form-success" role="status" class="hidden p-6 bg-bosque-50 border border-bosque-200 rounded-xl">
+            <p class="font-medium text-bosque-900">Solicitud recibida</p>
+            <p class="text-sm text-bosque-800 mt-1">Gracias. Revisaremos tu solicitud y contactaremos contigo por email o teléfono.</p>
           </div>
-          <p class="mt-4 text-sm text-slate-600">También puedes escribirnos directamente a <a href="mailto:hola@gauna.es" class="underline text-teal-700">hola@gauna.es</a>.</p>
+          <p class="mt-4 text-sm text-tinta-600">También puedes escribirnos directamente a <a href="mailto:hola@gauna.es" class="underline text-bosque-700">hola@gauna.es</a>.</p>
         </div>
       </div>
     </div>

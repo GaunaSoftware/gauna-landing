@@ -60,10 +60,10 @@ export function bindDeCAForms(win, doc) {
           if (url.origin === win.location.origin && url.pathname === DECA_GUIDE.path && /^1\.[0-9]{10}\.[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/.test(url.searchParams.get('access') || '')) {
             const links = doc.createElement('div'); links.className = 'mt-4 flex flex-wrap gap-4';
             const download = doc.createElement('a'); download.href = url.href; download.download = DECA_GUIDE.filename;
-            download.textContent = 'Descargar PDF'; download.className = 'font-medium text-teal-800 underline';
+            download.textContent = 'Descargar PDF'; download.className = 'font-medium text-bosque-800 underline';
             const open = doc.createElement('a'); url.searchParams.delete('download'); url.searchParams.set('view', '1');
             open.href = url.href; open.target = '_blank'; open.rel = 'noopener noreferrer';
-            open.textContent = 'Abrir PDF en otra pestaña'; open.className = 'text-teal-800 underline';
+            open.textContent = 'Abrir PDF en otra pestaña'; open.className = 'text-bosque-800 underline';
             links.append(download, open); status.append(links);
           }
         }

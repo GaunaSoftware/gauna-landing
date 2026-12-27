@@ -51,12 +51,10 @@ const schema = [
   <section class="demo-hero relative overflow-hidden pt-16 md:pt-24 pb-16 md:pb-20">
     <div class="container-g relative">
       <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block text-xs font-medium tracking-widest uppercase text-teal-300">Demo personalizada</span>
         <h1 class="text-display-sm md:text-display-md lg:text-display-lg font-medium mt-5 leading-[1.05]">
-          Mira TransGest aplicado a<br class="hidden md:block" />
-          <span>la operativa de tu empresa.</span>
+          Mira TransGest aplicado a la operativa de tu empresa.
         </h1>
-        <p class="text-lg md:text-xl text-slate-300 mt-6 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-lg md:text-xl text-tinta-300 mt-6 max-w-3xl mx-auto leading-relaxed">
           Cuéntanos cómo trabajas y te enseñamos cómo centralizar tráfico, documentación,
           vehículos, conductores, clientes y facturación en una sola plataforma.
         </p>
@@ -65,78 +63,77 @@ const schema = [
     </div>
   </section>
 
-  <section id="formulario" class="scroll-mt-24 py-16 md:py-24 bg-slate-50">
+  <section id="formulario" class="scroll-mt-24 py-16 md:py-24 bg-tinta-50">
     <div class="container-g">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-start">
         <div class="lg:sticky lg:top-28">
-          <span class="eyebrow">Sin presentación genérica</span>
-          <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">Una demo centrada en cómo trabajas de verdad.</h2>
-          <p class="text-slate-600 mt-5 leading-relaxed">
+          <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">Una demo centrada en cómo trabajas de verdad.</h2>
+          <p class="text-tinta-600 mt-5 leading-relaxed">
             Queremos entender tu operativa antes de enseñarte funciones. Así podemos centrarnos en los puntos donde TransGest puede aportar más valor.
           </p>
 
           <div class="mt-8 space-y-5">
             <div class="flex gap-3">
-              <span class="text-teal-700 mt-0.5">✓</span>
+              <span class="text-bosque-700 mt-0.5">✓</span>
               <div>
-                <div class="font-medium text-slate-900">Tráfico y servicios</div>
-                <p class="text-sm text-slate-600 mt-1">Pedidos, planificación, vehículos, conductores, estados y seguimiento.</p>
+                <div class="font-medium text-tinta-900">Tráfico y servicios</div>
+                <p class="text-sm text-tinta-600 mt-1">Pedidos, planificación, vehículos, conductores, estados y seguimiento.</p>
               </div>
             </div>
             <div class="flex gap-3">
-              <span class="text-teal-700 mt-0.5">✓</span>
+              <span class="text-bosque-700 mt-0.5">✓</span>
               <div>
-                <div class="font-medium text-slate-900">Documentación y administración</div>
-                <p class="text-sm text-slate-600 mt-1">Documentos, trazabilidad, facturación, cobros y procesos administrativos conectados.</p>
+                <div class="font-medium text-tinta-900">Documentación y administración</div>
+                <p class="text-sm text-tinta-600 mt-1">Documentos, trazabilidad, facturación, cobros y procesos administrativos conectados.</p>
               </div>
             </div>
             <div class="flex gap-3">
-              <span class="text-teal-700 mt-0.5">✓</span>
+              <span class="text-bosque-700 mt-0.5">✓</span>
               <div>
-                <div class="font-medium text-slate-900">Tu caso concreto</div>
-                <p class="text-sm text-slate-600 mt-1">Nos centramos en las áreas que hoy más tiempo o control te están costando.</p>
+                <div class="font-medium text-tinta-900">Tu caso concreto</div>
+                <p class="text-sm text-tinta-600 mt-1">Nos centramos en las áreas que hoy más tiempo o control te están costando.</p>
               </div>
             </div>
           </div>
 
-          <p class="text-xs text-slate-500 mt-8">Sin compromiso. Tus datos se utilizan únicamente para gestionar la solicitud y contactarte sobre TransGest.</p>
+          <p class="text-xs text-tinta-500 mt-8">Sin compromiso. Tus datos se utilizan únicamente para gestionar la solicitud y contactarte sobre TransGest.</p>
           <MockScreen screen="dashboard" class="demo-product-image" />
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        <div class="bg-white rounded-2xl border border-tinta-200 p-6 md:p-8 shadow-sm">
           <div class="mb-7">
-            <h2 class="text-2xl md:text-3xl font-medium text-slate-900">Solicita tu demo</h2>
-            <p class="text-slate-600 mt-2">Solo necesitamos unos datos para preparar la conversación.</p>
-            {demoBookingUrl() && <div class="demo-booking mt-5 rounded-xl border border-slate-200 p-4"><p class="text-sm text-slate-600 mb-3">¿Prefieres elegir tú el momento? Reserva una videollamada directamente en nuestro calendario.</p><DemoBooking class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50" /></div>}
+            <h2 class="text-2xl md:text-3xl font-medium text-tinta-900">Solicita tu demo</h2>
+            <p class="text-tinta-600 mt-2">Solo necesitamos unos datos para preparar la conversación.</p>
+            {demoBookingUrl() && <div class="demo-booking mt-5 rounded-xl border border-tinta-200 p-4"><p class="text-sm text-tinta-600 mb-3">¿Prefieres elegir tú el momento? Reserva una videollamada directamente en nuestro calendario.</p><DemoBooking class="inline-flex items-center gap-2 rounded-lg border border-tinta-300 px-4 py-2 text-sm font-medium text-tinta-900 hover:bg-tinta-50" /></div>}
           </div>
 
           <form id="demo-form" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label for="demo-name" class="block text-sm font-medium text-slate-700 mb-1.5">Nombre y apellidos *</label>
-                <input type="text" id="demo-name" name="name" autocomplete="name" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-name" class="block text-sm font-medium text-tinta-700 mb-1.5">Nombre y apellidos *</label>
+                <input type="text" id="demo-name" name="name" autocomplete="name" required class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
               <div>
-                <label for="demo-company" class="block text-sm font-medium text-slate-700 mb-1.5">Empresa *</label>
-                <input type="text" id="demo-company" name="company" autocomplete="organization" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-company" class="block text-sm font-medium text-tinta-700 mb-1.5">Empresa *</label>
+                <input type="text" id="demo-company" name="company" autocomplete="organization" required class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label for="demo-email" class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
-                <input type="email" id="demo-email" name="email" autocomplete="email" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-email" class="block text-sm font-medium text-tinta-700 mb-1.5">Email</label>
+                <input type="email" id="demo-email" name="email" autocomplete="email" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
               <div>
-                <label for="demo-phone" class="block text-sm font-medium text-slate-700 mb-1.5">Teléfono</label>
-                <input type="tel" id="demo-phone" name="phone" autocomplete="tel" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label for="demo-phone" class="block text-sm font-medium text-tinta-700 mb-1.5">Teléfono</label>
+                <input type="tel" id="demo-phone" name="phone" autocomplete="tel" aria-describedby="demo-contact-hint" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" />
               </div>
             </div>
-            <p id="demo-contact-hint" class="-mt-2 text-xs text-slate-500">Déjanos al menos un email o un teléfono.</p>
+            <p id="demo-contact-hint" class="-mt-2 text-xs text-tinta-500">Déjanos al menos un email o un teléfono.</p>
 
             <div>
-              <label for="demo-vehicles" class="block text-sm font-medium text-slate-700 mb-1.5">Número de vehículos *</label>
-              <select id="demo-vehicles" name="vehicles" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <label for="demo-vehicles" class="block text-sm font-medium text-tinta-700 mb-1.5">Número de vehículos *</label>
+              <select id="demo-vehicles" name="vehicles" required class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500">
                 <option value="">Selecciona...</option>
                 <option value="1">1</option>
                 <option value="2-5">De 2 a 5</option>
@@ -149,23 +146,23 @@ const schema = [
             <input type="hidden" name="sourcePage" value="" />
 
             <div>
-              <label for="demo-why" class="block text-sm font-medium text-slate-700 mb-1.5">¿Qué te gustaría mejorar? <span class="font-normal text-slate-400">(opcional)</span></label>
-              <textarea id="demo-why" name="why" rows="3" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="Ej: planificación de tráfico, documentación, facturación, control de flota..."></textarea>
+              <label for="demo-why" class="block text-sm font-medium text-tinta-700 mb-1.5">¿Qué te gustaría mejorar? <span class="font-normal text-tinta-400">(opcional)</span></label>
+              <textarea id="demo-why" name="why" rows="3" class="w-full px-4 py-3 bg-tinta-50 border border-tinta-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-500" placeholder="Ej: planificación de tráfico, documentación, facturación, control de flota..."></textarea>
             </div>
 
             <Honeypot />
             <Turnstile formId="demo-form" />
 
             <div class="flex items-start gap-2">
-              <input type="checkbox" id="demo-consent" name="consent" required class="mt-1 rounded text-teal-600" />
-              <label for="demo-consent" class="text-xs text-slate-500 leading-relaxed">
+              <input type="checkbox" id="demo-consent" name="consent" required class="mt-1 rounded text-bosque-600" />
+              <label for="demo-consent" class="text-xs text-tinta-500 leading-relaxed">
                 Acepto que Gauna trate mis datos para gestionar mi solicitud y contactarme sobre TransGest.
-                <a href="/politica-privacidad/" class="underline hover:text-teal-600">Política de privacidad</a>.
+                <a href="/politica-privacidad/" class="underline hover:text-bosque-600">Política de privacidad</a>.
               </label>
             </div>
 
-            <div id="demo-form-error" role="alert" class="hidden p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p class="text-sm text-red-900" data-error-message>Ha ocurrido un error. Intenta de nuevo o escríbenos a hola@gauna.es.</p>
+            <div id="demo-form-error" role="alert" class="hidden p-4 bg-error-fondo border border-error-borde rounded-lg">
+              <p class="text-sm text-error-texto" data-error-message>Ha ocurrido un error. Intenta de nuevo o escríbenos a hola@gauna.es.</p>
             </div>
 
             <button type="submit" class="btn-primary w-full text-base py-4" id="demo-submit-btn">
@@ -174,11 +171,11 @@ const schema = [
             </button>
           </form>
 
-          <div id="demo-form-success" role="status" class="hidden p-6 bg-teal-50 border border-teal-200 rounded-xl">
-            <p class="font-medium text-teal-900">Solicitud recibida</p>
-            <p class="text-sm text-teal-800 mt-1">Gracias. Revisaremos tu solicitud y contactaremos contigo por email o teléfono.</p>
+          <div id="demo-form-success" role="status" class="hidden p-6 bg-bosque-50 border border-bosque-200 rounded-xl">
+            <p class="font-medium text-bosque-900">Solicitud recibida</p>
+            <p class="text-sm text-bosque-800 mt-1">Gracias. Revisaremos tu solicitud y contactaremos contigo por email o teléfono.</p>
           </div>
-          <p class="mt-4 text-sm text-slate-600">También puedes escribirnos directamente a <a href="mailto:hola@gauna.es" class="underline text-teal-700">hola@gauna.es</a>.</p>
+          <p class="mt-4 text-sm text-tinta-600">También puedes escribirnos directamente a <a href="mailto:hola@gauna.es" class="underline text-bosque-700">hola@gauna.es</a>.</p>
         </div>
       </div>
     </div>
@@ -187,12 +184,11 @@ const schema = [
   {/* Clientes: solo aparece cuando hay testimonios, logos o casos reales en src/config/social-proof.mjs. */}
   <SocialProof />
 
-  <section class="py-16 md:py-20 bg-white border-t border-slate-100">
+  <section class="py-16 md:py-20 bg-white border-t border-tinta-100">
     <div class="container-g">
       <div class="max-w-3xl mx-auto text-center">
-        <span class="eyebrow">Antes de la demo</span>
-        <h2 class="text-display-sm font-medium text-slate-900 mt-3 leading-tight">¿Quieres conocer primero qué incluye TransGest?</h2>
-        <p class="text-lg text-slate-600 mt-5">Consulta el producto, sus módulos y el enfoque con el que estamos construyendo la gestión del transporte.</p>
+        <h2 class="text-display-sm font-medium text-tinta-900 mt-3 leading-tight">¿Quieres conocer primero qué incluye TransGest?</h2>
+        <p class="text-lg text-tinta-600 mt-5">Consulta el producto, sus módulos y el enfoque con el que estamos construyendo la gestión del transporte.</p>
         <a href="/transgest/" class="btn-secondary inline-flex mt-8">Ver TransGest</a>
       </div>
     </div>
