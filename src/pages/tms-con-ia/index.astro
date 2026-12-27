@@ -1,0 +1,74 @@
+---
+// 26/12/2026 (Hafssa): página de venta para «TMS con IA». El artículo /blog/ia-transporte-como-prepararse/
+// responde a «ia transporte» (informativo) y enlaza aquí; no repetir su contenido.
+// Todo lo que se afirma sale del mapa de funciones de TransGest (apartado ia.*). No prometer rutas
+// optimizadas con IA ni el bot general de WhatsApp: no están listos.
+import FeaturePage from '@components/FeaturePage.astro';
+export const prerender = true;
+
+const tasks = [
+  ['Un pedido que llega por correo', 'Lee el mensaje y sus adjuntos y prepara el pedido. Si todo cuadra, lo crea y te avisa.', 'Revisas lo que no cuadra, o todos si apagas el alta automática.', 'Pro Intelligence'],
+  ['Un pedido que te dictan o te mandan en foto', 'Rellena los campos vacíos del pedido. Lo que ya has escrito no lo toca.', 'Compruebas lo encontrado y completas lo que falte.', 'Pro Intelligence'],
+  ['La factura de un colaborador', 'La lee y propone los viajes a los que corresponde.', 'Decides si la das por buena.', 'Pro Intelligence'],
+  ['Un albarán, un CMR o un ticket', 'Lee los datos de la foto.', 'Los revisas antes de guardarlos.', 'IA básica'],
+  ['Una pregunta sobre tu empresa', 'Trania responde con los datos de tu programa y según los permisos de cada persona.', 'Decides qué hacer con la respuesta.', 'IA básica'],
+];
+---
+<FeaturePage
+ path="/tms-con-ia/"
+ title="TMS potenciado con IA: software de transporte | TransGest"
+ description="TMS potenciado con IA para empresas de transporte que quieren crecer: lee pedidos y albaranes, prepara los datos y responde a tus preguntas. Pide una demo."
+ eyebrow="TMS con IA"
+ h1="TMS potenciado con IA para empresas de transporte"
+ lead="Haz crecer tu empresa sin que crezca el papeleo. TransGest reúne pedidos, tráfico, documentos y facturación, y su IA lee lo que te llega y lo deja preparado."
+ points={['Lee correos, PDF, Word y fotos', 'Nada se factura ni se paga solo', 'En Pro Intelligence, añades camiones sin pagar más']}
+ screen="pedidos"
+ sectionsTitle="Menos copiar datos. Más tiempo para crecer."
+ sections={[
+  { title: 'Pedidos por correo', text: 'La Bandeja IA lee el correo y sus adjuntos y prepara el pedido con cliente, paradas, fechas, peso y precio. Si todo cuadra, lo crea y te avisa; si no, te espera en la bandeja.' },
+  { title: 'Doble lectura', text: 'El programa y la IA leen el mismo documento por separado. Si no coinciden en un peso, una fecha o un precio, ves las dos lecturas y eliges.' },
+  { title: 'Pedidos dictados', text: 'En un pedido nuevo puedes dictar, pegar un texto o subir una foto. Se rellenan los campos vacíos y te dice qué falta.' },
+  { title: 'Aprende de tus correcciones', text: 'Cuando corriges y guardas un pedido leído, lo tiene en cuenta en los siguientes. Lo aprendido se queda en tu empresa.' },
+  { title: 'Trania, tu asistente', text: 'Pregúntale escribiendo o hablando: qué cargas están sin asignar, qué debe un cliente o a qué chófer le caduca el CAP.' },
+  { title: 'Facturas de colaboradores', text: 'Lee la factura del proveedor y propone los viajes que le corresponden, para que compruebes el importe antes de aceptarla.' },
+ ]}
+ planNote="Pro Intelligence, desde 249 € al mes más IVA, incluye toda la IA de esta página, con 1.000 operaciones al mes. En Autónomo, Go y Pro puedes añadir la IA básica: preguntas a Trania y lectura de albaranes."
+ faqs={[
+  { question: '¿Qué es un TMS con IA?', answer: 'Es un programa de gestión de transporte (TMS) que, además de llevar pedidos, tráfico, documentos y facturas, usa inteligencia artificial para leer lo que llega por escrito, preparar los datos y responder preguntas sobre la operativa.' },
+  { question: '¿La IA crea los pedidos sin que nadie los mire?', answer: 'Tú eliges. Con el alta automática, crea los pedidos que llegan por correo cuando todos los datos cuadran y te avisa; los que tienen datos dudosos o lecturas que no coinciden se quedan en la bandeja esperando a una persona. Si la apagas, revisas todos antes de crearlos.' },
+  { question: '¿Puede equivocarse?', answer: 'Sí, como cualquier lectura automática. Por eso TransGest compara la lectura del programa con la de la IA, te enseña las diferencias y deja la decisión en tus manos. En la demo podemos probarlo con un pedido tuyo sin datos personales.' },
+  { question: '¿En qué tarifa está la IA?', answer: 'Toda la IA está incluida en Pro Intelligence. En Autónomo, Go y Pro se puede añadir la IA básica, con preguntas a Trania y lectura de albaranes. La Bandeja IA de pedidos es solo de Pro Intelligence.' },
+  { question: '¿Sustituye a la persona de tráfico?', answer: 'No. Quita trabajo de copiar y buscar. A quién asignar un viaje, qué precio dar o cómo resolver una incidencia lo sigue decidiendo tu equipo.' },
+ ]}
+ related={[
+  { href: '/blog/ia-transporte-como-prepararse/', label: 'IA en el transporte: cómo prepararse' },
+  { href: '/transgest/', label: 'TransGest por dentro' },
+  { href: '/programa-gestion-transporte-pymes/', label: 'Programa para pymes de transporte' },
+  { href: '/transgest/precios/', label: 'Precios de TransGest' },
+ ]}
+ closingTitle="Que crezca tu empresa, no el papeleo."
+>
+ <section class="section" aria-labelledby="ia-tareas">
+  <div class="section-heading"><p class="eyebrow">Quién hace qué</p><h2 id="ia-tareas">La IA prepara. Tú decides.</h2></div>
+  <table class="ia-tasks">
+   <thead><tr><th scope="col">Qué llega</th><th scope="col">Qué hace la IA</th><th scope="col">Qué haces tú</th><th scope="col">Dónde está</th></tr></thead>
+   <tbody>{tasks.map(([task, ai, person, plan]) => <tr><th scope="row">{task}</th><td data-label="La IA">{ai}</td><td data-label="Tú">{person}</td><td data-label="Dónde está">{plan}</td></tr>)}</tbody>
+  </table>
+ </section>
+</FeaturePage>
+<style>
+ .ia-tasks{width:100%;border-collapse:collapse;text-align:left}
+ .ia-tasks th,.ia-tasks td{padding:18px 20px 18px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+ .ia-tasks thead th{font-size:13px;font-weight:500;color:var(--muted)}
+ .ia-tasks tbody th{font-weight:600;width:26%}
+ .ia-tasks td:last-child{white-space:nowrap;padding-right:0}
+ @media (max-width:820px){
+  .ia-tasks thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ia-tasks,.ia-tasks tbody,.ia-tasks tr,.ia-tasks th,.ia-tasks td{display:block;width:auto}
+  .ia-tasks tr{padding:18px 0;border-bottom:1px solid var(--line)}
+  .ia-tasks tbody th,.ia-tasks td{border:0;padding:0 0 8px;width:auto}
+  .ia-tasks td{display:grid;grid-template-columns:88px 1fr;gap:12px}
+  .ia-tasks td::before{content:attr(data-label);color:var(--muted);font-size:14px}
+  .ia-tasks td:last-child{white-space:normal}
+ }
+</style>

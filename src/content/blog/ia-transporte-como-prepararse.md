@@ -3,6 +3,7 @@ title: "IA en el transporte por carretera: qué cambia y cómo preparar tu empre
 seoTitle: "IA en el transporte: cómo preparar tu empresa (2026)"
 description: "Qué puede hacer hoy la IA en una empresa de transporte, qué no está maduro y cómo prepararse en 4 pasos: digitalizar, ordenar datos, automatizar y aplicar IA."
 pubDate: 2026-11-26
+updatedDate: 2026-12-26
 author: "Gauna"
 category: "tecnologia"
 tags: ["inteligencia artificial", "IA logística", "automatización", "transporte", "TMS"]
@@ -101,4 +102,4 @@ La versión **Pro Intelligence** incorpora **Trania**, la IA de TransGest: un as
 
 Las decisiones siguen siendo de las personas: Trania no factura, no paga, no firma ni compromete precios por su cuenta, y todo lo que hace queda registrado.
 
-Puedes ver qué incluye cada tarifa y su precio en la [página de precios de TransGest](/transgest/precios/).
+En la página del [TMS con IA](/tms-con-ia/) explicamos tarea por tarea qué hace la IA, qué revisas tú y en qué tarifa está. Puedes ver qué incluye cada tarifa y su precio en la [página de precios de TransGest](/transgest/precios/).

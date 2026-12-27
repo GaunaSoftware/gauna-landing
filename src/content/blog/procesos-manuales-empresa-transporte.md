@@ -66,7 +66,7 @@ El DeCA, el CMR o la orden de carga piden cargador, origen, destino, mercancía,
 
 A final de mes alguien repasa servicio por servicio qué está entregado, qué tiene albarán y qué falta por facturar. Es lento y siempre se escapa algo.
 
-**Cómo eliminarlo:** que el sistema muestre en una lista lo entregado y no facturado, lo que falta por documentar y lo que se puede facturar ya. La revisión pasa de buscar a decidir.
+**Cómo eliminarlo:** que el sistema muestre en una lista lo entregado y no facturado, lo que falta por documentar y lo que se puede facturar ya. La revisión pasa de buscar a decidir. Así funciona la [facturación para empresas de transporte](/facturacion-verifactu-transporte/) en TransGest.
 
 ¿Quieres verlo con un viaje de tu empresa? [Pide una demo](/solicitar-demo/) y revisamos juntos qué tareas manuales puedes quitar primero.
 
