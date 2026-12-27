@@ -924,3 +924,14 @@ body.rd-page .storefront .tg-cap-go{margin:0;padding:0;text-decoration:underline
  .rd-ia-pedido dl>div{grid-template-columns:6rem 1fr;font-size:16px}
 }
 .storefront #planes .small-print,.planner-page .small-print{color:var(--rd-muted)}
+
+/* Dos excepciones aprobadas por Hafssa (28/12/2026): el color de la portada señala los dos programas,
+   y en /transgest/ las siete preguntas van desplegables para no dejar un bloque largo de texto. */
+.storefront.rd .rd-hero2 h1 em{font-style:normal;color:#f1c56f}
+body.rd-page .storefront .tg-faq details{padding:0;border-bottom:1px solid var(--rd-line)}
+body.rd-page .storefront .tg-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:18px;font-weight:500;line-height:1.4;color:var(--rd-ink)}
+body.rd-page .storefront .tg-faq summary::-webkit-details-marker{display:none}
+body.rd-page .storefront .tg-faq summary::after{content:"+";align-self:flex-start;color:var(--rd-forest);transition:transform .2s var(--rd-ease)}
+body.rd-page .storefront .tg-faq details[open] summary::after{transform:rotate(45deg)}
+body.rd-page .storefront .tg-faq details p{margin:0;padding:0 48px 24px 0;font-size:16px;line-height:1.65}
+@media (prefers-reduced-motion:reduce){body.rd-page .storefront .tg-faq summary::after{transition:none}}

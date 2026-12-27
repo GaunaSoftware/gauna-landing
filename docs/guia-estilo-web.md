@@ -14,9 +14,9 @@ El código vive en `src/styles/redesign.css` (cargado en `BaseLayout`, activo en
 
 - Etiqueta pequeña encima de un título que ya se entiende.
 - Flecha al final de los enlaces. Solo se queda «← Volver» cuando de verdad vuelve.
-- Degradados ni halos de luz detrás de la portada; palabra del titular en otro color.
+- Degradados ni halos de luz detrás de la portada; palabra del titular en otro color. Excepción: «transporte» y «almacenes» en la portada, porque señalan los dos programas.
 - Pasos 1, 2, 3 en cajas iguales: se cuenta en prosa, con un ejemplo o con la pantalla.
-- Preguntas frecuentes en acordeón: la respuesta va a la vista y, si se puede, donde aparece la duda.
+- Preguntas frecuentes en acordeón: la respuesta va a la vista y, si se puede, donde aparece la duda. Excepción: /transgest/, donde son siete seguidas y van desplegables.
 - Datos separados por puntos medios: se escribe la frase.
 - Letra monoespaciada, y colores de fábrica de Tailwind (`slate`, `teal`, `amber`…).
 - Pie en columnas de enlaces.
@@ -34,7 +34,7 @@ Los verdes principales son de la marca y no se cambian. Los secundarios pueden a
 | `--rd-teal` | `#0f766e` | Puntos y detalles secundarios |
 | `--rd-mint` | `#dcebe3` | Fondos suaves (tarjeta ancha del mapa, demo, chips «Datos demo») |
 | `--rd-amber` | `#c8891f` | Acento: etiqueta «Recomendado», botón de Pro Intelligence, foco del teclado |
-| `#f1c56f` | dorado claro | Enlaces sobre fondo oscuro |
+| `#f1c56f` | dorado claro | Enlaces sobre fondo oscuro y las dos palabras de la portada |
 | `--rd-amber-soft` | `#f4e6c9` | Etiquetas «módulo» |
 | `--rd-bg` | `#f7f9f8` | Fondo de página: blanco con un toque de verde (sin sepia ni papel cálido) |
 | `--rd-surface` | `#ffffff` | Tarjetas y paneles |
@@ -62,7 +62,7 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 - **Etiquetas de estado**: lo único con forma de píldora («Ejemplo», «módulo», «Recomendado»).
 - **Listas**: filas separadas por líneas finas (`.filas`), sin números ni cajas.
 - **Pestañas**: lista a la izquierda con línea verde bajo la activa y panel con captura a la derecha; en móvil se deslizan en horizontal. Sin JavaScript se ven todos los paneles.
-- **Preguntas frecuentes**: pregunta y respuesta a la vista (`.duda`); se conserva el JSON-LD.
+- **Preguntas frecuentes**: pregunta y respuesta a la vista (`.duda`), salvo en /transgest/ (`details`); se conserva el JSON-LD.
 - **Cabecera**: TransGest y Planner junto al logotipo, más grandes, y el resto detrás de una línea; a la derecha solo «Acceso clientes» y «Demo gratuita» (el teléfono está en el pie y en WhatsApp).
 - **Pie**: fondo tinta, enlaces en filas por grupo. No se quita ninguno: Google los usa.
 
