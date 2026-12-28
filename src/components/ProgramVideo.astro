@@ -1,0 +1,71 @@
+---
+// Vídeo corto o foto de una pantalla real del programa, grabado con una empresa inventada (28/12/2026).
+// La foto va siempre debajo: se ve sin JavaScript, con «reducir movimiento» y mientras carga el vídeo.
+// El vídeo no se descarga hasta que la persona llega a él. En móvil hay otra grabación, con la vista de móvil.
+interface Props {
+  /** Nombre de los archivos en /media/programa/: {name}.mp4, {name}.webp y, si hay, {name}-movil.* */
+  name: string;
+  title: string; text: string; screen: string;
+  /** Qué se ve, para quien no puede verlo. */
+  alt: string;
+  width: number; height: number;
+  product?: string; video?: boolean; mobile?: boolean; phone?: boolean;
+}
+const { name, title, text, screen, alt, width, height, product = 'TransGest', video = true, mobile = true, phone = false } = Astro.props;
+const base = `/media/programa/${name}`;
+---
+<section class:list={['section', 'pv', phone && 'pv-phone', mobile && 'pv-mobile']}>
+  <div class="pv-copy"><h2>{title}</h2><p>{text}</p></div>
+  <figure class="mock-window pv-window">
+    <div class="mock-bar"><span>{product} / <b>{screen}</b></span><span class="mock-chip">Datos inventados</span></div>
+    <div class="pv-frame" style={`--pv-ratio:${width}/${height}`}>
+      <picture>
+        {mobile && <source media="(max-width:640px)" srcset={`${base}-movil.webp`} />}
+        <img src={`${base}.webp`} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+      </picture>
+      {video && <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-pv={`${base}.mp4`} data-pv-mobile={mobile ? `${base}-movil.mp4` : undefined}></video>}
+    </div>
+    {video && <button type="button" class="pv-toggle" hidden aria-label={`Reproducir el vídeo: ${screen}`} data-screen={screen}>Reproducir</button>}
+  </figure>
+</section>
+<script>
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData === true;
+  document.querySelectorAll<HTMLVideoElement>('video[data-pv]').forEach((video) => {
+    const button = video.closest('figure')!.querySelector<HTMLButtonElement>('.pv-toggle')!;
+    // Si la persona lo para, no vuelve a arrancar solo.
+    let wanted = !quiet;
+    const paint = () => {
+      const on = !video.paused;
+      button.textContent = on ? 'Pausar' : 'Reproducir';
+      button.setAttribute('aria-label', `${on ? 'Pausar' : 'Reproducir'} el vídeo: ${button.dataset.screen}`);
+    };
+    const play = () => {
+      if (!video.src) video.src = (video.dataset.pvMobile && matchMedia('(max-width:640px)').matches ? video.dataset.pvMobile : video.dataset.pv)!;
+      video.play().catch(paint);
+    };
+    video.addEventListener('playing', () => { video.classList.add('is-on'); paint(); });
+    video.addEventListener('pause', paint);
+    button.hidden = false;
+    button.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { if (wanted) play(); } else if (!video.paused) video.pause();
+    }, { threshold: 0.35 }).observe(video);
+  });
+</script>
+<style is:global>
+ .pv{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,64px);align-items:center}
+ .storefront .pv .pv-copy p{margin:16px 0 0;max-width:44ch;font-size:17px;line-height:1.6;color:var(--rd-muted,#56625c)}
+ .pv-window{margin:0;position:relative}
+ .pv .mock-bar .mock-chip{display:inline}
+ .pv-frame{position:relative;aspect-ratio:var(--pv-ratio);background:#f7f9f8}
+ .pv-frame img,.pv-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+ .pv-frame video{opacity:0}.pv-frame video.is-on{opacity:1}
+ .pv-toggle{display:block;width:100%;min-height:44px;border:0;border-top:1px solid var(--rd-line,#dbe3df);background:#fff;color:var(--rd-forest,#0b4b3c);font-size:14px;font-weight:500;cursor:pointer}
+ .pv-toggle[hidden]{display:none}
+ .pv-toggle:hover{background:var(--rd-sunk,#edf2ef)}
+ .pv-toggle:focus-visible{outline:3px solid var(--rd-amber,#c8891f);outline-offset:-3px}
+ .pv-phone{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pv-phone .pv-window{width:min(100%,330px);justify-self:center}
+ @media (max-width:820px){.pv,.pv-phone{grid-template-columns:minmax(0,1fr)}}
+ @media (max-width:640px){.pv-mobile .pv-window{width:min(100%,360px);justify-self:center}.pv-mobile .pv-frame{aspect-ratio:1/2}}
+</style>

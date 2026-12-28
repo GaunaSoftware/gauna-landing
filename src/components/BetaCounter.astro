@@ -12,12 +12,12 @@ const status = await getBetaStatus();
 
 {variant === 'compact' && (
   <div
-    class:list={['beta-counter inline-flex items-center gap-2.5 px-4 py-2 bg-amber-100 border border-amber-200 rounded-full text-sm font-medium text-amber-900', className]}
+    class:list={['beta-counter inline-flex items-center gap-2.5 px-4 py-2 bg-ambar-100 border border-ambar-200 rounded-full text-sm font-medium text-ambar-900', className]}
     data-beta-counter="compact"
   >
     <span class="relative flex w-2.5 h-2.5">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ambar-500 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-ambar-500"></span>
     </span>
     {status.isBetaOpen ? (
       <span>Solo quedan <strong data-spots-remaining>{status.spotsRemaining}</strong> de <span data-total-spots>{status.totalSpots}</span> plazas beta</span>
@@ -29,38 +29,37 @@ const status = await getBetaStatus();
 
 {variant === 'large' && (
   <div
-    class:list={['beta-counter bg-white border border-slate-200 rounded-xl p-6', className]}
+    class:list={['beta-counter bg-white border border-tinta-200 rounded-xl p-6', className]}
     data-beta-counter="large"
   >
     <div class="flex items-center justify-between mb-4">
-      <span class="eyebrow">Programa Beta Tester</span>
       {status.isBetaOpen ? (
-        <span class="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700">
-          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ambar-700">
+          <span class="w-2 h-2 rounded-full bg-ambar-500 animate-pulse"></span>
           Abierto
         </span>
       ) : (
-        <span class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500">
-          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span class="inline-flex items-center gap-1.5 text-sm font-medium text-tinta-500">
+          <span class="w-2 h-2 rounded-full bg-tinta-400"></span>
           Cerrado
         </span>
       )}
     </div>
 
     <div class="flex items-baseline gap-2 mb-4">
-      <span class="text-5xl font-medium text-slate-900" data-spots-remaining>{status.spotsRemaining}</span>
-      <span class="text-lg text-slate-500">de <span data-total-spots>{status.totalSpots}</span> plazas</span>
+      <span class="text-5xl font-medium text-tinta-900" data-spots-remaining>{status.spotsRemaining}</span>
+      <span class="text-lg text-tinta-500">de <span data-total-spots>{status.totalSpots}</span> plazas</span>
     </div>
 
-    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-3">
+    <div class="w-full bg-tinta-100 rounded-full h-2 overflow-hidden mb-3">
       <div
-        class="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full transition-all duration-1000"
+        class="bg-ambar-500 h-full rounded-full transition-all duration-1000"
         style={`width: ${status.spotsFilledPercent}%`}
         data-spots-bar
       ></div>
     </div>
 
-    <p class="text-sm text-slate-600" data-spots-label>
+    <p class="text-sm text-tinta-600" data-spots-label>
       {status.isBetaOpen
         ? `Únete antes de que se agoten. ${betaConfig.freeYears} años de licencia gratuita.`
         : `Las ${status.totalSpots} plazas iniciales están cubiertas. Puedes apuntarte a la lista de espera general.`}

@@ -1,5 +1,6 @@
 ---
 import FeaturePage from '@components/FeaturePage.astro';
+import ProgramVideo from '@components/ProgramVideo.astro';
 export const prerender = true;
 ---
 <FeaturePage
@@ -35,4 +36,9 @@ export const prerender = true;
   { href: '/software-gestion-flotas/', label: 'Gestión de flotas de camiones' },
   { href: '/transgest/precios/', label: 'Precios de TransGest' },
  ]}
-/>
+>
+ <ProgramVideo name="app-chofer" width={500} height={1000} screen="App del chófer" phone mobile={false}
+  title="Un paso cada vez."
+  text="El chófer empieza la jornada, comienza el viaje y avisa de que ha llegado. Al cargar, la app le enseña los bultos y los kilos del pedido para que diga si son esos."
+  alt="App del chófer de TransGest en el paso de carga: pregunta si los bultos y los kilos cargados son correctos." />
+</FeaturePage>

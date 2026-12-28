@@ -6,6 +6,7 @@
 // Confirmado por la dueña (06/12/2026): avisos de caducidad de todos los documentos de la flota y del chófer;
 // integración con los GPS Movildata, 4GFlota y Geotab.
 import FeaturePage from '@components/FeaturePage.astro';
+import ProgramVideo from '@components/ProgramVideo.astro';
 export const prerender = true;
 ---
 <FeaturePage
@@ -42,4 +43,9 @@ export const prerender = true;
   { href: '/programa-gestion-transporte-pymes/', label: 'Programa para pymes de transporte' },
   { href: '/transgest/precios/', label: 'Precios de TransGest' },
  ]}
-/>
+>
+ <ProgramVideo name="flota" width={1200} height={840} screen="Gestión de vehículos" video={false}
+  title="Toda la flota en una lista."
+  text="Cada camión con su conductor, su remolque y sus kilómetros. Las fechas de ITV y de seguro que están cerca salen en otro color, para que no se te pasen."
+  alt="Lista de vehículos de TransGest con matrícula, conductor, remolque, kilómetros, ITV y seguro de cada camión." />
+</FeaturePage>

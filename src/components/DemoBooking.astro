@@ -5,4 +5,4 @@ interface Props { label?: string; class?: string; }
 const { label = 'Elegir día y hora en el calendario', class: className = 'button secondary' } = Astro.props;
 const url = demoBookingUrl();
 ---
-{url && <a class={className} href={url} target="_blank" rel="noopener noreferrer" data-demo-booking>{label} <span aria-hidden="true">↗</span></a>}
+{url && <a class={className} href={url} target="_blank" rel="noopener noreferrer" data-demo-booking>{label}</a>}

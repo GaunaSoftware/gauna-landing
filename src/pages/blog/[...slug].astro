@@ -115,7 +115,7 @@ const escapeHtml = (value: string) =>
 const faqText = (answer: string) => answer.replace(faqLink, '$1');
 const faqHtml = (answer: string) =>
   escapeHtml(answer).replace(faqLink, (_, label, href) =>
-    `<a href="${href}" class="font-medium text-teal-700 underline hover:text-teal-800">${label}</a>`);
+    `<a href="${href}" class="font-medium text-bosque-700 underline hover:text-bosque-800">${label}</a>`);
 const faqs = post.data.faq;
 
 const articleSchema = [
@@ -169,7 +169,7 @@ const articleSchema = [
   <article class="py-16 md:py-20">
     <div class="container-g">
       <div class="max-w-prose mx-auto">
-        <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-teal-600 mb-8">
+        <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm text-tinta-500 hover:text-bosque-600 mb-8">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
@@ -177,24 +177,14 @@ const articleSchema = [
         </a>
 
         <header class="mb-10">
-          <div class="flex flex-wrap items-center gap-3 text-sm text-slate-500 mb-6">
-            <time datetime={published}>
-              {post.data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </time>
-            <span>·</span>
-            <span>{post.data.author}</span>
-            {post.data.updatedDate && (
-              <>
-                <span>·</span>
-                <span>Actualizado {post.data.updatedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-              </>
-            )}
-          </div>
+          <p class="text-sm text-tinta-600 mb-6">
+            Publicado el <time datetime={published}>{post.data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</time> por {post.data.author}{post.data.updatedDate && <> y actualizado el {post.data.updatedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</>}.
+          </p>
 
-          <h1 class="text-display-sm md:text-display-md font-medium text-slate-900 leading-tight">
+          <h1 class="text-display-sm md:text-display-md font-medium text-tinta-900 leading-tight">
             {post.data.title}
           </h1>
-          <p class="text-xl text-slate-600 mt-6 leading-relaxed">
+          <p class="text-xl text-tinta-600 mt-6 leading-relaxed">
             {post.data.description}
           </p>
         </header>
@@ -205,16 +195,10 @@ const articleSchema = [
 
         {faqs.length > 0 && (
           <section id="preguntas-frecuentes" aria-labelledby="article-faq-title" class="mt-14">
-            <h2 id="article-faq-title" class="text-2xl font-medium leading-tight text-slate-900">Preguntas frecuentes</h2>
-            <div class="mt-6 space-y-3">
+            <h2 id="article-faq-title" class="text-2xl font-medium leading-tight text-tinta-900">Preguntas frecuentes</h2>
+            <div class="dudas mt-6">
               {faqs.map((faq) => (
-                <details class="group rounded-xl border border-slate-200 bg-white">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium text-slate-900">
-                    <span>{faq.q}</span>
-                    <span class="text-teal-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                  </summary>
-                  <p class="px-5 pb-5 leading-relaxed text-slate-600" set:html={faqHtml(faq.a)} />
-                </details>
+                <div class="duda"><h3>{faq.q}</h3><p set:html={faqHtml(faq.a)} /></div>
               ))}
             </div>
           </section>
@@ -222,27 +206,26 @@ const articleSchema = [
 
         {relatedPosts.length > 0 && (
           <nav aria-labelledby="article-related-title" class="mt-14 article-related">
-            <h2 id="article-related-title" class="text-2xl font-medium leading-tight text-slate-900">Sigue leyendo</h2>
+            <h2 id="article-related-title" class="text-2xl font-medium leading-tight text-tinta-900">Sigue leyendo</h2>
             <ul class="mt-6 grid gap-3">
               {relatedPosts.map((related) => (
-                <li><a href={`/blog/${related.slug}/`} class="block rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-teal-600"><span class="block font-medium text-slate-900">{related.data.title}</span><span class="mt-1 block text-sm leading-relaxed text-slate-600">{related.data.description}</span></a></li>
+                <li><a href={`/blog/${related.slug}/`} class="block rounded-xl border border-tinta-200 bg-white p-5 transition-colors hover:border-bosque-600"><span class="block font-medium text-tinta-900">{related.data.title}</span><span class="mt-1 block text-sm leading-relaxed text-tinta-600">{related.data.description}</span></a></li>
               ))}
             </ul>
           </nav>
         )}
 
-        <div class="mt-16 pt-10 border-t border-slate-200">
+        <div class="mt-16 pt-10 border-t border-tinta-200">
           {nextStep ? (
-            <aside aria-labelledby="article-next-step-title" class="rounded-2xl border border-teal-100 bg-teal-50 p-6 md:p-8">
-              <p class="text-xs font-medium uppercase tracking-widest text-teal-700">Llévalo a tu operativa</p>
-              <h2 id="article-next-step-title" class="mt-3 text-2xl font-medium leading-tight text-slate-900">{nextStep.title}</h2>
-              <p class="mt-4 leading-relaxed text-slate-700">{nextStep.description}</p>
-              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <aside aria-labelledby="article-next-step-title" class="rounded-2xl border border-bosque-100 bg-bosque-50 p-6 md:p-8">
+              <h2 id="article-next-step-title" class="mt-3 text-2xl font-medium leading-tight text-tinta-900">{nextStep.title}</h2>
+              <p class="mt-4 leading-relaxed text-tinta-700">{nextStep.description}</p>
+              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
                 <a href="/solicitar-demo/" class="btn-primary text-center">Solicitar una demo</a>
-                <a href={nextStep.productHref} class="btn-secondary text-center">{nextStep.productLabel}</a>
+                <a href={nextStep.productHref} class="btn-texto">{nextStep.productLabel}</a>
               </div>
               <p class="mt-5 text-sm">
-                <a href={nextStep.resourceHref} class="font-medium text-teal-700 underline hover:text-teal-800">{nextStep.resourceLabel}</a>
+                <a href={nextStep.resourceHref} class="font-medium text-bosque-700 underline hover:text-bosque-800">{nextStep.resourceLabel}</a>
               </p>
             </aside>
           ) : (

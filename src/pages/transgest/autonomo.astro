@@ -101,30 +101,29 @@ const schema = [
   <section class="py-20 md:py-28 bg-white">
     <div class="container-g grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       <div class="lg:col-span-7">
-        <span class="eyebrow">TransGest Autónomo</span>
-        <h1 class="mt-4 text-display-md md:text-display-lg font-medium text-slate-900 leading-tight">Tu camión, tus viajes y tus facturas, en el móvil.</h1>
-        <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-600">Para autónomos del transporte con hasta 3 vehículos. Lo esencial de TransGest, listo para empezar hoy, sin demo y sin puesta en marcha.</p>
+        <h1 class="mt-4 text-display-md md:text-display-lg font-medium text-tinta-900 leading-tight">Tu camión, tus viajes y tus facturas, en el móvil.</h1>
+        <p class="mt-6 text-lg md:text-xl leading-relaxed text-tinta-600">Para autónomos del transporte con hasta 3 vehículos. Lo esencial de TransGest, listo para empezar hoy, sin demo y sin puesta en marcha.</p>
         <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
           {includes.map((item) => (
-            <li class="flex items-start gap-2 text-sm text-slate-700">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <li class="flex items-start gap-2 text-sm text-tinta-700">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-bosque-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
-      <article id="precio-autonomo" class="lg:col-span-5 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 class="text-2xl font-semibold text-slate-900">TransGest Autónomo</h2>
+      <article id="precio-autonomo" class="lg:col-span-5 scroll-mt-24 rounded-2xl border border-tinta-200 bg-white p-6">
+        <h2 class="text-2xl font-semibold text-tinta-900">TransGest Autónomo</h2>
         <div class="tariff-details">
           <p class="tariff-monthly">{monthly} <span>/mes + IVA</span></p>
-          <p>o {annual} /año + IVA · un {annualSaving} % menos</p>
+          <p>o {annual} /año + IVA, un {annualSaving} % menos</p>
           <p>Total con IVA: {money(vatBreakdown(plan.monthly).total)} /mes</p>
         </div>
-        <ul class="mt-6 space-y-3 text-sm text-slate-600">
+        <ul class="mt-6 space-y-3 text-sm text-tinta-600">
           {limits.map((item) => <li>{item}</li>)}
         </ul>
-        <a href="/transgest/contratar/?plan=autonomo" data-plan="Autónomo" class="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">Contratar</a>
-        <p class="mt-3 text-xs text-slate-500">Sin permanencia. Tarjeta o domiciliación bancaria, con pago seguro de Stripe.</p>
+        <a href="/transgest/contratar/?plan=autonomo" data-plan="Autónomo" class="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-bosque-700 px-5 py-3 text-sm font-semibold text-white hover:bg-bosque-800 transition-colors">Contratar</a>
+        <p class="mt-3 text-xs text-tinta-500">Sin permanencia. Tarjeta o domiciliación bancaria, con pago seguro de Stripe.</p>
       </article>
     </div>
   </section>
@@ -134,21 +133,14 @@ const schema = [
     <a class="button secondary" href="/transgest/precios/">Ver todas las tarifas</a>
   </section>
 
-  <section id="faq" class="py-16 md:py-24 bg-slate-50">
+  <section id="faq" class="py-16 md:py-24 bg-tinta-50">
     <div class="container-g grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
       <div class="lg:col-span-4">
-        <span class="eyebrow">Preguntas frecuentes</span>
-        <h2 class="mt-3 text-display-sm font-medium text-slate-900 leading-tight">Lo que suele preguntar un autónomo.</h2>
+        <h2 class="mt-3 text-display-sm font-medium text-tinta-900 leading-tight">Lo que suele preguntar un autónomo.</h2>
       </div>
-      <div class="lg:col-span-8 space-y-3">
+      <div class="lg:col-span-8 dudas">
         {faqs.map((faq) => (
-          <details class="group rounded-xl border border-slate-200 bg-white">
-            <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 font-medium text-slate-900">
-              <span>{faq.question}</span>
-              <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-            </summary>
-            <div class="px-5 pb-5 leading-relaxed text-slate-600">{faq.answer}</div>
-          </details>
+          <div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>
         ))}
       </div>
     </div>

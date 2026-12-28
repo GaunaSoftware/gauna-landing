@@ -23,7 +23,7 @@ const schema = [
 <BaseLayout title={title} description={description} canonical="/herramientas/clausula-gasoleo/" schema={schema} storefront="product">
  <div class="storefront sales">
   <section class="section">
-   <div class="section-heading"><p class="eyebrow"><a href="/herramientas/">Herramientas gratuitas</a></p><h1>Calculadora de la cláusula de gasóleo</h1><p>Calcula cuánto sube o baja el precio de un porte por la variación del gasóleo, con la fórmula vigente desde el Real Decreto-ley 9/2026.</p></div>
+   <div class="section-heading"><p class="miga"><a href="/herramientas/">Herramientas gratuitas</a></p><h1>Calculadora de la cláusula de gasóleo</h1><p>Calcula cuánto sube o baja el precio de un porte por la variación del gasóleo, con la fórmula vigente desde el Real Decreto-ley 9/2026.</p></div>
    <div class="tool">
     <form class="tool-form" id="fuel-form" novalidate>
      <fieldset><legend>El porte</legend>
@@ -73,7 +73,7 @@ const schema = [
    <div class="sales-actions"><a class="button" href="/solicitar-demo/">Solicitar demo gratuita</a></div>
   </section>
 
-  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>Sobre la cláusula de gasóleo.</h2></div>{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+  <section id="faq" class="section faq-section"><div class="section-heading"><h2>Sobre la cláusula de gasóleo.</h2></div>{faqs.map((faq) => <div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
  </div>
 </BaseLayout>
 <script>

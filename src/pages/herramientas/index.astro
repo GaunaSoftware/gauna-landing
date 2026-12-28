@@ -10,8 +10,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
 <BaseLayout title={title} description={description} canonical="/herramientas/" schema={schema} storefront="product">
  <div class="storefront sales">
   <section class="section">
-   <div class="section-heading"><p class="eyebrow">Gratis y sin registro</p><h1>Herramientas para empresas de transporte</h1><p>Calculadoras para el día a día del transporte por carretera. Hechas por el equipo de TransGest.</p></div>
-   <div class="extras-grid">{FREE_TOOLS.map((tool) => <a class="module-card" href={tool.href}><h2 style="font-size:20px;letter-spacing:-.02em">{tool.title}</h2><p>{tool.text}</p></a>)}</div>
+   <div class="section-heading"><h1>Herramientas para empresas de transporte</h1><p>Calculadoras para el día a día del transporte por carretera. Hechas por el equipo de TransGest.</p></div>
+   <div class="filas">{FREE_TOOLS.map((tool) => <article><h2><a class="enlace" href={tool.href}>{tool.title}</a></h2><p>{tool.text}</p></article>)}</div>
   </section>
   <section class="section tools-notes" aria-labelledby="tools-notes-title">
    <div class="section-heading"><h2 id="tools-notes-title">Cómo usar estas calculadoras</h2></div>
@@ -20,6 +20,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
     <p>Cada calculadora explica la fórmula y la norma en la que se basa (por ejemplo, el Reglamento (CE) 561/2006 para los tiempos de conducción o la Orden FOM/1882/2012 para la cláusula de gasóleo). Los resultados son orientativos: para una decisión con consecuencias legales o económicas, contrasta el cálculo con tu asesor o con la normativa vigente.</p>
    </div>
   </section>
-  <section class="closing-cta"><div class="wrap"><h2>¿Y si todo esto lo hiciera tu programa?</h2><p>TransGest calcula costes, márgenes y documentación de cada viaje sin hojas de cálculo.</p><div class="sales-actions"><a class="button light" href="/solicitar-demo/">Pedir demo gratuita <span aria-hidden="true">→</span></a></div></div></section>
+  <section class="closing-cta"><div class="wrap"><h2>¿Y si todo esto lo hiciera tu programa?</h2><p>TransGest calcula costes, márgenes y documentación de cada viaje sin hojas de cálculo.</p><div class="sales-actions"><a class="button light" href="/solicitar-demo/">Pedir demo gratuita</a></div></div></section>
  </div>
 </BaseLayout>

@@ -22,7 +22,8 @@ const unchangedFiles = {
   // Demo: email o teléfono, número de vehículos y página de origen (cambios SEO del 23/11/2026, PR pendiente de revisión).
   // Leads de demo y contacto también a HubSpot, con página de origen en contacto (06/12/2026, PR pendiente de revisión).
   'src/pages/api/contact.ts': '45ad0b48eab5e577e51269b76b852eeb5cc634a4',
-  'src/pages/contacto.astro': '8ef4f1aa48968f7407c826f6bd6ca63e4128cf27',
+  // Paleta propia y cambios de aspecto (pedido por Hafssa el 27/12/2026); formulario y envío no cambian.
+  'src/pages/contacto.astro': '7bdfd57c25945bac5f825d4754c364e6f323f1d4',
   // Approved post-deadline DeCA update and contextual albaranes link (2026-10-18).
   // Enlace «nuevo DeCA 2026» hacia /deca-2026/ (autorizado el 27/11/2026, PR pendiente de revisión).
   'src/content/blog/que-es-deca-transporte.md': '1f5401630729d2997d38e5054b596848103f2ad5',
@@ -170,11 +171,12 @@ test('the measurement foundation does not install trackers or read forms/storage
 });
 
 // Formulario y script de la demo actualizados el 23/11/2026 (menos campos y página de origen).
+// 27/12/2026: en el formulario solo cambian las clases de color (paleta propia, pedido por Hafssa el 27/12/2026).
 test('demo visual redesign preserves all SEO, form fields and submission logic',()=>{
  const demo=read('src/pages/solicitar-demo.astro');
  const sha=value=>createHash('sha256').update(value.replaceAll('\r\n','\n')).digest('hex');
  assert.equal(sha(demo.match(/const pageTitle[\s\S]*?\n---/)[0]),'63331939402bf10729b72572e27c91b1ada64b60f0478d7badbd6492fa9a4209','seo');
- assert.equal(sha(demo.match(/<form id="demo-form"[\s\S]*?<\/form>/)[0]),'a8b3a2ce9536311c7c2401646ae3451ba11029512bb78d0df99e445d47ba5ace','form');
+ assert.equal(sha(demo.match(/<form id="demo-form"[\s\S]*?<\/form>/)[0]),'72f5e0622a48892cb00f82ffe379b66c0e32c7a87cb69bda24cf45c6c126c1d7','form');
  assert.equal(sha(demo.match(/<script>[\s\S]*?<\/script>/)[0]),'5d15842279a29279fcfdde1e1c9bc26a9532b74bf888e460d20249d2bc2be703','script');
  assert.match(demo,/storefront="product"/);
 });

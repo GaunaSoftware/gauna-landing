@@ -49,7 +49,7 @@ const tasks = [
  closingTitle="Que crezca tu empresa, no el papeleo."
 >
  <section class="section" aria-labelledby="ia-tareas">
-  <div class="section-heading"><p class="eyebrow">Quién hace qué</p><h2 id="ia-tareas">La IA prepara. Tú decides.</h2></div>
+  <div class="section-heading"><h2 id="ia-tareas">La IA prepara. Tú decides.</h2></div>
   <table class="ia-tasks">
    <thead><tr><th scope="col">Qué llega</th><th scope="col">Qué hace la IA</th><th scope="col">Qué haces tú</th><th scope="col">Dónde está</th></tr></thead>
    <tbody>{tasks.map(([task, ai, person, plan]) => <tr><th scope="row">{task}</th><td data-label="La IA">{ai}</td><td data-label="Tú">{person}</td><td data-label="Dónde está">{plan}</td></tr>)}</tbody>

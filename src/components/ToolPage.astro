@@ -21,11 +21,11 @@ const schema = [
 <BaseLayout title={title} description={description} canonical={path} schema={schema} storefront="product">
  <div class="storefront sales">
   <section class="section">
-   <div class="section-heading"><p class="eyebrow"><a href="/herramientas/">Herramientas gratuitas</a></p><h1>{h1}</h1><p>{intro}</p></div>
+   <div class="section-heading"><p class="miga"><a href="/herramientas/">Herramientas gratuitas</a></p><h1>{h1}</h1><p>{intro}</p></div>
    <slot />
   </section>
   <section class="section tool-explain"><slot name="explain" /></section>
-  <section id="faq" class="section faq-section"><div class="section-heading"><p class="eyebrow">Preguntas frecuentes</p><h2>{faqTitle}</h2></div>{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
-  <section class="section related-section"><p class="eyebrow">Más herramientas</p><p><a class="button secondary" href="/herramientas/">Ver todas las herramientas gratuitas</a></p></section>
+  <section id="faq" class="section faq-section"><div class="section-heading"><h2>{faqTitle}</h2></div>{faqs.map((faq) => <div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
+  <section class="section related-section"><h2 class="titulo-corto">Más herramientas</h2><p><a class="button secondary" href="/herramientas/">Ver todas las herramientas gratuitas</a></p></section>
  </div>
 </BaseLayout>

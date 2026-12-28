@@ -44,12 +44,11 @@ const schema = [
  <div class="storefront deca-free">
   <section class="wrap deca-free__hero">
    <div class="deca-free__copy">
-    <p class="eyebrow">Gratis · sin tarjeta · 20 DeCA al mes</p>
     <h1>Genera tu DeCA gratis en 2 minutos</h1>
     <p class="lead">Rellena los datos del cliente y del viaje. Cuando el pedido está completo, TransGest crea el documento de control en PDF con código QR, listo para el conductor y para el cliente.</p>
-    <ol class="deca-free__steps">
-     {steps.map(([title, text], i) => <li><span class="number-icon" aria-hidden="true">{i + 1}</span><p><strong>{title}</strong>. {text}</p></li>)}
-    </ol>
+    <div class="deca-free__steps">
+     {steps.map(([title, text]) => <p><strong>{title}.</strong> {text}</p>)}
+    </div>
    </div>
 
    <form id="deca-free-form" class="home-demo-form deca-free__form" novalidate>
@@ -70,7 +69,7 @@ const schema = [
      <label class="consent"><input type="checkbox" name="acepta_condiciones" required /> <span>Acepto el <a href="/aviso-legal/">aviso legal</a> y la <a href="/politica-privacidad/">política de privacidad</a>.</span></label>
      <p class="form-error" role="alert" hidden></p>
      <button type="submit" class="button full" data-submit>Crear cuenta gratis</button>
-     <p class="deca-free__small">Una cuenta gratis por NIF · sin tarjeta · sin permanencia</p>
+     <p class="deca-free__small">Una cuenta gratis por NIF, sin tarjeta y sin permanencia.</p>
     </div>
     <div data-done hidden class="form-done" role="status">
      <p class="form-done-title">Revisa tu correo</p>
@@ -81,19 +80,19 @@ const schema = [
 
   <section class="wrap deca-free__info">
    <div>
-    <p class="eyebrow">Qué incluye el plan gratis</p>
+    <h2 class="titulo-corto">Qué incluye el plan gratis</h2>
     <ul class="feature-list deca-free__list">{includes.map((item) => <li>{item}</li>)}</ul>
    </div>
    <div class="deca-free__more">
-    <p class="eyebrow">Cuando necesites más</p>
+    <h2 class="titulo-corto">Cuando necesites más</h2>
     <p>Pedidos y viajes, facturación con VeriFactu, app del chófer o más de 20 DeCA: pasa a TransGest Autónomo (49 € al mes + IVA) y conservas tus clientes, puntos, colaboradores y DeCA.</p>
     <a class="button secondary small" href="/transgest/autonomo/">Ver TransGest Autónomo</a>
    </div>
   </section>
 
   <section class="wrap deca-free__faq" id="faq">
-   <p class="eyebrow">Preguntas frecuentes</p>
-   {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+   <h2 class="titulo-corto">Preguntas frecuentes</h2>
+   {faqs.map((f) => <div class="duda"><h3>{f.q}</h3><p>{f.a}</p></div>)}
   </section>
  </div>
 </BaseLayout>
@@ -103,11 +102,10 @@ const schema = [
  .deca-free__copy h1{font-size:clamp(40px,5vw,68px)}
  .deca-free__copy .lead{margin-top:22px}
  .deca-free__steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:18px}
- .deca-free__steps li{display:flex;gap:14px;align-items:flex-start}
- .deca-free__steps p{font-size:15px;line-height:1.6;padding-top:6px}
+ .deca-free__steps p{font-size:16px;line-height:1.6}
  .deca-free__steps strong{color:var(--ink);font-weight:600}
  .deca-free__form [data-step]{gap:16px}
- .deca-free__form-title{font-size:26px;letter-spacing:-.035em}
+ .deca-free__form-title{font-size:26px;letter-spacing:-.01em}
  .deca-free__form-lead{font-size:14px;margin-top:-10px}
  .deca-free__wide{grid-column:1/-1}
  .deca-free__hint{margin-top:-4px}
@@ -115,14 +113,8 @@ const schema = [
  .deca-free__info{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
  .deca-free__list{font-size:15px;gap:12px}
  .deca-free__more{background:var(--soft);border-radius:20px;padding:28px;display:grid;gap:16px;align-content:start}
- .deca-free__more .eyebrow{margin-bottom:0}
  .deca-free__more .button{justify-self:start}
  .deca-free__faq{padding-top:40px;padding-bottom:80px;max-width:860px}
- .deca-free__faq details{border-bottom:1px solid var(--line)}
- .deca-free__faq summary{cursor:pointer;padding:18px 0;font-weight:550;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
- .deca-free__faq summary::after{content:'+';color:var(--muted)}
- .deca-free__faq details[open] summary::after{content:'−'}
- .deca-free__faq details p{padding-bottom:18px;line-height:1.7}
  .deca-free .field-grid input[aria-invalid="true"]{border-color:#9b2c2c}
  @media (max-width:900px){
   .deca-free__hero,.deca-free__info{grid-template-columns:1fr;gap:36px}
