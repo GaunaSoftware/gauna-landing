@@ -1,0 +1,99 @@
+---
+// Inscripción al taller gratuito del 30/01/2027. Fuera de buscadores: se llega con el enlace de la invitación.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Turnstile from '@components/Turnstile.astro';
+import Honeypot from '@components/Honeypot.astro';
+import '@/styles/taller-page.css';
+import { TALLER, placeText } from '@/lib/taller.mjs';
+export const prerender = false;
+const program = [
+ ['10:00', 'La IA explicada para una empresa de transporte', 'Qué hace bien, qué hace mal y por qué a veces se inventa cosas.'],
+ ['10:25', 'Practicas con tu móvil', 'Reclamar una factura y resumir una orden de carga.'],
+ ['10:40', 'Que trabaje siempre a tu manera', 'Cómo darle tus normas una sola vez y ponerle límites.'],
+ ['10:50', 'Seguridad', 'Qué no pegar nunca en un chat, contraseñas y correos falsos.'],
+ ['11:10', 'Un pedido de principio a fin, en directo', 'Un pedido pasa del correo a la factura con TransGest, nuestro programa.'],
+ ['11:30', 'Café y preguntas', 'Hasta las 12:00.'],
+];
+---
+<BaseLayout
+ title="Taller gratuito de IA para empresas de transporte | Gauna"
+ description="Sábado 30 de enero de 2027, de 10:00 a 11:30, en Alicante. Gratis. Reserva tu plaza."
+ canonical="/taller-ia/" noindex storefront="corporate">
+ <div class="storefront taller-page">
+  <section class="taller-hero"><div class="container-g taller-grid">
+   <div>
+    <p class="taller-kicker">Taller gratuito de IA para empresas de transporte</p>
+    <h1>{TALLER.title}</h1>
+    <p class="taller-lead">Saldrás sabiendo reclamar una factura, resumir una orden de carga y hacer que la IA trabaje a tu manera. No hace falta saber de informática.</p>
+    <dl class="taller-facts">
+     <div><dt>Día</dt><dd>Sábado 30 de enero de 2027</dd></div>
+     <div><dt>Hora</dt><dd>De 10:00 a 11:30. Café y preguntas hasta las 12:00.</dd></div>
+     <div><dt>Lugar</dt><dd>{placeText()}</dd></div>
+     <div><dt>Precio</dt><dd>Gratis</dd></div>
+     <div><dt>Trae</dt><dd>El móvil con batería, para practicar</dd></div>
+    </dl>
+    <p><a class="taller-link" href="/media/dossier-taller-ia.pdf">Descargar el programa en PDF</a></p>
+   </div>
+   <div class="taller-card" id="inscripcion">
+    <h2>Reserva tu plaza</h2>
+    <form id="taller-form">
+     <label><span>Empresa *</span><input type="text" name="company" autocomplete="organization" required maxlength="120" /></label>
+     <label><span>Nombre y apellidos *</span><input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+     <div class="taller-two">
+      <label><span>Teléfono *</span><input type="tel" name="phone" autocomplete="tel" required maxlength="40" /></label>
+      <label><span>Email *</span><input type="email" name="email" autocomplete="email" required maxlength="160" /></label>
+     </div>
+     <div class="taller-two">
+      <label><span>¿Cuántas personas venís? *</span><input type="number" name="people" min="1" max={TALLER.maxPeople} value="1" inputmode="numeric" required /></label>
+      <label><span>¿Cómo vienes? *</span><select name="mode"><option value="presencial">En persona</option><option value="online">En directo por internet</option></select></label>
+     </div>
+     <Honeypot />
+     <Turnstile formId="taller-form" />
+     <label class="taller-check"><input type="checkbox" name="news" /><span>Quiero que Gauna me mande después información sobre sus programas (opcional).</span></label>
+     <p class="taller-error" role="alert" hidden></p>
+     <button type="submit">Reservar plaza</button>
+     <p class="taller-legal">Gauna usa estos datos para organizar el taller: reservar tu plaza, avisarte y preparar la sala. Se guardan en nuestro programa de clientes (HubSpot). Puedes pedir que los borremos en hola@gauna.es. <a href="/politica-privacidad/">Política de privacidad</a>. La sesión se emite en directo y puede grabarse; si no quieres salir en la imagen, dínoslo al llegar.</p>
+    </form>
+    <div class="taller-done" role="status" tabindex="-1" hidden><p class="taller-done-title">Plaza reservada</p><p data-done-text></p></div>
+   </div>
+  </div></section>
+  <section class="taller-program"><div class="container-g">
+   <h2>Programa</h2>
+   <ol>{program.map(([time, title, text]) => <li><time>{time}</time><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+   <p>Organiza Gauna, empresa de Elche que hace software para el transporte. ¿Dudas? Llama al <a class="taller-link" href="tel:+34624067213">624 067 213</a>.</p>
+  </div></section>
+ </div>
+</BaseLayout>
+<script>
+ const form = document.querySelector<HTMLFormElement>('#taller-form');
+ if (form) {
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const error = form.querySelector<HTMLElement>('.taller-error')!;
+  const done = document.querySelector<HTMLElement>('.taller-done')!;
+  form.addEventListener('submit', async (event) => {
+   event.preventDefault();
+   if (button.disabled) return;
+   const data = new FormData(form);
+   button.disabled = true; button.textContent = 'Enviando…'; error.hidden = true;
+   try {
+    if (form.querySelector('.cf-turnstile') && !data.get('turnstileToken')) throw new Error('Completa la verificación anti-spam antes de enviar');
+    const response = await fetch('/api/taller', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({...Object.fromEntries(data), people: Number(data.get('people')), news: data.get('news') === 'on'}),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.success !== true) throw new Error(result?.error || 'No hemos podido confirmar el envío');
+    done.querySelector('[data-done-text]')!.textContent = result.confirmationSent === false
+     ? 'Te esperamos el sábado 30 de enero a las 10:00. No hemos podido enviarte el correo de confirmación, pero tu plaza está guardada.'
+     : 'Te esperamos el sábado 30 de enero a las 10:00. Te hemos enviado un correo con los datos; si no lo ves, mira en spam.';
+    form.hidden = true; done.hidden = false; done.focus();
+   } catch (err) {
+    error.textContent = `${(err instanceof Error ? err.message : 'Error desconocido').replace(/\.+$/, '')}. También puedes apuntarte en el 624 067 213.`;
+    error.hidden = false;
+    const token = form.querySelector<HTMLInputElement>('input[name="turnstileToken"]'); if (token) token.value = '';
+    const widget = form.querySelector<HTMLElement>('.cf-turnstile');
+    try { if (widget) (window as Window & {turnstile?: {reset: (el: HTMLElement) => void}}).turnstile?.reset(widget); } catch { /* aún cargando */ }
+   } finally { button.disabled = false; button.textContent = 'Reservar plaza'; }
+  });
+ }
+</script>
