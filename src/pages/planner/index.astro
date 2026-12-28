@@ -1,5 +1,6 @@
 ---
 import MockScreen from '@components/MockScreen.astro';
+import ProgramVideo from '@components/ProgramVideo.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import StorefrontContent from '@components/StorefrontContent.astro';
 import '@/styles/sales.css';
@@ -41,6 +42,10 @@ export const prerender = true;
       <div class="planner-gallery planner-mocks"><figure><MockScreen screen="planner-stock" /><figcaption>Almacén y stock</figcaption></figure><figure><MockScreen screen="planner-cargas" /><figcaption>Planificación de cargas</figcaption></figure></div>
       <p class="small-print">Pantallas simplificadas con datos de ejemplo.</p>
     </section>
+    <ProgramVideo name="plano-almacen" width={1080} height={982} product="Planner" screen="Plano del almacén"
+      title="¿Dónde está el cemento?"
+      text="Buscas el artículo y ves en qué huecos queda y cuántos palés hay. En el plano, tocas una estantería o una zona de suelo y sale lo que guarda."
+      alt="Plano de un almacén en Planner, con las estanterías, las zonas de suelo y lo que hay en la estantería elegida." />
     <section class="section" id="precios"><div class="resource-callout"><h2>{publicPrices ? <>Una tarifa para<br />tu operativa de almacén.</> : <>Un precio a medida<br />de tu operativa de almacén.</>}</h2>{publicPrices ? <div class="planner-tariff"><p><strong>{money(plan.monthly)}</strong> /mes + IVA</p><p>{money(plan.annual)} /año + IVA, un 15 % menos</p><p>Implantación estándar incluida</p><p class="small-print">Precios + IVA. El impuesto aplicable se muestra antes de pagar. La suscripción se renueva mensual o anualmente según tu elección.</p></div> : <div class="planner-tariff"><p>Te preparamos una propuesta según tu almacén: qué mercancía mueves, cuántos almacenes tienes y cómo trabajas.</p></div>}<div class="actions">{onlinePayments && <a class="button" href="/transgest/contratar/?plan=planner">Contratar Planner</a>}<a class:list={['button', onlinePayments && 'secondary']} href={demo}>{onlinePayments ? 'Solicitar demo' : 'Pedir propuesta'}</a></div><p class="small-print">La configuración y la formación se concretan según tu operativa. Las integraciones y los trabajos especiales se realizan bajo presupuesto.</p></div>
     </section>
     <section id="faq" class="section faq-section tg-faq"><div class="section-heading"><h2>Preguntas frecuentes</h2></div><div class="tg-faq-list">{faqs.map(faq=><div class="duda"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</div></section>

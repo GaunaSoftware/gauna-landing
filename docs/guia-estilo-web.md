@@ -23,6 +23,15 @@ El código vive en `src/styles/redesign.css` (cargado en `BaseLayout`, activo en
 
 En Tailwind: `bosque` (verdes), `ambar`, `tinta` (grises y texto), `bosque-hondo` y `error`.
 
+## Vídeos y fotos del programa
+
+Desde el 28/12/2026 (pedido por Hafssa) la web enseña también pantallas reales, además de las redibujadas. Siempre con el componente `ProgramVideo.astro`:
+
+- Se graban con una empresa inventada en el entorno de pruebas para agentes. Nunca con datos de un cliente, y la etiqueta «Datos inventados» va a la vista.
+- Sin sonido, de menos de 25 segundos y de menos de 500 KB. Si la pantalla no se lee en un móvil, se graba otra versión con la vista de móvil.
+- El vídeo se descarga solo cuando la persona llega a él, lleva botón de pausa y no arranca solo si tiene activado «reducir movimiento».
+- Archivos en `public/media/programa/`. Uno por página como mucho, y enseña algo que el texto cuenta.
+
 ## Colores
 
 Los verdes principales son de la marca y no se cambian. Los secundarios pueden ajustarse.

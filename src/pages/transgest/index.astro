@@ -4,6 +4,7 @@ import StorefrontContent from '@components/StorefrontContent.astro';
 import '@/styles/sales.css';
 import LogoTransGest from '@components/LogoTransGest.astro';
 import { productMedia } from '../../config/product-media.mjs';
+import ProgramVideo from '@components/ProgramVideo.astro';
 import { CLIENT_PORTAL_URL } from '../../config/public-site.mjs';
 import {commercePlans,money,publicPrices,transgestPriceFrom, moneyFrom, salesTiers} from '../../config/commerce.mjs';
 
@@ -111,6 +112,10 @@ const seoSchema = [
   <span id="recorrido"></span>
   <StorefrontContent kind="product" />
   <p id="planner" class="wrap small-print">Para la operativa de almacén, descubre <a href="/planner/">Planner, otro producto de Gauna</a>.</p>
+  <ProgramVideo name="planificador" width={1240} height={976} screen="Planificador"
+   title="Asignar una carga son dos clics."
+   text="Las cargas pendientes esperan a un lado. Pulsas «Asignar», TransGest te dice qué camiones están libres ese día y el viaje aparece en su sitio de la semana."
+   alt="Planificador de TransGest: la semana de cada camión y, al lado, las cargas pendientes de asignar." />
   <section class="section" id="planes">
    {publicPrices ? <><div class="section-heading"><h2>Empieza con lo que necesitas.<br />Evoluciona cuando tu empresa lo pida.</h2><p>Cuatro tarifas según el nivel de gestión, no por número de usuarios ni por tamaño de flota.</p></div><div class="plan-summary">{pricedPlans.map(plan => <article class:list={[plan.featured && 'featured']}><h3>{plan.name}</h3>{publicPrices ? <div class="summary-tariff"><p class="summary-monthly"><strong>{money(plan.tariff.monthly)}</strong> /mes + IVA</p><p>{money(plan.tariff.annual)} /año + IVA, un 15 % menos</p><p>Implantación estándar incluida</p><p class="small-print">Precios + IVA</p></div> : null}<p>{plan.description}</p><p>{plan.benefit}</p><a class:list={['button',plan.featured && 'light']} href="/transgest/precios/">Comparar versiones</a></article>)}</div></> : (
     <div class="tg-price-band">

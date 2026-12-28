@@ -1,5 +1,6 @@
 ---
 import FeaturePage from '@components/FeaturePage.astro';
+import ProgramVideo from '@components/ProgramVideo.astro';
 export const prerender = true;
 ---
 <FeaturePage
@@ -32,4 +33,9 @@ export const prerender = true;
   { href: '/blog/digitalizacion-albaranes-transporte/', label: 'Digitalización de albaranes' },
   { href: '/transgest/precios/', label: 'Precios de TransGest' },
  ]}
-/>
+>
+ <ProgramVideo name="facturar-viajes" width={1080} height={1012} screen="Facturar viajes"
+  title="Cinco viajes, una factura."
+  text="Eliges el cliente y salen sus viajes entregados. Decides si va una línea por viaje o todo junto, revisas el total y creas el borrador. La factura no se emite hasta que tú lo dices."
+  alt="Ventana de TransGest para facturar los viajes de un cliente: cinco viajes elegidos y el total de la factura." />
+</FeaturePage>
