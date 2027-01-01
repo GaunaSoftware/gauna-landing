@@ -1,10 +1,18 @@
 ---
 name: playwright-cli
-description: Automate browser interactions, test web pages and work with Playwright tests.
+description: Use when driving a browser by hand from the shell to explore a page, reproduce a bug click by click or take a one-off screenshot in TransGest or gauna.es. Not for checking whether features work (TransGest has npm run agentes:recorrido).
 allowed-tools: Bash(playwright-cli:*) Bash(npx playwright:*) Bash(npx --no-install playwright:*)
 ---
 
 # Browser Automation with playwright-cli
+
+## In this project
+
+- The global `playwright-cli` command is not installed. Use `npx --no-install playwright cli` wherever this guide says `playwright-cli`. Do not run `npm install -g` or `playwright install`.
+- Work in a temporary folder (`mkdir -p /tmp/pw && cd /tmp/pw`): it writes `.playwright-cli/` in the current folder.
+- TransGest: start it with `npm run agentes:entorno` in `transgest-backend` (invented data) and read the address, company code and users in `output/agentes/entorno.json`. Never drive production or the Render test server.
+- gauna.es: `npm run build`, then `npm run dev`. Check 1440 and 390 px.
+- Close with `npx --no-install playwright cli close` when done.
 
 ## Quick start
 
