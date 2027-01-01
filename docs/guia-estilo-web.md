@@ -87,7 +87,7 @@ Reglas: sin colores sueltos en el código, siempre las variables; el dorado se u
 - Foco visible con contorno dorado; objetivos táctiles de al menos 44–48 px.
 - Imágenes con `width` y `height`; la de portada con `fetchpriority="high"`, el resto `loading="lazy"`.
 - Comprobar siempre a **1440 px y 390 px**, sin desplazamiento horizontal, y pasar las pruebas (`node --test tests/*.test.mjs`).
-- Revisar con las skills `web-design-guidelines` y `design-taste-frontend` cuando estén disponibles.
+- Revisar accesibilidad y formularios con la skill `web-design-guidelines`. En aspecto manda esta guía.
 
 ## Página de TransGest (/transgest/)
 

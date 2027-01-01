@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
+description: Use when reviewing accessibility, keyboard use, focus, forms or interaction details of a screen in TransGest or a page of gauna.es. Not for deciding how something should look.
 metadata:
   author: vercel
   version: "1.1.0"
@@ -10,6 +10,15 @@ metadata:
 # Web Interface Guidelines
 
 Review files for compliance with Web Interface Guidelines.
+
+## What wins over these rules
+
+The house style guide, `docs/guia-estilo-web.md`, wins wherever both speak. Ignore these upstream rules:
+- Title Case for headings and buttons: here only the first word is capitalised, in Spanish.
+- Any English copy example: texts are in plain Spanish, with 1.210,00 €, DD/MM/AAAA and 24-hour times.
+- Advice to restyle alerts, tabs or buttons: their shape is fixed by the guide.
+
+Report only what a user would notice or what blocks someone with a keyboard or a screen reader. Write findings in Spanish.
 
 ## How It Works
 
@@ -38,7 +47,6 @@ To update the snapshot to a newer upstream version:
 1. Get the latest commit SHA: `gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha`
 2. Download it: `curl -fsSL https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/<SHA>/command.md -o references/command.md`
 3. Review the changes, then update the Source URL and SHA-256 above (`shasum -a 256 references/command.md`)
-4. Regenerate `skills/web-design-guidelines.zip` so it matches the updated folder
 
 ## Usage
 
